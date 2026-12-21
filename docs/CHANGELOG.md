@@ -3,6 +3,24 @@
 Semua tanggal 2026. Proyek: **ANWindonesia** — lokalisasi Bahasa Indonesia untuk
 GTA 6 (PC port/loader VODKA).
 
+## 2026-12-22 — BETA lokal: review Chapter 1 (45 override) + rebuild
+
+- **Status:** build beta lokal di branch `beta`; **belum di-push / belum dirilis ke GitHub**.
+- **Perbaikan Chapter 1 (45 baris):** 28 edit review manual sebelumnya (Prologue,
+  Gone Fishing, Clear Skies, Day Release, Home Sweet Home) + 17 perbaikan
+  marker/struktur/teks rusak:
+  - marker/timing `~sl:` dikembalikan byte-exact sesuai sumber EN;
+  - `~sl` tambahan dihapus (Pipework No 48, Coming Home No 733);
+  - teks terpotong dilengkapi (`-Cia.` Down to Earth No 448);
+  - dua terjemahan salah/duplikat di Coming Home (No 458, 512) diganti.
+- **Sumber:** `src/en_source/manual_overrides.tsv` (6.079 -> 6.124 entri).
+- **Build beta:** sha256 `aa7d5a0098d0d14246b3374891d8592f5e4379b20bc15ec32b87ece52bd93819`
+  (ukuran 36.973.568 byte; pool spare 2.780.259 byte; `sim_bad=0`, `verify bad=0`).
+- **Verifikasi:** lookup 45 override di DLL beta cocok semua; marker 45 baris
+  sama dengan EN; tabel hash tetap urut; header resource OK.
+- **Catatan:** DLL beta ada di `release/ANWindonesia.dll` pada branch ini;
+  DLL stabil yang terpasang di mods tidak diubah.
+
 ## 2026-12-21 — fix: header resource tertimpa patch notice (penyebab mod tidak aktif) + rebuild
 
 - **Bug:** `patch_notice` menganggap blok notice ke-2 (0x7F5B2) diakhiri NUL. Padahal blok
