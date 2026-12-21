@@ -1,0 +1,180 @@
+# Changelog
+
+Semua tanggal 2026. Proyek: **ANWindonesia** — lokalisasi Bahasa Indonesia untuk
+GTA 6 (PC port/loader VODKA).
+
+## 2026-12-21 — fix: header resource tertimpa patch notice (penyebab mod tidak aktif) + rebuild
+
+- **Bug:** `patch_notice` menganggap blok notice ke-2 (0x7F5B2) diakhiri NUL. Padahal blok
+  itu langsung diikuti header resource di 0x7FD84 (`GTA6TR01`); pencarian NUL meleset ke
+  field versi header (0x7FD8D), sehingga 9 byte header (magic `GTA6TR01` + versi `01`)
+  tertimpa spasi/0 → engine mod gagal validasi resource → teks tetap Inggris.
+- **Fix:** `patch_notice` meng-cap blok di `RES_START = TAB_START - 44` (0x7FD84); ditambah
+  verifikasi header resource (`RES_MAGIC = b"GTA6TR01"`, versi 01) yang menggagalkan build
+  bila header rusak. Kedua salinan: `tools/pack_dll.py` + `src/tools/pack_dll.py`.
+- **Build baru:** sha256 `e897b06d371c07d77463b94e0eaa482c7ddb15e4ee9f5d2bc1bcf1efe248657c` —
+  terjemahan identik; berbeda dari build lama hanya di 9 byte header yang dipulihkan.
+  Aset release + ZIP diganti.
+
+## 2026-12-21 — kembali ke PolyForm Noncommercial 1.0.0 + rebuild
+
+- **Lisensi dikembalikan ke PolyForm Noncommercial License 1.0.0** (lisensi
+  awal): boleh dipakai/dimodifikasi/didistribusi untuk nonkomersial, **tidak
+  boleh dijual**. Berlaku untuk terjemahan + tooling + dokumentasi (c) Attala,
+  ANW; engine container Turkce Oyna & teks game Rockstar tetap third-party
+  (lihat LICENSE Third-Party Components).
+- **LICENSE** dipulihkan ke teks PolyForm NC asli + copyright "Attala, ANW";
+  **badge + section Lisensi README** kembali ke rumusan nonkomersial.
+- **Notice DLL (NOTICE-v4):** teks lisensi MIT → PolyForm NC (English +
+  catatan Indonesia). **Build baru:** sha256
+  `51f8df90370f6509c445d1ed2418851f0ddc97c15b5865dd5ad770e2998fa8cd` —
+  terjemahan identik byte-per-byte (1.808 byte berbeda hanya di blok notice +
+  signature). Aset release v1.0.0 diganti.
+
+## 2026-12-21 — copyright "Attala, ANW" + pulihkan THIRD-PARTY + rebuild
+
+- **Copyright holder** disamakan menjadi **Attala, ANW** di LICENSE, README
+  (Kredit), serta notice + signature DLL. Nama proyek "ANWindonesia" tidak berubah.
+- **THIRD-PARTY COMPONENTS dipulihkan** di LICENSE (sempat terhapus oleh edit
+  web yang tidak sengaja): pengakuan container proprietary, teks game, dan
+  terjemahan+tooling.
+- **Build baru:** sha256 `c3d379d046f72a4e9c57d2cf3a58074536f642e84451c5198916356d796230bc` — terjemahan identik byte-per-byte (hanya
+  blok notice + signature berubah). Aset release v1.0.0 diganti.
+
+## 2026-12-21 — lisensi MIT + rebuild + squash histori
+
+- **Lisensi diganti ke MIT:** PolyForm Noncommercial 1.0.0 → **MIT License** (LICENSE, badge README, section Lisensi, notice tertanam DLL NOTICE-v3).
+- **Build baru:** sha256 `13210481f14817f48fe741791c739d2b8abfbc4a04628752a9fd34dcd8583c4d` — terjemahan identik byte-per-byte dengan build sebelumnya (hanya blok notice yang berubah, 1.824 byte).
+- **Aset release v1.0.0 diganti** ke build MIT ini.
+- **Histori git di-squash** menjadi satu commit bersih.
+
+## 2026-12-21 — README: paragraf disclosure dipindah ke LICENSE
+
+- Catatan Hukum README hanya menyisakan disclaimer Rockstar + pointer ke
+  LICENSE; pengakuan basis container proprietary tetap lengkap di LICENSE
+  (Third-Party Components) dan notice tertanam di DLL.
+
+## 2026-12-21 — pembersihan: hapus tool QA diagnostik + verifikasi GitHub
+
+- **`src/tools/scan_forensics.py` dihapus** — skrip QA diagnostik (bukan
+  bagian pipeline build) yang memindai artefak bahasa non-Indonesia/non-
+  Inggris di text pool. Tool pipeline tidak terpengaruh; jumlah tool
+  src/ 30 → 29. Marker fungsional `TURKCE OYNA` di `pack_dll.py`/
+  `search_dll_english.py` dipertahankan (lokasi blok notice container,
+  bukan branding).
+- **Verifikasi GitHub ulang:** 0 hit jejak upstream (nama mod lama, proyek
+  pembanding) di tree, pesan commit aktif, body release, dan tag; tanpa
+  Actions/pages/issues/forks.
+
+## 2026-12-21 — Rilis v1.0.0
+
+- **GitHub Release v1.0.0 dipublikasikan** (repo dipublikasikan sebagai publik):
+  asset `ANWindonesia.dll` + `dll_pack_manifest.txt`;
+  <https://github.com/attala28/ANWindonesia/releases/tag/v1.0.0>.
+- Build rilis: sha256
+  `bc32c1c2f29a2846b371fa853a30d47c9aa39f62e72b498a08f4ef3134cd08be`.
+
+## 2026-12-21 — checkpoint terjemahan digabung
+
+- **api_results:** folder `deepseek-v4.1-flash` digabungkan ke `qwen3.8-flash`
+  (tidak dipisah per model lagi): 4.713 → 4.712 file. File bentrok
+  `194922.json` memakai versi superset (100 baris, lebih baru).
+- **Build diverifikasi identik:** sha256 tetap
+  `bc32c1c2f29a2846b371fa853a30d47c9aa39f62e72b498a08f4ef3134cd08be`.
+
+## 2026-12-21 — lisensi: third-party notice + purge jejak upstream terakhir
+
+- **LICENSE:** seksi **Third-Party Components** ditambahkan — binary container
+  (c) Turkce Oyna (proprietary, semua hak dilindungi), teks game (c) Rockstar
+  Games, terjemahan + tooling (c) ANW (PolyForm NC 1.0.0).
+- **Notice tertanam v2:** tambahan baris THIRD-PARTY yang mengakui basis
+  container Turkce Oyna di dalam DLL.
+- **Catatan Hukum README:** pengakuan basis container + orisinalitas karya ANW.
+- **Jejak upstream terakhir:** string versi mod lama di container & dump teks
+  dinetralkan; repo, DLL, dan `src/` semuanya 0 hit.
+- **Build:** `release\ANWindonesia.dll`, sha256
+  `bc32c1c2f29a2846b371fa853a30d47c9aa39f62e72b498a08f4ef3134cd08be`.
+
+## 2026-12-21 — source code dipublikasikan
+
+- **Source release:** seluruh pipeline dipublikasikan di `src/`: 30 tool Python,
+  tabel koreksi manual (`manual_overrides.tsv`, 6.079 entri), dan 4.713
+  checkpoint terjemahan API — DLL dapat dibangun ulang tanpa API key.
+- **Jejak upstream dibersihkan:** referensi nama container lama dihapus dari
+  semua tool dan dokumen internal. `en-US.tsv` dan container tetap tidak
+  dipublikasikan (unduh / regenerate, lihat `docs/BUILD.md`).
+- **Dokumentasi:** `docs/BUILD.md` (panduan rebuild) + seksi Source Code di
+  README.
+
+## 2026-12-21 — notice container diganti + jejak upstream dibersihkan
+
+- **Notice tertanam:** dua blok lisensi container di `.rdata` (offset `0x4cd11` dan
+  `0x7f5b2`) diganti dengan notice **ANW** (panjang byte dipertahankan, offset tidak
+  bergeser). DLL tidak lagi memuat teks upstream; seluruh teks terjemahan identik
+  byte-per-byte dengan build sebelumnya (hanya 3.619 byte di blok notice yang berubah).
+- **Signature otomatis:** `Indonesia Localization (c) 2026 ANW` kini ditulis otomatis
+  oleh pipeline `pack_dll.py` (sebelumnya langkah manual setelah repack).
+- **Build:** `release\ANWindonesia.dll`, sha256
+  `bc32c1c2f29a2846b371fa853a30d47c9aa39f62e72b498a08f4ef3134cd08be`.
+
+## 2026-12-21 — konsistensi "Bank Jobs & Payday Loans"
+
+- **Review:** string UI `Bank Jobs & Payday Loans` menjadi **Pekerjaan Bank & Pegadaian**
+  (sebelumnya masih "Pinjaman Gajian").
+- **Build:** `release\ANWindonesia.dll`, sha256
+  `bc32c1c2f29a2846b371fa853a30d47c9aa39f62e72b498a08f4ef3134cd08be`.
+
+## 2026-12-21 — label "Fire Style"
+
+- **Review owner:** label stat senjata `Fire Style` diterjemahkan menjadi **Mode Tembak**
+  (sebelumnya "Gaya Gokil").
+- **Build:** `release\ANWindonesia.dll`, sha256
+  `bc32c1c2f29a2846b371fa853a30d47c9aa39f62e72b498a08f4ef3134cd08be`.
+
+## 2026-12-21 — label stat senjata
+
+- **Review owner:** label stat `Damage`/`DAMAGE` pada menu senjata dipertahankan **Damage**
+  (sebelumnya "KERUSAKAN"/"Kerusakan"); semua varian hash (termasuk `PROG_WEAPONS_DAMAGE`) ikut diperbaiki.
+- **Build:** `release\ANWindonesia.dll`, sha256
+  `bc32c1c2f29a2846b371fa853a30d47c9aa39f62e72b498a08f4ef3134cd08be`.
+
+## 2026-12-21 — perbaikan istilah menu perampokan
+
+- **Review owner:** `Payday Loans` di menu perampokan menjadi **Pegadaian** (sebelumnya
+  "Pinjaman Gajian"); `Stick Ups` menjadi **Perampokan Kecil** (sebelumnya "Penodongan").
+  Istilah UI terkait (toko, lokasi, progres) ikut diseragamkan. 26 override ditambahkan.
+- **Build:** `release\ANWindonesia.dll`, sha256
+  `ce212d453af7eebb0fbae38b497d2150e601eb0da5c10f86c89e69bf9051b8a4`.
+
+## 2026-12-21 — signature penulis di DLL
+
+- **Trailer signature:** 47 byte padding di akhir `release\ANWindonesia.dll` diisi teks
+  `Indonesia Localization (c) 2026 ANW`. Ukuran file tetap 36.973.568 byte; sha256
+  baru `056fcd62e6cf61a3aa61186f9493a2d3d1f7ff565d457dc50b7858d2959388a9`.
+
+## 2026-12-21 — rilis lengkap 100%
+
+- **Seluruh worklist terjemahan selesai:** 458.133 / 458.133 baris (100%).
+- **Build final:** 575.000 / 575.000 slot DLL terisi — 569.221 hasil terjemahan
+  (98,99%) + 5.779 string dipertahankan apa adanya (handle media sosial,
+  emoji/markup, angka/simbol, nama resmi).
+- **Peningkatan kualitas menyeluruh:** konsistensi istilah UI, sapaan sesuai
+  konteks, baris ber-tag bahasa (prefix & istilah asing dipertahankan), dialog
+  yang sebelumnya belum diterjemahkan, serta penyesuaian gaya bahasa per karakter.
+- **Build:** `release\ANWindonesia.dll` (36.973.568 byte), sha256
+  `d04fbe66f817cd8e6669e55c01b4073cb27ae1b072b9c475283e3ba3c505fe00`.
+- **Repo:** dokumentasi dirapikan; manifest build tanpa path lokal; file koreksi
+  internal tidak dipublikasikan.
+
+## 2026-12-20 — pipeline & build awal
+
+- Pipeline terjemahan otomatis dengan checkpoint resumable dan koreksi manual.
+- Build DLL pertama, verifikasi struktur tabel teks, perbaikan lookup record,
+  pengujian pemasangan di folder `mods` loader VODKA.
+- Audit kualitas awal: konsistensi istilah, sapaan, interjeksi, baris ber-tag
+  bahasa, dan penanganan dialog sensitif.
+
+## 2026-12-19 — fondasi
+
+- Ekstraksi teks sumber bahasa Inggris dan penyusunan worklist terjemahan.
+- Perancangan pipeline dan skema file kerja.

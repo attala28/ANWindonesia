@@ -1,0 +1,37 @@
+# DEFENSIF: jangan pernah commit credential / artefak lokal project.
+# Repo ini untuk dokumentasi + rilis DLL saja.
+
+# Credentials
+**/console_key.txt
+*.key
+*.pem
+*.p12
+.env
+.env.*
+*secret*
+*token*.json
+
+# Artefak project lokal (kalau seseorang menaruh file project di sini)
+translation_log.txt
+__pycache__/
+*.pyc
+out/
+en_source/
+batches/
+archive/
+text_dump.txt
+
+# File kerja internal tidak dipublikasikan
+release/manual_overrides.tsv
+manual_overrides.tsv
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Source release (src/): tooling + data terjemahan dipublikasikan,
+# artefak build dan container tidak.
+!src/en_source/
+!src/en_source/manual_overrides.tsv
+src/container/
