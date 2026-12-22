@@ -133,6 +133,7 @@ Jawaban lengkap ada di [`docs/FAQ.md`](docs/FAQ.md). Ringkasannya:
 | [`docs/FAQ.md`](docs/FAQ.md) | Pertanyaan umum dan cara melapor |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Riwayat rilis |
 | [`docs/OWNER_REVIEW.md`](docs/OWNER_REVIEW.md) | Progress review manusia + data modifikasi owner |
+| [`docs/manual_overrides.txt`](docs/manual_overrides.txt) | Daftar 6.238 koreksi manual (line_no, teks, catatan) |
 | [`docs/TECHNICAL.md`](docs/TECHNICAL.md) | Struktur DLL dan alur kerja terjemahan |
 | [`docs/BUILD.md`](docs/BUILD.md) | Membangun ulang DLL dari source code |
 | [`src/`](src) | Source code pipeline + data terjemahan |
