@@ -69,7 +69,7 @@ Baris yang belum terselesaikan review manusia masih memakai hasil terjemahan mes
 
 > **Catatan owner:** Ini side project dan dikerjakan oleh 1 orang. Review manual memang lama prosesnya — dan saat saya review, ternyata tidak banyak yang diganti karena hasil terjemahan AI hampir sempurna.
 
-Data lengkap progress review + **data modifikasi oleh owner** (39 baris edit langsung + 163 override terkait review): [`docs/OWNER_REVIEW.md`](docs/OWNER_REVIEW.md) · lampiran TSV: [`docs/owner_modifications.tsv`](docs/owner_modifications.tsv). Kedua file ini juga dilampirkan di [Releases v1.1.0](https://github.com/attala28/ANWindonesia/releases/tag/v1.1.0).
+Data lengkap progress review + **data modifikasi oleh owner** (39 baris edit langsung + 163 override terkait review): [`docs/OWNER_REVIEW.md`](docs/OWNER_REVIEW.md) · lampiran TSV: [`docs/owner_modifications.tsv`](docs/owner_modifications.tsv).
 
 ## Bantu Review / Laporkan Bug
 
