@@ -40,6 +40,14 @@ GTA 6 (PC port/loader VODKA).
 - **Override:** `src/en_source/manual_overrides.tsv` 6.212 -> 6.233 entri.
 - **Build:** `release/ANWindonesia.dll` sha256 `e2063f624628e9daae208c10d7308938698213fd2ad92d0166dbaf49a51f47b7` (verify bad=0, sim_bad=0).
 
+## 2026-12-23 — BETA: beta17 (edit user Chapter 2)
+
+- **Status:** rilis beta di branch `beta`; sudah di-push ke GitHub.
+- **beta17:** 4 baris Chapter 2 misi Girls' Trip diedit user: 532235, 532353, 532548 ‘cewek-cewek/cewek’ -> ‘beb’; 532394 hapus kata ‘Gue’.
+- **Review table:** 3 flag cewek di Ch2 resolved (dihapus), 1 note 532394 di-refresh (masih ada ‘Girl,’ Inggris).
+- **Override:** `src/en_source/manual_overrides.tsv` 6.233 -> 6.237 entri.
+- **Build:** `release/ANWindonesia.dll` sha256 `4d7907e0251dafd90fc1c0ad4dd3f04f90a4d53ee6220966c85476ab2e8930ee` (verify bad=0, sim_bad=0).
+
 ## 2026-12-22 — BETA: beta7–beta11 + Localization Table ke repo
 
 - **Status:** rilis beta di branch `beta`; sudah di-push ke GitHub.
