@@ -8,7 +8,7 @@
 
 [![Terjemahan](https://img.shields.io/badge/Terjemahan-98.99%25-brightgreen?style=flat-square)](#status-terjemahan)
 [![Worklist](https://img.shields.io/badge/Worklist-100%25-brightgreen?style=flat-square)](#status-terjemahan)
-[![Review Manusia](https://img.shields.io/badge/Review_Manusia-Prologue_100%25_%E2%80%A2_Ch1_%7E50%25-yellow?style=flat-square)](#status-review-manusia)
+[![Review Manusia](https://img.shields.io/badge/Review_Manusia-Prologue_100%25_%E2%80%A2_Ch1_%7E50%25_%E2%80%A2_Ch2_%7E20%25-yellow?style=flat-square)](#status-review-manusia)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64-blue?style=flat-square)](#cara-pasang)
 [![Loader](https://img.shields.io/badge/Loader-Port%20%2F%20Launcher-purple?style=flat-square)](#cara-pasang)
 [![Lisensi](https://img.shields.io/badge/Lisensi-Noncommercial%20%2F%20Boleh%20Dimodifikasi-red?style=flat-square)](LICENSE)
@@ -59,9 +59,12 @@ Teks yang dibiarkan apa adanya sengaja tidak diterjemahkan, karena mengubahnya j
 |---|---:|---|
 | **Prologue** (Chapter 1) | 763 | **100% sudah direview** (763/763 baris) |
 | **Chapter 1** (22 misi) | 13.665 | **~50% sudah direview** (~6.800 dari 13.665 baris) |
-| Chapter 2–5, World Interactions, Remaining | 476.632 | Menunggu antrean review |
+| **Chapter 2** (15 misi) | 4.272 | **~20% sudah direview** (~850 dari 4.272 baris) |
+| Chapter 3–5, World Interactions, Remaining | 472.360 | Menunggu antrean review |
 
 Baris yang belum terselesaikan review manusia masih memakai hasil terjemahan mesin + QA otomatis.
+
+Data lengkap progress review + **data modifikasi oleh owner** (39 baris edit langsung + 163 override terkait review): [`docs/OWNER_REVIEW.md`](docs/OWNER_REVIEW.md) · lampiran TSV: [`docs/owner_modifications.tsv`](docs/owner_modifications.tsv).
 
 ## Bantu Review / Laporkan Bug
 
@@ -124,6 +127,7 @@ Jawaban lengkap ada di [`docs/FAQ.md`](docs/FAQ.md). Ringkasannya:
 | [`docs/INSTALL.md`](docs/INSTALL.md) | Cara pasang, verifikasi, update, dan rollback |
 | [`docs/FAQ.md`](docs/FAQ.md) | Pertanyaan umum dan cara melapor |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Riwayat rilis |
+| [`docs/OWNER_REVIEW.md`](docs/OWNER_REVIEW.md) | Progress review manusia + data modifikasi owner |
 | [`docs/TECHNICAL.md`](docs/TECHNICAL.md) | Struktur DLL dan alur kerja terjemahan |
 | [`docs/BUILD.md`](docs/BUILD.md) | Membangun ulang DLL dari source code |
 | [`src/`](src) | Source code pipeline + data terjemahan |
