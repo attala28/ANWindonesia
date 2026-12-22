@@ -4,19 +4,19 @@ Update terakhir: **23 Desember 2026** (v1.1.0 / build beta18)
 
 > **Catatan owner:** Ini side project dan dikerjakan oleh 1 orang. Review manual memang lama prosesnya — dan saat saya review, ternyata tidak banyak yang diganti karena hasil terjemahan AI hampir sempurna.
 
-## Progress Review Manusia
+## Line yang Dimodifikasi (Review Manusia)
 
-| Bagian | Line dimodifikasi | Progress review |
-|---|---:|---:|
-| **Prologue** (Chapter 1) | 69 | **100%** |
-| **Chapter 1** (22 misi) | 159 | **~50%** |
-| **Chapter 2** (15 misi) | 9 | **~20%** |
-| Chapter 3–5, World Interactions, Remaining | 6.070 | belum dimulai |
-| **Total** | **6.238** | |
+| Bagian | Line dimodifikasi |
+|---|---:|
+| **Prologue** (Chapter 1) | 69 |
+| **Chapter 1** (22 misi) | 159 |
+| **Chapter 2** (15 misi) | 9 |
+| Chapter 3–5, World Interactions, Remaining | 6.070 |
+| **Total** | **6.238** |
 
 > “Line dimodifikasi” = jumlah baris yang punya override manual di `manual_overrides.tsv` (total 6.238). Rincian: Chapter 3 = 40 · Chapter 4 = 11 · Chapter 5 = 11 · World Interactions = 264 · Remaining = 5.634 · lain-lain (UI/teks di luar TSV chapter) = 110.
 
-> Persentase adalah estimasi progress review baris-per-baris oleh owner (baris yang sudah dibaca/dikoreksi manual). Baris yang belum terselesaikan masih memakai hasil terjemahan mesin + QA otomatis.
+> Baris yang belum terselesaikan review manusia masih memakai hasil terjemahan mesin + QA otomatis.
 
 ## Modifikasi langsung owner (via workbook)
 

@@ -8,7 +8,7 @@ GTA 6 (PC port/loader VODKA).
 - **Rilis penuh v1.1.0 dipublikasikan di GitHub Releases** (tag `v1.1.0`, bukan pre-release).
 - **Basis build:** beta18 — `release/ANWindonesia.dll` sha256 `04116893910f408a2946b4552495d3d4c0073bca6a23d4fb5281817cfa116c92`, 36.973.568 byte (verify bad=0, sim_bad=0).
 - **Koreksi manual:** 6.238 override (naik dari 6.079 di v1.0.0).
-- **Review manusia:** Prologue 100%, Chapter 1 ~50%, Chapter 2 ~20% — lihat `docs/OWNER_REVIEW.md` + lampiran `docs/owner_modifications.tsv` (keduanya juga dilampirkan di release).
+- **Review manusia:** 6.238 baris dimodifikasi (override manual) — lihat `docs/OWNER_REVIEW.md` + lampiran `docs/owner_modifications.tsv` (keduanya juga dilampirkan di release).
 - **Perubahan utama sejak v1.0.0:** review owner Chapter 1 (21 baris “man”), Prologue 487265 (“Dia nggak macem-macem”), Chapter 2 Girls’ Trip (4 baris cewek->beb), penghapusan sapaan vocative “cewek” Chapter 1, register wawancara Prologue (36 baris, kamu/aku), 486984 “Duh.”.
 - **Catatan owner:** Ini side project dan dikerjakan oleh 1 orang. Review manual memang lama prosesnya — dan saat saya review, ternyata tidak banyak yang diganti karena hasil terjemahan AI hampir sempurna.
 

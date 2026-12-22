@@ -8,7 +8,7 @@
 
 [![Terjemahan](https://img.shields.io/badge/Terjemahan-98.99%25-brightgreen?style=flat-square)](#status-terjemahan)
 [![Worklist](https://img.shields.io/badge/Worklist-100%25-brightgreen?style=flat-square)](#status-terjemahan)
-[![Review Manusia](https://img.shields.io/badge/Review_Manusia-Prologue_100%25_%E2%80%A2_Ch1_%7E50%25_%E2%80%A2_Ch2_%7E20%25-yellow?style=flat-square)](#status-review-manusia)
+[![Review Manusia](https://img.shields.io/badge/Review_Manusia-6.238_baris_dimodifikasi-yellow?style=flat-square)](#status-review-manusia)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64-blue?style=flat-square)](#cara-pasang)
 [![Loader](https://img.shields.io/badge/Loader-Port%20%2F%20Launcher-purple?style=flat-square)](#cara-pasang)
 [![Lisensi](https://img.shields.io/badge/Lisensi-Noncommercial%20%2F%20Boleh%20Dimodifikasi-red?style=flat-square)](LICENSE)
@@ -55,13 +55,13 @@ Teks yang dibiarkan apa adanya sengaja tidak diterjemahkan, karena mengubahnya j
 
 > **Mod ini saat ini sedang dalam progress review oleh manusia** — baris demi baris dikoreksi manual oleh owner.
 
-| Bagian | Line dimodifikasi | Review manusia |
-|---|---:|---|
-| **Prologue** (Chapter 1) | 69 | **100% sudah direview** |
-| **Chapter 1** (22 misi) | 159 | **~50% sudah direview** |
-| **Chapter 2** (15 misi) | 9 | **~20% sudah direview** |
-| Chapter 3–5, World Interactions, Remaining | 6.070 | Menunggu antrean review |
-| **Total** | **6.238** | |
+| Bagian | Line dimodifikasi |
+|---|---:|
+| **Prologue** (Chapter 1) | 69 |
+| **Chapter 1** (22 misi) | 159 |
+| **Chapter 2** (15 misi) | 9 |
+| Chapter 3–5, World Interactions, Remaining | 6.070 |
+| **Total** | **6.238** |
 
 *Line dimodifikasi = jumlah baris yang punya override manual di `manual_overrides.tsv` (total 6.238). Rincian lainnya: Chapter 3 = 40 · Chapter 4 = 11 · Chapter 5 = 11 · World Interactions = 264 · Remaining = 5.634 · lain-lain (UI/teks di luar TSV chapter) = 110.*
 
