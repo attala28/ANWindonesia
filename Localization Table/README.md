@@ -1,0 +1,93 @@
+# Review Table — GTA 6 Localization (Chapter 1–5)
+
+Workbook review per chapter (format v2):
+
+| File | Baris | Misi | Sheet |
+|---|---:|---:|---:|
+| `chapter1_review_table.xlsx` | 13.665 | 22 | 25 |
+| `chapter2_review_table.xlsx` | 4.272 | 15 | 18 |
+| `chapter3_review_table.xlsx` | 17.296 | 29 | 32 |
+| `chapter4_review_table.xlsx` | 17.667 | 25 | 28 |
+| `chapter5_review_table.xlsx` | 5.842 | 10 | 13 |
+
+Isi tiap workbook: `Ringkasan`, `Cara Pakai`, `Review`, lalu satu sheet per misi.
+
+## World Interactions (Opsi A)
+
+File: `world_interaction_review_table.xlsx` — 34.046 baris, 241 scene, 5 kategori, 9 sheet:
+`Ringkasan`, `Cara Pakai`, `Daftar Scene` (241 root + judul), `Review`, dan 5 sheet kategori:
+`Street encounter`, `Character interaction`, `Ambient conversation`, `Ambient scene`, `World scene`.
+
+- Sheet kategori: `No | Root | Line | Indonesia | English | Pembicara | Lawan Bicara | Label | Status | Catatan`
+- Sheet `Review`: `No | Kategori | Root | Line | Indonesia | English | Pembicara | Lawan Bicara | Label | Status | Catatan`
+- Sumber: `world_interactions_subtitles\world_interactions_subtitles.tsv`, daftar scene `scenes.tsv`, status `review_status.tsv`.
+- Pencocokan label: prefix root + alias prefix (mis. label `IE_ATMCR_*` -> scene `IE_ATCM`, 123 baris) + override label untuk label bersama (`SWS_MOTLHN`/`SWS_MTLHB`); detail di `world_interactions_subtitles\SUMMARY.md`.
+- Sync edit world interaction:
+
+```powershell
+python tools\sync_world_review_edits.py          # cek diff (dry-run)
+python tools\sync_world_review_edits.py --apply  # terapkan + export ulang xlsx
+```
+
+## Remaining Subtitles (di luar Chapter 1–5 & World Interactions)
+
+File: `remaining_review_table.xlsx` — 397.509 baris, 6 sheet:
+`Ringkasan`, `Cara Pakai`, `Daftar Arc` (25 arc Story), `Review`, `Story`, `Non-story`.
+
+- Sheet `Story`: 151.329 baris (group `story`), kolom `No | Arc | Root | Line | Indonesia | English | Pembicara | Lawan Bicara | Label | Status | Catatan`.
+- Sheet `Non-story`: 246.180 baris (core 244.496 + minigame 1.684), kolom `No | Grup | Line | Indonesia | English | Pembicara | Lawan Bicara | Label | Status | Catatan`.
+- Sheet `Review`: semua baris dengan kolom `No | Jenis | Grup | Arc | Root | Line | Indonesia | English | Pembicara | Lawan Bicara | Label | Status | Catatan` — filter `Jenis` untuk Story/Non-story, atau `Grup` untuk core/minigame.
+- Sumber: `remaining_subtitles\remaining_subtitles.tsv`, ringkasan `story_arcs.tsv` / `stats.json`, status `review_status.tsv`.
+- Cakupan: semua dialogue non-kosong di luar Chapter 1–5 dan World Interactions. Total seluruh workbook review = 58.742 (Chapter 1–5) + 34.046 (World) + 397.509 (Remaining) = **490.297** = semua dialogue non-kosong di `en-US.tsv` (494.617 dialogue termasuk 4.320 placeholder kosong).
+- 109.359 baris Story belum punya Arc/Root (label tidak punya root di metadata/tanpa `label_name`); tetap disertakan dan bisa difilter dari kolom Arc/Root yang kosong.
+- 64 baris "Main story" (`ANT_GIVE` 15 + `ANT_RECOV` 49, semua "Dubious Provenance") sudah dipindahkan ke Chapter 3 sebagai misi 6 & 7 (extra scenes); tidak lagi ada di remaining.
+- Sync edit remaining:
+
+```powershell
+python tools\sync_remaining_review_edits.py          # cek diff (dry-run)
+python tools\sync_remaining_review_edits.py --apply  # terapkan + export ulang xlsx
+```
+
+## Kolom
+
+Sheet misi: `No | Line | Indonesia | English | Pembicara | Lawan Bicara | Label | Status | Catatan`
+
+Sheet `Review` (gabungan semua misi): `No | Misi | Root | Line | Indonesia | English | Pembicara | Lawan Bicara | Status | Catatan`
+
+- `Line` = `line_no` di `en_source/en-US.tsv`; **kunci stabil** untuk bug report dan sinkronisasi (jangan diubah).
+- `Indonesia` = teks final yang dipakai build; **edit di sini** untuk memperbaiki terjemahan.
+- `Status` = dropdown `OK` / `Perlu cek` / `Perbaiki` (boleh kosong).
+- `Catatan` = alasan/usulan perbaikan.
+- `—` = tidak ada data; `No Voice` = placeholder suara game; `chr_<hash>` = karakter tanpa nama.
+
+## Alur edit / bug report
+
+1. Edit kolom `Indonesia` di sheet misi (atau sheet `Review`), isi `Status` / `Catatan` bila perlu.
+2. Jangan ubah kolom `Line`, `Misi`, `Root`, `English`, `Label`, `Pembicara`, `Lawan Bicara`.
+3. Jangan menambah/menghapus baris. Sorting/filter aman selama satu baris tetap utuh.
+4. Simpan workbook `.xlsx`.
+5. Dari folder proyek jalankan:
+
+```powershell
+python tools\sync_review_edits.py --chapter 3          # cek diff (dry-run, belum mengubah file)
+python tools\sync_review_edits.py --chapter 3 --apply  # terapkan perubahan
+```
+
+`--apply` akan:
+- backup file terdampak ke `C:\Users\ANW\AppData\Local\Temp\opencode\sync_review_backup_chN_<waktu>\`;
+- menulis perubahan terjemahan ke `en_source\manual_overrides.tsv` (override);
+- memperbarui `chapterN_subtitles\chapterN_subtitles.tsv`, `.jsonl`, dan `per_mission\*.tsv`;
+- menyimpan `Status`/`Catatan` ke `chapterN_subtitles\review_status.tsv` (bertahan saat export ulang);
+- menulis log diff ke `chapterN_subtitles\sync_logs\review_sync_<waktu>.tsv`;
+- export ulang workbook `.xlsx`.
+
+6. Kalau perubahan mau masuk ke game: `python tools\pack_dll.py` (build DLL).
+
+## Sumber & script
+
+- Data sumber: `chapterN_subtitles\chapterN_subtitles.tsv`, `world_interactions_subtitles\world_interactions_subtitles.tsv`, dan `remaining_subtitles\remaining_subtitles.tsv` (flat; CSV tidak dibuat lagi).
+- Export workbook: `python tools\export_review_table.py --chapter N` (atau tanpa `--chapter` untuk semua), `python tools\export_world_review_table.py`, dan `python tools\export_remaining_review_table.py`.
+- Sinkron edit: `python tools\sync_review_edits.py --chapter N [--apply] [--no-export]`, `python tools\sync_world_review_edits.py [--apply] [--no-export]`, dan `python tools\sync_remaining_review_edits.py [--apply] [--no-export]`.
+- Build filter: `python tools\filter_chapter_subtitles.py --chapter N`, `python tools\filter_world_interactions.py`, dan `python tools\filter_remaining_subtitles.py`.
+- `Status`/`Catatan` hanya anotasi review, tidak ikut di-build ke game.
+- Catatan data: Line `471351` (`IE_QQFLTL`) sebelumnya berisi output model loop 255.983 karakter (`F-f-f...`); sudah di-override menjadi `A-anjir...` di `en_source\manual_overrides.tsv` agar workbook valid.
