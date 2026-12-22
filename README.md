@@ -8,7 +8,7 @@
 
 [![Terjemahan](https://img.shields.io/badge/Terjemahan-98.99%25-brightgreen?style=flat-square)](#status-terjemahan)
 [![Worklist](https://img.shields.io/badge/Worklist-100%25-brightgreen?style=flat-square)](#status-terjemahan)
-[![Review Manusia](https://img.shields.io/badge/Review_Manusia-6.238_baris_dimodifikasi-yellow?style=flat-square)](#status-review-manusia)
+[![Review Manusia](https://img.shields.io/badge/Review_Manusia-6.239_baris_dimodifikasi-yellow?style=flat-square)](#status-review-manusia)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64-blue?style=flat-square)](#cara-pasang)
 [![Loader](https://img.shields.io/badge/Loader-Port%20%2F%20Launcher-purple?style=flat-square)](#cara-pasang)
 [![Lisensi](https://img.shields.io/badge/Lisensi-Noncommercial%20%2F%20Boleh%20Dimodifikasi-red?style=flat-square)](LICENSE)
@@ -47,7 +47,7 @@ Hasil tampilan mod di dalam game:
 | Dibiarkan apa adanya | 5.779 (handle media sosial, emoji, angka/simbol, nama resmi) |
 | Teks Inggris yang tersisa | **0** |
 | Baris worklist terjemahan | 458.133 dari 458.133 (100%) |
-| Build terbaru | 23 Desember 2026 (v1.1.0) |
+| Build terbaru | 23 Desember 2026 (v1.1.1) |
 
 Teks yang dibiarkan apa adanya sengaja tidak diterjemahkan, karena mengubahnya justru membuat maknanya salah. Contohnya nama resmi, handle akun, dan emoji.
 
@@ -60,10 +60,10 @@ Teks yang dibiarkan apa adanya sengaja tidak diterjemahkan, karena mengubahnya j
 | **Prologue** (Chapter 1) | 69 |
 | **Chapter 1** (22 misi) | 159 |
 | **Chapter 2** (15 misi) | 9 |
-| Chapter 3–5, World Interactions, Remaining | 6.070 |
-| **Total** | **6.238** |
+| Chapter 3–5, World Interactions, Remaining | 6.071 |
+| **Total** | **6.239** |
 
-*Line dimodifikasi = jumlah baris yang punya override manual di `manual_overrides.tsv` (total 6.238). Rincian lainnya: Chapter 3 = 40 · Chapter 4 = 11 · Chapter 5 = 11 · World Interactions = 264 · Remaining = 5.634 · lain-lain (UI/teks di luar TSV chapter) = 110.*
+*Line dimodifikasi = jumlah baris yang punya override manual di `manual_overrides.tsv` (total 6.239). Rincian lainnya: Chapter 3 = 40 · Chapter 4 = 11 · Chapter 5 = 11 · World Interactions = 264 · Remaining = 5.634 · lain-lain (UI/teks di luar TSV chapter) = 111.*
 
 Baris yang belum terselesaikan review manusia masih memakai hasil terjemahan mesin + QA otomatis.
 
@@ -92,7 +92,7 @@ Panduan lengkap pengisian tabel: [`Localization Table/README.md`](Localization%2
 ## Cara Pasang
 
 1. **Tutup game** sepenuhnya.
-2. Unduh `ANWindonesia.dll` dari [Release v1.1.0](https://github.com/attala28/ANWindonesia/releases/tag/v1.1.0)
+2. Unduh `ANWindonesia.dll` dari [Release v1.1.1](https://github.com/attala28/ANWindonesia/releases/tag/v1.1.1)
    (atau dari folder `release/` di repo ini).
 3. Salin file tersebut ke folder `mods` di dalam folder port/launcher kamu (folder yang berisi `.exe` port tersebut).
 4. Jalankan game. Jika menu pause sudah berbahasa Indonesia, mod aktif.
@@ -107,10 +107,10 @@ Pastikan file yang kamu unduh tidak rusak atau berubah dengan membandingkan SHA-
 Get-FileHash -Algorithm SHA256 release\ANWindonesia.dll
 ```
 
-Hasilnya harus (build terbaru — rilis v1.1.0):
+Hasilnya harus (build terbaru — rilis v1.1.1):
 
 ```
-04116893910f408a2946b4552495d3d4c0073bca6a23d4fb5281817cfa116c92
+1e2aafddefa4f5102ac137f330309a716da7a2ac2a2aca05190d4edb34972b25
 ```
 
 Rilis sebelumnya (v1.0.0, tag `v1.0.0`) punya SHA-256 `e897b06d371c07d77463b94e0eaa482c7ddb15e4ee9f5d2bc1bcf1efe248657c`.
@@ -133,7 +133,7 @@ Jawaban lengkap ada di [`docs/FAQ.md`](docs/FAQ.md). Ringkasannya:
 | [`docs/FAQ.md`](docs/FAQ.md) | Pertanyaan umum dan cara melapor |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Riwayat rilis |
 | [`docs/OWNER_REVIEW.md`](docs/OWNER_REVIEW.md) | Progress review manusia + data modifikasi owner |
-| [`docs/manual_overrides.txt`](docs/manual_overrides.txt) | Daftar 6.238 koreksi manual (line_no, teks, catatan) |
+| [`docs/manual_overrides.txt`](docs/manual_overrides.txt) | Daftar 6.239 koreksi manual (line_no, teks, catatan) |
 | [`docs/TECHNICAL.md`](docs/TECHNICAL.md) | Struktur DLL dan alur kerja terjemahan |
 | [`docs/BUILD.md`](docs/BUILD.md) | Membangun ulang DLL dari source code |
 | [`src/`](src) | Source code pipeline + data terjemahan |

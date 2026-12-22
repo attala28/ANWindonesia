@@ -11,10 +11,10 @@ Update terakhir: **23 Desember 2026** (v1.1.0 / build beta18)
 | **Prologue** (Chapter 1) | 69 |
 | **Chapter 1** (22 misi) | 159 |
 | **Chapter 2** (15 misi) | 9 |
-| Chapter 3–5, World Interactions, Remaining | 6.070 |
-| **Total** | **6.238** |
+| Chapter 3–5, World Interactions, Remaining | 6.071 |
+| **Total** | **6.239** |
 
-> “Line dimodifikasi” = jumlah baris yang punya override manual di `manual_overrides.tsv` (total 6.238). Rincian: Chapter 3 = 40 · Chapter 4 = 11 · Chapter 5 = 11 · World Interactions = 264 · Remaining = 5.634 · lain-lain (UI/teks di luar TSV chapter) = 110.
+> “Line dimodifikasi” = jumlah baris yang punya override manual di `manual_overrides.tsv` (total 6.239). Rincian: Chapter 3 = 40 · Chapter 4 = 11 · Chapter 5 = 11 · World Interactions = 264 · Remaining = 5.634 · lain-lain (UI/teks di luar TSV chapter) = 111.
 
 > Baris yang belum terselesaikan review manusia masih memakai hasil terjemahan mesin + QA otomatis.
 
