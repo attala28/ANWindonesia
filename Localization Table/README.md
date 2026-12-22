@@ -1,5 +1,14 @@
 # Review Table — GTA 6 Localization (Chapter 1–5)
 
+> **Status review manusia (22 Desember 2026):** mod ini sedang dalam **progress review oleh manusia**.
+> **Prologue: 100% sudah direview** (763/763 baris). **Chapter 1: ~50% sudah direview** (~6.800 dari 13.665 baris).
+> Chapter 2–5, World Interactions, dan Remaining subtitles menunggu antrean review.
+>
+> **Mau membantu re-review atau terjemahan?** Download workbook di folder ini, edit kolom `Indonesia`,
+> isi `Status` (`OK` / `Perlu cek` / `Perbaiki`) dan `Catatan`, lalu kirim balik lewat Issues/PR di repo
+> ([github.com/attala28/ANWindonesia](https://github.com/attala28/ANWindonesia)).
+> Bug report: buka tab **Issues**, sertakan nomor `Line` + teks Inggris + terjemahan sekarang + konteks adegan.
+
 Workbook review per chapter (format v2):
 
 | File | Baris | Misi | Sheet |

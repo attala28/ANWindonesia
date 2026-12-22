@@ -8,6 +8,7 @@
 
 [![Terjemahan](https://img.shields.io/badge/Terjemahan-98.99%25-brightgreen?style=flat-square)](#status-terjemahan)
 [![Worklist](https://img.shields.io/badge/Worklist-100%25-brightgreen?style=flat-square)](#status-terjemahan)
+[![Review Manusia](https://img.shields.io/badge/Review_Manusia-Prologue_100%25_%E2%80%A2_Ch1_%7E50%25-yellow?style=flat-square)](#status-review-manusia)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64-blue?style=flat-square)](#cara-pasang)
 [![Loader](https://img.shields.io/badge/Loader-Port%20%2F%20Launcher-purple?style=flat-square)](#cara-pasang)
 [![Lisensi](https://img.shields.io/badge/Lisensi-Noncommercial%20%2F%20Boleh%20Dimodifikasi-red?style=flat-square)](LICENSE)
@@ -46,9 +47,39 @@ Hasil tampilan mod di dalam game:
 | Dibiarkan apa adanya | 5.779 (handle media sosial, emoji, angka/simbol, nama resmi) |
 | Teks Inggris yang tersisa | **0** |
 | Baris worklist terjemahan | 458.133 dari 458.133 (100%) |
-| Build terbaru | 21 Desember 2026, 08:11 |
+| Build terbaru | 22 Desember 2026 (beta11, branch `beta`) |
 
 Teks yang dibiarkan apa adanya sengaja tidak diterjemahkan, karena mengubahnya justru membuat maknanya salah. Contohnya nama resmi, handle akun, dan emoji.
+
+## Status Review Manusia
+
+> **Mod ini saat ini sedang dalam progress review oleh manusia** — baris demi baris dikoreksi manual oleh owner.
+
+| Bagian | Line | Review manusia |
+|---|---:|---|
+| **Prologue** (Chapter 1) | 763 | **100% sudah direview** (763/763 baris) |
+| **Chapter 1** (22 misi) | 13.665 | **~50% sudah direview** (~6.800 dari 13.665 baris) |
+| Chapter 2–5, World Interactions, Remaining | 476.632 | Menunggu antrean review |
+
+Baris yang belum terselesaikan review manusia masih memakai hasil terjemahan mesin + QA otomatis.
+
+## Bantu Review / Laporkan Bug
+
+**Menemukan bug atau teks yang janggal?** Laporkan lewat tab **Issues** — sertakan:
+
+- nomor `Line` (kolom `Line` di workbook review = kunci stabil),
+- teks Inggris aslinya,
+- terjemahan sekarang,
+- konteks adegan/misi.
+
+**Mau membantu re-review atau menerjemahkan?** Tabel review-nya bisa di-download dan dipakai langsung:
+
+1. Buka folder [`Localization Table/`](Localization%20Table) di repo ini.
+2. Download workbook `.xlsx` sesuai bagian yang mau direview (Chapter 1–5, World Interactions, atau Remaining subtitles).
+3. Periksa kolom `English` vs `Indonesia`. Kalau ada yang perlu dikoreksi: edit kolom `Indonesia`, isi `Status` (`OK` / `Perlu cek` / `Perbaiki`) dan `Catatan` (alasan/usulan).
+4. Kirim balik lewat **Issues** (lampirkan file `.xlsx`-nya) atau pull request.
+
+Panduan lengkap pengisian tabel: [`Localization Table/README.md`](Localization%20Table/README.md).
 
 ## Cara Pasang
 
@@ -68,13 +99,15 @@ Pastikan file yang kamu unduh tidak rusak atau berubah dengan membandingkan SHA-
 Get-FileHash -Algorithm SHA256 release\ANWindonesia.dll
 ```
 
-Hasilnya harus:
+Hasilnya harus (sesuai isi folder `release/` saat ini — beta11):
 
 ```
-e897b06d371c07d77463b94e0eaa482c7ddb15e4ee9f5d2bc1bcf1efe248657c
+1634624d9fc9dff0612788c03786a9809dc5a7fa5e6588318e3b0c9d0c800f69
 ```
 
-Ukuran file yang benar: **36.973.568 byte**.
+Rilis stabil v1.0.0 (tag `v1.0.0`) punya SHA-256 `e897b06d371c07d77463b94e0eaa482c7ddb15e4ee9f5d2bc1bcf1efe248657c`.
+
+Ukuran file yang benar: **36.973.568 byte** (semua build).
 
 ## Pertanyaan Umum
 
