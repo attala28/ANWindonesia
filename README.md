@@ -64,7 +64,9 @@ Teks yang dibiarkan apa adanya sengaja tidak diterjemahkan, karena mengubahnya j
 
 Baris yang belum terselesaikan review manusia masih memakai hasil terjemahan mesin + QA otomatis.
 
-Data lengkap progress review + **data modifikasi oleh owner** (39 baris edit langsung + 163 override terkait review): [`docs/OWNER_REVIEW.md`](docs/OWNER_REVIEW.md) · lampiran TSV: [`docs/owner_modifications.tsv`](docs/owner_modifications.tsv).
+> **Catatan owner:** Ini side project dan dikerjakan oleh 1 orang. Review manual memang lama prosesnya — dan saat saya review, ternyata tidak banyak yang diganti karena hasil terjemahan AI hampir sempurna.
+
+Data lengkap progress review + **data modifikasi oleh owner** (39 baris edit langsung + 163 override terkait review): [`docs/OWNER_REVIEW.md`](docs/OWNER_REVIEW.md) · lampiran TSV: [`docs/owner_modifications.tsv`](docs/owner_modifications.tsv). Kedua file ini juga dilampirkan di [Releases v1.1.0](https://github.com/attala28/ANWindonesia/releases/tag/v1.1.0).
 
 ## Bantu Review / Laporkan Bug
 
@@ -87,7 +89,7 @@ Panduan lengkap pengisian tabel: [`Localization Table/README.md`](Localization%2
 ## Cara Pasang
 
 1. **Tutup game** sepenuhnya.
-2. Unduh `ANWindonesia.dll` dari [Release v1.0.0](https://github.com/attala28/ANWindonesia/releases/tag/v1.0.0)
+2. Unduh `ANWindonesia.dll` dari [Release v1.1.0](https://github.com/attala28/ANWindonesia/releases/tag/v1.1.0)
    (atau dari folder `release/` di repo ini).
 3. Salin file tersebut ke folder `mods` di dalam folder port/launcher kamu (folder yang berisi `.exe` port tersebut).
 4. Jalankan game. Jika menu pause sudah berbahasa Indonesia, mod aktif.
@@ -102,13 +104,13 @@ Pastikan file yang kamu unduh tidak rusak atau berubah dengan membandingkan SHA-
 Get-FileHash -Algorithm SHA256 release\ANWindonesia.dll
 ```
 
-Hasilnya harus (sesuai isi folder `release/` saat ini — beta18):
+Hasilnya harus (build terbaru — rilis v1.1.0):
 
 ```
 04116893910f408a2946b4552495d3d4c0073bca6a23d4fb5281817cfa116c92
 ```
 
-Rilis stabil v1.0.0 (tag `v1.0.0`) punya SHA-256 `e897b06d371c07d77463b94e0eaa482c7ddb15e4ee9f5d2bc1bcf1efe248657c`.
+Rilis sebelumnya (v1.0.0, tag `v1.0.0`) punya SHA-256 `e897b06d371c07d77463b94e0eaa482c7ddb15e4ee9f5d2bc1bcf1efe248657c`.
 
 Ukuran file yang benar: **36.973.568 byte** (semua build).
 
