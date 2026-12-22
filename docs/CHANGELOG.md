@@ -3,6 +3,16 @@
 Semua tanggal 2026. Proyek: **ANWindonesia** — lokalisasi Bahasa Indonesia untuk
 GTA 6 (PC port/loader VODKA).
 
+## 2026-12-22 — BETA: review Chapter 1 lanjutan + rebuild (beta6)
+
+- **Status:** rilis beta di branch `beta`; sudah di-push ke GitHub.
+- **Recalibration (443480–443497):** terjemahan yang bergeser satu baris diperbaiki; 443497 diterjemahkan ulang.
+- **Pipework:** 8 baris direvisi (387237, 387240, 387252, 387253, 387258, 387275, 387301, 387455).
+- **Gone Fishing:** 482255 dan 482740 direvisi.
+- **Sumber:** `src/en_source/manual_overrides.tsv` (6.151 entri).
+- **Build:** `release/ANWindonesia.dll` sha256 `d4d701c673dd428581ba4740a6dde529be92c314df9387608b1eb18b44e64fdc`.
+- **Belum dites in-game** untuk beta6.
+
 ## 2026-12-22 — BETA lokal: review Chapter 1 (45 override) + rebuild
 
 - **Status:** build beta lokal di branch `beta`; **belum di-push / belum dirilis ke GitHub**.
