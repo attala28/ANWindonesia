@@ -32,6 +32,14 @@ GTA 6 (PC port/loader VODKA).
 - **Override:** `src/en_source/manual_overrides.tsv` 6.206 -> 6.212 entri.
 - **Build:** `release/ANWindonesia.dll` sha256 `450f9ef71d39ded36c80207848790c1ff82313fb2e9b5fbcf9d7dec87e4a9b52` (verify bad=0, sim_bad=0).
 
+## 2026-12-23 — BETA: beta16 (edit user Chapter 1 “man” + bersihkan flag man)
+
+- **Status:** rilis beta di branch `beta`; sudah di-push ke GitHub.
+- **beta16:** 21 baris Chapter 1 (Gone Fishing, Pipework, Unwanted Attention, dll.) diedit user — sapaan “man” dihapus/diganti “bro” atau kalimat lain. Edit user diserap via sync review.
+- **Review table:** semua flag “man” dihapus (dianggap tone karakter / sudah fine). Fokus review tinggal “cewek” + “girl”.
+- **Override:** `src/en_source/manual_overrides.tsv` 6.212 -> 6.233 entri.
+- **Build:** `release/ANWindonesia.dll` sha256 `e2063f624628e9daae208c10d7308938698213fd2ad92d0166dbaf49a51f47b7` (verify bad=0, sim_bad=0).
+
 ## 2026-12-22 — BETA: beta7–beta11 + Localization Table ke repo
 
 - **Status:** rilis beta di branch `beta`; sudah di-push ke GitHub.

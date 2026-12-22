@@ -1,9 +1,9 @@
-# DLL pack manifest - 2026-12-23 00:36:10
+# DLL pack manifest - 2026-12-23 01:15:10
 # source: base game container DLL (pristine local backup)  sha256=65ab5ece3649d720563228dfa15bfab7a7eb32586f6530766efc6d9360d0ffa0
-# output: ANWindonesia.dll  sha256=450f9ef71d39ded36c80207848790c1ff82313fb2e9b5fbcf9d7dec87e4a9b52
+# output: ANWindonesia.dll  sha256=e2063f624628e9daae208c10d7308938698213fd2ad92d0166dbaf49a51f47b7
 # table: 0x7fdb0 .. 0x945f30 (575000 records) | pool: 0x945f3c .. 0x20d42e5 (24699817 bytes)
 # hashes: translated=575000 english_fallback=0 total=575000 (autokeep kept-as-is=10200)
-# pool used=21663699 spare=3036118 bytes
+# pool used=21663667 spare=3036150 bytes
 # translation sources: api_results/*/*.json (latest mtime wins) + DUP resolve + manual overrides
 # notice: 2 embedded container license block(s) replaced with ANW notice (size-preserving)
 # signature: "Indonesia Localization (c) 2026 ANW" written into 47-byte trailer padding
