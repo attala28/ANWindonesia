@@ -47,7 +47,7 @@ Hasil tampilan mod di dalam game:
 | Dibiarkan apa adanya | 5.779 (handle media sosial, emoji, angka/simbol, nama resmi) |
 | Teks Inggris yang tersisa | **0** |
 | Baris worklist terjemahan | 458.133 dari 458.133 (100%) |
-| Build terbaru | 22 Desember 2026 (beta11, branch `beta`) |
+| Build terbaru | 23 Desember 2026 (beta12, branch `beta`) |
 
 Teks yang dibiarkan apa adanya sengaja tidak diterjemahkan, karena mengubahnya justru membuat maknanya salah. Contohnya nama resmi, handle akun, dan emoji.
 
@@ -99,10 +99,10 @@ Pastikan file yang kamu unduh tidak rusak atau berubah dengan membandingkan SHA-
 Get-FileHash -Algorithm SHA256 release\ANWindonesia.dll
 ```
 
-Hasilnya harus (sesuai isi folder `release/` saat ini — beta11):
+Hasilnya harus (sesuai isi folder `release/` saat ini — beta12):
 
 ```
-1634624d9fc9dff0612788c03786a9809dc5a7fa5e6588318e3b0c9d0c800f69
+4212ef1258f7297626f47cd045706e990c33943ba63136ac1818d37376920f38
 ```
 
 Rilis stabil v1.0.0 (tag `v1.0.0`) punya SHA-256 `e897b06d371c07d77463b94e0eaa482c7ddb15e4ee9f5d2bc1bcf1efe248657c`.
