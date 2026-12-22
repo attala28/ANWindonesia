@@ -92,7 +92,7 @@ Panduan lengkap pengisian tabel: [`Localization Table/README.md`](Localization%2
 ## Cara Pasang
 
 1. **Tutup game** sepenuhnya.
-2. Unduh `ANWindonesia.dll` dari [Release v1.1.1](https://github.com/attala28/ANWindonesia/releases/tag/v1.1.1)
+2. Unduh `ANWindonesia_v1.1.1.dll` dari [Release v1.1.1](https://github.com/attala28/ANWindonesia/releases/tag/v1.1.1)
    (atau dari folder `release/` di repo ini).
 3. Salin file tersebut ke folder `mods` di dalam folder port/launcher kamu (folder yang berisi `.exe` port tersebut).
 4. Jalankan game. Jika menu pause sudah berbahasa Indonesia, mod aktif.
@@ -104,7 +104,7 @@ Panduan lengkap, termasuk cara cek file dan cara kembali ke versi asli, ada di [
 Pastikan file yang kamu unduh tidak rusak atau berubah dengan membandingkan SHA-256-nya:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 release\ANWindonesia.dll
+Get-FileHash -Algorithm SHA256 release\ANWindonesia_v1.1.1.dll
 ```
 
 Hasilnya harus (build terbaru — rilis v1.1.1):
@@ -147,7 +147,7 @@ dibangun ulang dan diaudit tanpa API key. Panduan rebuild:
 
 ## English Overview
 
-**Indonesia Localization** is an open-source Indonesian translation mod for **Grand Theft Auto VI** on Windows x64. Install `release/ANWindonesia.dll` into the `mods` folder of your PC port/launcher. Only VODKA has been tested so far. The translation covers all 575,000 text slots: 569,221 translated into Indonesian and 5,779 intentionally kept as-is (social handles, emoji, numbers, official names). No English fallback text remains. **This project is completely FREE ? if you paid for it, you were scammed.**
+**Indonesia Localization** is an open-source Indonesian translation mod for **Grand Theft Auto VI** on Windows x64. Install `release/ANWindonesia_v1.1.1.dll` into the `mods` folder of your PC port/launcher. Only VODKA has been tested so far. The translation covers all 575,000 text slots: 569,221 translated into Indonesian and 5,779 intentionally kept as-is (social handles, emoji, numbers, official names). No English fallback text remains. **This project is completely FREE ? if you paid for it, you were scammed.**
 
 ## Lisensi
 
