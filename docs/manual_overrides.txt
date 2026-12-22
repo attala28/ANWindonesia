@@ -1,5 +1,5 @@
-# manual_overrides.txt - salinan dari src/en_source/manual_overrides.tsv (v1.1.0)
-# Format: line_no <TAB> fix <TAB> note   | total 6.238 entri
+# manual_overrides.txt - salinan dari src/en_source/manual_overrides.tsv (v1.1.1)
+# Format: line_no <TAB> fix <TAB> note   | total 6.239 entri
 # Sumber resmi tetap: src/en_source/manual_overrides.tsv
 
 line_no	fix	note
@@ -5229,6 +5229,7 @@ line_no	fix	note
 270402	Junkies yang dia gaulin punya camp juga di seberang Aline's. NW 11th sama Del Rio. Mungkin nigga lagi di situ.	E37: nigga/niggas dipertahankan verbatim (revisi terarah 2026-12-21; applied di DLL, menunggu konfirmasi in-game)
 271469	Perampokan Kecil Beruntun	Konsistensi UI: Stick Up Spree -> Perampokan Kecil Beruntun
 271775	Security	E35 cleanup sistemik: satpam->security mengikuti rule Security
+272008	Loot	Default English: prompt "Loot" (sebelumnya "Jarahan" - kaku)
 272206	Provokasi	E32: Provoke -> Provokasi (juga menutup DUP 302250/303014)
 272337	Damage	Review owner 21/12: label stat senjata "Damage" dipertahankan "Damage" (bukan Kerusakan)
 272584	Rampok toko pegadaian	Konsistensi UI: Rob the payday store -> Rampok toko pegadaian
@@ -5455,6 +5456,7 @@ line_no	fix	note
 385242	Hei, gimana kalau lo tinggalin gue aja?	E18: hey->heh diperbaiki jadi Hei/hei (deterministik, 2026-12-21)
 385834	Gue tau lo gak bakal ngaco jauh-jauh di sini, sekarang, nigga.	E34: nigga/niggas dipertahankan verbatim (audit pasca-run penuh)
 386892	Tolong jangan. Brian mau ganja ini, bakal gue ambilin ganjanya. Makanya dia bayar gue.	Update review user (Chapter 1 - Unwanted Attention)
+386912	Anjir! Lo lagi ngapain sih ?	Update review (2026-12-23, Chapter 1 - Unwanted Attention)
 386940	Waduh, gue salah apa?	Update review user (Chapter 1 - Unwanted Attention)
 387237	Suasana di sini bakal jadi sangat kreatif, guys! Benar-benar perubahan arah yang tak terduga, Clyde.	Review manual Pipework (user, xlsx): koreksi terjemahan
 387240	Kecuali... lo pengin gue lakuin?	Review manual Pipework (user, xlsx): koreksi terjemahan
@@ -5464,6 +5466,7 @@ line_no	fix	note
 387275	~sl:0:4.5~Ugh, iya, gue juga sibuk banget. Banyak... hal seru.~sl:0.25~Lagian, gue naik jabatan!	Review manual Pipework (user, xlsx): koreksi terjemahan
 387277	Oh iya, lo nggak peduli. Kaget. Plunger-nya di kamar mandi seberang lorong.	Beta Chapter 1 review (Pipework): koreksi hasil review manual
 387301	Jangan bikin canggung deh. Ayolah	Review manual Pipework (user, xlsx): koreksi terjemahan
+387353	~sl:0:2.31~Penyewa sialan….~sl:0.33:3.5~Siapa sih yang mau nginep di rumah orang pas liburan?~sl:1.1~Komunis goblok nggak punya malu, itu siapa.	Update review (2026-12-23, Chapter 1 - Pipework)
 387455	Mustahil mereka segoblok ini ninggalin rongsokan di sini!	Review manual Pipework (user, xlsx): koreksi terjemahan
 387923	Uh, Lu...~n~~m~-Cia.	Beta Chapter 1 review (Down to Earth): koreksi hasil review manual
 388717	Semua aman, Jason?	Update review user (Chapter 1 - Lab Fees)
@@ -5781,13 +5784,32 @@ line_no	fix	note
 481935	~sl:0:1.86~Biar gue yang ngomong semua.~sl:0:2.92~Biar gue yang urusin, dan gue bakal jaga lo.~sl:0~Itu yang gue lakuin.	Beta Chapter 1 review (Gone Fishing): koreksi hasil review manual
 482184	~sl:0:1.94~D'oh! Oh, sialan!~sl:0.21~Gas! Ahh!	Beta Chapter 1 review (Gone Fishing): koreksi hasil review manual
 482197	~sl:1.05:1.43~Gila, gue ngerasa hidup!~sl:0:3.54~Kayak ada listrik ngalir di badan gue. Rasanya elektriek!~sl:1.09:4.72~Gue lagi dalam flow state, gentlemen... tak terbendung.~sl:0.3~Lo bisa liat banyak banget dari sini, man!	Beta Chapter 1 review (Gone Fishing): koreksi hasil review manual
+482203	Liat nih orang-orang!	Update review (2026-12-23, Chapter 1 - Gone Fishing)
+482213	"Ingat nggak yang gue ajarin? Naikin ketinggiannya!	Update review (2026-12-23, Chapter 1 - Gone Fishing)
+482214	Gue sumpah duit kita ada di sini, ambil!	Update review (2026-12-23, Chapter 1 - Gone Fishing)
+482237	Kingfishers, gak ada yang gak bisa gue beresin.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
+482241	Hei, bro, gue mulai khawatir sama Donnie.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
+482250	Ayo, bro. Kita harus sampai ke Dodo.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
 482255	Sialan... Sebentar lagi bakal pecah.	Beta Chapter 1 review (Gone Fishing): koreksi hasil review manual
+482277	Gue beruntung bisa keluar dari situ, tau? Dan pesawatnya baik-baik aja.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
+482279	Lo ngapain sih? Ayo!	Update review (2026-12-23, Chapter 1 - Gone Fishing)
+482287	Jason, kita mau jalan atau gimana? Gue ngikut lo.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
+482294	Hei, bro, ada duit di trailer di sini. Gue yakin.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
+482297	hajar dia sampai tepar, man!	Update review (2026-12-23, Chapter 1 - Gone Fishing)
+482308	Ayo, bro, keluarin gue dari sini!	Update review (2026-12-23, Chapter 1 - Gone Fishing)
 482311	~sl:2.02:1.06~Anjir!~sl:3.78:1.61~Iya... pengecut...	Beta Chapter 1 review (Gone Fishing): koreksi hasil review manual
+482329	~sl:0:1.29~Kita gak bisa balikin coke-nya.~sl:0.64:1.67~Donnie bisa jadi makanan harimau, bro,~sl:0.12~biarin dia jual tuh barang.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
+482330	Hei, bro, balik ke sini!	Update review (2026-12-23, Chapter 1 - Gone Fishing)
+482350	Gue harus keluar dari sini, bro!	Update review (2026-12-23, Chapter 1 - Gone Fishing)
+482363	~sl:0:1.7~Woah! Lo baik-baik aja?~sl:0.22~Balik ke perahu. Lo bikin gue merinding, bro.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
+482380	Kerja keras banget ya kita?	Update review (2026-12-23, Chapter 1 - Gone Fishing)
+482412	Gue beruntung bisa keluar dari situ, tau? Dan pesawatnya baik-baik aja.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
 482498	~sl:0:2.34~Lo bawa gue ke mana? Ini penculikan?~sl:0.01:2.54~Udah gue bilang, para freak Grassrivers itu bikin gue merinding.~sl:0.04~Gue udah cukup trauma.	Beta Chapter 1 review (Gone Fishing): koreksi hasil review manual
 482563	Ya, ya, kalau gue suruh.	Beta Chapter 1 review (Gone Fishing): koreksi hasil review manual
 482608	Cuma pengin tahu gambaran waktunya aja sih, paham kan?	Beta Chapter 1 review (Gone Fishing): koreksi hasil review manual
 482740	Sadar, bro, ayo!	Beta Chapter 1 review (Gone Fishing): koreksi hasil review manual
 482746	Apa yang nggak disuka? Hidup di bawah sini gampang kok. Sebagian besar sih.	Beta Chapter 1 review (Gone Fishing): koreksi hasil review manual
+482783	Kingfishers, gak ada yang gak bisa gue beresin.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
 483030	~sl:0:2.11~Kapalnya. Udah lo periksa?~sl:0.98~Aus... bolong-bolong... tetek, bokong.	Beta Chapter 1 review (Gone Fishing): koreksi hasil review manual
 483124	'Ey, hei, hei! Jangan terbang LAGI, bro! Ngapain lo?	E18: hey->heh diperbaiki jadi Hei/hei (deterministik, 2026-12-21)
 483329	Ho!	Beta Chapter 1 review (Clear Skies): koreksi hasil review manual
@@ -5858,6 +5880,7 @@ line_no	fix	note
 487228	Aku nggak nyangka bakal dapet konselor baru sekarang.	Update review user (Chapter 1 - Prologue)
 487250	Aku harus.~n~~m~Hmm.	Update review user (Chapter 1 - Prologue)
 487264	Lo lambat banget.	Hapus sapaan "cewek" (vocative filler) - Chapter 1 Prologue
+487265	Dia nggak macem-macem	Update review (2026-12-23, Chapter 1 - Prologue)
 487271	Ugh. Dasar brengsek jorok!	Beta Chapter 1 review (Prologue): koreksi hasil review manual
 487277	Lo bikin hati orang patah.	Hapus sapaan "cewek" (vocative filler) - Chapter 1 Prologue
 487304	Aku nggak inget separuh dari yang terjadi waktu itu.	Update review user (Chapter 1 - Prologue)
@@ -6071,6 +6094,10 @@ line_no	fix	note
 522925	Hei, gue bikin kopi.	E18: hey->heh diperbaiki jadi Hei/hei (deterministik, 2026-12-21)
 524297	~sl:0:4.55~Jonny, gue tau soal ekonomi sialan ini. J-Jonny, Jonny, d-d-dengerin, bro, hei.~sl:0:2.81~Gue suka lo, gue kenal lo, jadi gue bakal percaya lo~sl:0:2.42~buat nggak bilang siapa-siapa soal yang mau gue tawarin.~sl:0~Interior Santo Capra custom.	E18: hey->heh diperbaiki jadi Hei/hei (deterministik, 2026-12-21)
 531489	Whoa, hei! Bukan gue!	E18: hey->heh diperbaiki jadi Hei/hei (deterministik, 2026-12-21)
+532235	Ya, tahan pose-nya, beb, dan... lambaikan tangan ke penonton.	Update review (2026-12-23, Chapter 2 - Girls' Trip)
+532353	Udah pada selesai, beb?	Update review (2026-12-23, Chapter 2 - Girls' Trip)
+532394	~sl:0:1.3~Girl, mending lo gerak.~sl:0.02~kayaknya Dunk masih di dalam bareng orang-orang itu.	Update review (2026-12-23, Chapter 2 - Girls' Trip)
+532548	Ke galangan kapal lama! Gas, beb!	Update review (2026-12-23, Chapter 2 - Girls' Trip)
 534718	Brengsek kecil, hei! Push-up dulu baru hadapin gue!	E18: hey->heh diperbaiki jadi Hei/hei (deterministik, 2026-12-21)
 537225	In Spanish: Diam, balik ke sini!	E22: baris 'In Spanish:' diterjemah ulang (prefix + Spanyol dipertahankan)
 537270	In Spanish: Mundur! Mundur!	E22: baris 'In Spanish:' diterjemah ulang (prefix + Spanyol dipertahankan)
@@ -6215,29 +6242,3 @@ line_no	fix	note
 577569	Yo, hei! Apa-apaan?	E18: hey->heh diperbaiki jadi Hei/hei (deterministik, 2026-12-21)
 577574	Cewek gue, cewek gue, cewek gue! Hei, Luxe...	E18: hey->heh diperbaiki jadi Hei/hei (deterministik, 2026-12-21)
 577617	Hei, mama...	E18: hey->heh diperbaiki jadi Hei/hei (deterministik, 2026-12-21)
-386912	Anjir! Lo lagi ngapain sih ?	Update review (2026-12-23, Chapter 1 - Unwanted Attention)
-387353	~sl:0:2.31~Penyewa sialan….~sl:0.33:3.5~Siapa sih yang mau nginep di rumah orang pas liburan?~sl:1.1~Komunis goblok nggak punya malu, itu siapa.	Update review (2026-12-23, Chapter 1 - Pipework)
-482203	Liat nih orang-orang!	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482213	"Ingat nggak yang gue ajarin? Naikin ketinggiannya!	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482214	Gue sumpah duit kita ada di sini, ambil!	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482237	Kingfishers, gak ada yang gak bisa gue beresin.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482241	Hei, bro, gue mulai khawatir sama Donnie.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482250	Ayo, bro. Kita harus sampai ke Dodo.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482277	Gue beruntung bisa keluar dari situ, tau? Dan pesawatnya baik-baik aja.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482279	Lo ngapain sih? Ayo!	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482287	Jason, kita mau jalan atau gimana? Gue ngikut lo.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482294	Hei, bro, ada duit di trailer di sini. Gue yakin.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482297	hajar dia sampai tepar, man!	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482308	Ayo, bro, keluarin gue dari sini!	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482329	~sl:0:1.29~Kita gak bisa balikin coke-nya.~sl:0.64:1.67~Donnie bisa jadi makanan harimau, bro,~sl:0.12~biarin dia jual tuh barang.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482330	Hei, bro, balik ke sini!	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482350	Gue harus keluar dari sini, bro!	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482363	~sl:0:1.7~Woah! Lo baik-baik aja?~sl:0.22~Balik ke perahu. Lo bikin gue merinding, bro.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482380	Kerja keras banget ya kita?	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482412	Gue beruntung bisa keluar dari situ, tau? Dan pesawatnya baik-baik aja.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-482783	Kingfishers, gak ada yang gak bisa gue beresin.	Update review (2026-12-23, Chapter 1 - Gone Fishing)
-532235	Ya, tahan pose-nya, beb, dan... lambaikan tangan ke penonton.	Update review (2026-12-23, Chapter 2 - Girls' Trip)
-532353	Udah pada selesai, beb?	Update review (2026-12-23, Chapter 2 - Girls' Trip)
-532394	~sl:0:1.3~Girl, mending lo gerak.~sl:0.02~kayaknya Dunk masih di dalam bareng orang-orang itu.	Update review (2026-12-23, Chapter 2 - Girls' Trip)
-532548	Ke galangan kapal lama! Gas, beb!	Update review (2026-12-23, Chapter 2 - Girls' Trip)
-487265	Dia nggak macem-macem	Update review (2026-12-23, Chapter 1 - Prologue)

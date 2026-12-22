@@ -3,6 +3,13 @@
 Semua tanggal 2026. Proyek: **ANWindonesia** — lokalisasi Bahasa Indonesia untuk
 GTA 6 (PC port/loader VODKA).
 
+## 2026-12-23 — RILIS v1.1.1 / BETA beta19 (prompt Loot default English)
+
+- **Rilis penuh v1.1.1** (tag `v1.1.1`) — perbaikan kecil di atas v1.1.0.
+- **beta19:** prompt looting mayat UI “Loot” (worklist line 272008 + 4 DUP hash) dikembalikan ke default English “Loot” (sebelumnya “Jarahan” — kaku).
+- **Override:** `src/en_source/manual_overrides.tsv` 6.238 -> 6.239 entri.
+- **Build:** `release/ANWindonesia.dll` sha256 `1e2aafddefa4f5102ac137f330309a716da7a2ac2a2aca05190d4edb34972b25` (verify bad=0, sim_bad=0).
+
 ## 2026-12-23 — RILIS v1.1.0 (full release, build beta18)
 
 - **Rilis penuh v1.1.0 dipublikasikan di GitHub Releases** (tag `v1.1.0`, bukan pre-release).
