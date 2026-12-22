@@ -48,6 +48,13 @@ GTA 6 (PC port/loader VODKA).
 - **Override:** `src/en_source/manual_overrides.tsv` 6.233 -> 6.237 entri.
 - **Build:** `release/ANWindonesia.dll` sha256 `4d7907e0251dafd90fc1c0ad4dd3f04f90a4d53ee6220966c85476ab2e8930ee` (verify bad=0, sim_bad=0).
 
+## 2026-12-23 — BETA: beta18 (edit user Prologue)
+
+- **Status:** rilis beta di branch `beta`; sudah di-push ke GitHub.
+- **beta18:** 1 baris Prologue diedit user — 487265: “Dia nggak bohong.” -> “Dia nggak macem-macem” (EN: “He’s straight.”).
+- **Override:** `src/en_source/manual_overrides.tsv` 6.237 -> 6.238 entri.
+- **Build:** `release/ANWindonesia.dll` sha256 `04116893910f408a2946b4552495d3d4c0073bca6a23d4fb5281817cfa116c92` (verify bad=0, sim_bad=0).
+
 ## 2026-12-22 — BETA: beta7–beta11 + Localization Table ke repo
 
 - **Status:** rilis beta di branch `beta`; sudah di-push ke GitHub.
