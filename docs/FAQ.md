@@ -59,3 +59,6 @@ A: Nama ini dipakai sejak 2026-12-20 untuk file mod `ANWindonesia.dll`.
 **Q: Untuk kolaborator — di mana dokumentasi pipeline lengkap?**
 A: Dokumen internal proyek (tidak dipublikasikan di repo ini). Ringkasan
 arsitektur ada di `docs\TECHNICAL.md`.
+
+**Q: VirusTotal / antivirus mendeteksi ANWindonesia.dll sebagai trojan?**
+A: Itu false positive. DLL mod game di-load ke proses game (DLL injection/hijack), jadi heuristik antivirus — biasanya berlabel `DLLhijack`, `ML/Generic`, `high.ml.score` — sering ikut menandai. File ini dibuat dari container VODKA asli dan hanya tabel teks yang diubah in-place (ukuran & offset sama; verifikasi build: byte sebelum tabel & sesudah pool identik). Source code + pipeline build ada di `src/` (`docs/BUILD.md`) — bisa dibangun ulang sendiri dan bandingkan SHA-256-nya.
