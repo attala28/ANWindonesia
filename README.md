@@ -55,12 +55,15 @@ Teks yang dibiarkan apa adanya sengaja tidak diterjemahkan, karena mengubahnya j
 
 > **Mod ini saat ini sedang dalam progress review oleh manusia** — baris demi baris dikoreksi manual oleh owner.
 
-| Bagian | Line | Review manusia |
+| Bagian | Line dimodifikasi | Review manusia |
 |---|---:|---|
-| **Prologue** (Chapter 1) | 763 | **100% sudah direview** (763/763 baris) |
-| **Chapter 1** (22 misi) | 13.665 | **~50% sudah direview** (~6.800 dari 13.665 baris) |
-| **Chapter 2** (15 misi) | 4.272 | **~20% sudah direview** (~850 dari 4.272 baris) |
-| Chapter 3–5, World Interactions, Remaining | 472.360 | Menunggu antrean review |
+| **Prologue** (Chapter 1) | 69 | **100% sudah direview** |
+| **Chapter 1** (22 misi) | 159 | **~50% sudah direview** |
+| **Chapter 2** (15 misi) | 9 | **~20% sudah direview** |
+| Chapter 3–5, World Interactions, Remaining | 6.070 | Menunggu antrean review |
+| **Total** | **6.238** | |
+
+*Line dimodifikasi = jumlah baris yang punya override manual di `manual_overrides.tsv` (total 6.238). Rincian lainnya: Chapter 3 = 40 · Chapter 4 = 11 · Chapter 5 = 11 · World Interactions = 264 · Remaining = 5.634 · lain-lain (UI/teks di luar TSV chapter) = 110.*
 
 Baris yang belum terselesaikan review manusia masih memakai hasil terjemahan mesin + QA otomatis.
 
