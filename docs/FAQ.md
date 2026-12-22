@@ -46,7 +46,7 @@ ukuran file & offset tidak berubah). Save tidak tersentuh.
 
 **Q: Cara rollback ke teks asli?**
 A: Salin kembali file backup asli container (disimpan lokal di folder proyek,
-tidak dipublikasikan) atau hapus `ANWindonesia.dll` dari folder `mods`. Detail di
+tidak dipublikasikan) atau hapus `ANWindonesia_v1.1.1.dll` dari folder `mods`. Detail di
 `docs/INSTALL.md`.
 
 **Q: Game crash setelah pasang?**
@@ -54,11 +54,11 @@ A: Verifikasi sha256 (salinan mungkin terpotong), pastikan game ditutup saat
 menyalin, lalu pasang ulang. Jika masih: rollback dan laporkan.
 
 **Q: Kenapa nama mod ANWindonesia?**
-A: Nama ini dipakai sejak 2026-12-20 untuk file mod `ANWindonesia.dll`.
+A: Nama ini dipakai sejak 2026-12-20 untuk file mod `ANWindonesia_v1.1.1.dll`.
 
 **Q: Untuk kolaborator — di mana dokumentasi pipeline lengkap?**
 A: Dokumen internal proyek (tidak dipublikasikan di repo ini). Ringkasan
 arsitektur ada di `docs\TECHNICAL.md`.
 
-**Q: VirusTotal / antivirus mendeteksi ANWindonesia.dll sebagai trojan?**
+**Q: VirusTotal / antivirus mendeteksi ANWindonesia_v1.1.1.dll sebagai trojan?**
 A: Itu false positive. DLL mod game di-load ke proses game (DLL injection/hijack), jadi heuristik antivirus — biasanya berlabel `DLLhijack`, `ML/Generic`, `high.ml.score` — sering ikut menandai. File ini dibuat dari container VODKA asli dan hanya tabel teks yang diubah in-place (ukuran & offset sama; verifikasi build: byte sebelum tabel & sesudah pool identik). Source code + pipeline build ada di `src/` (`docs/BUILD.md`) — bisa dibangun ulang sendiri dan bandingkan SHA-256-nya.
