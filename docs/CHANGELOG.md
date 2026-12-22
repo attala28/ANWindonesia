@@ -18,6 +18,13 @@ GTA 6 (PC port/loader VODKA).
 - **Override:** `src/en_source/manual_overrides.tsv` 6.195 -> 6.205 entri.
 - **Build:** `release/ANWindonesia.dll` sha256 `4f4eb9a5c88e31c1687140d95d44533ddf4825425e357403200711dcf81e97cc` (verify bad=0, sim_bad=0).
 
+## 2026-12-23 — BETA: beta14 (interjeksi 486984)
+
+- **Status:** rilis beta di branch `beta`; sudah di-push ke GitHub.
+- **beta14:** baris 486984 (Prologue) — interjeksi ‘Girl.’ yang sebelumnya ‘Cewek.’ diubah menjadi ‘Duh.’ (interjeksi natural, bukan terjemahan literal).
+- **Override:** `src/en_source/manual_overrides.tsv` 6.205 -> 6.206 entri.
+- **Build:** `release/ANWindonesia.dll` sha256 `3fea669b641b384603511273bcca206f469a48e1db551cc153e2d7cb9d136582` (verify bad=0, sim_bad=0).
+
 ## 2026-12-22 — BETA: beta7–beta11 + Localization Table ke repo
 
 - **Status:** rilis beta di branch `beta`; sudah di-push ke GitHub.
