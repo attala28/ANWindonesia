@@ -3,7 +3,7 @@
 ![Banner Indonesia Localization](docs/assets/banner.jpg)
 
 > ### THIS PROJECT IS COMPLETELY FREE
-> **Proyek ini 100% gratis dan tidak untuk dijual.** Jika kamu mendapatkannya dengan membayar, itu penipuan.
+> **Proyek ini 100% gratis dan tidak untuk dijual.** Jika kamu mendapatkannya dengan membayar, itu penipuan. Sumber resmi satu-satunya: [github.com/attala28/ANWindonesia](https://github.com/attala28/ANWindonesia).
 
 
 [![Terjemahan](https://img.shields.io/badge/Terjemahan-98.99%25-brightgreen?style=flat-square)](#status-terjemahan)
