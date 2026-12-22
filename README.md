@@ -123,7 +123,6 @@ Jawaban lengkap ada di [`docs/FAQ.md`](docs/FAQ.md). Ringkasannya:
 
 - **Apakah nama file DLL boleh diubah?** Boleh. Loader memindai seluruh isi folder `mods`.
 - **Apakah mod ini mengubah save game?** Tidak.
-- **Antivirus/VirusTotal mendeteksi DLL sebagai trojan?** Itu false positive — DLL mod di-load ke proses game, jadi heuristik seperti `DLLhijack`/`ML` bisa ikut menandai. Lihat [`docs/FAQ.md`](docs/FAQ.md).
 - **Bagaimana cara melaporkan terjemahan yang kurang tepat?** Buka tab Issues dan sertakan teks Inggris, terjemahan sekarang, dan konteks adegannya.
 
 ## Dokumentasi
