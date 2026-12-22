@@ -11,6 +11,13 @@ GTA 6 (PC port/loader VODKA).
 - **Build:** `release/ANWindonesia.dll` sha256 `4212ef1258f7297626f47cd045706e990c33943ba63136ac1818d37376920f38` (verify bad=0, sim_bad=0).
 - **Workbook:** `Localization Table/chapter1_review_table.xlsx` regenerasi.
 
+## 2026-12-23 — BETA: beta13 (hapus sapaan ‘cewek’ vocative filler + 2 edit user)
+
+- **Status:** rilis beta di branch `beta`; sudah di-push ke GitHub.
+- **beta13:** 6 baris Prologue — sapaan ‘cewek’ (vocative filler akhir/awal kalimat) dihapus karena terdengar kaku/dubbing; pada 486842 frasa benda ‘cewek bule’ dipertahankan. Ditambah 2 edit user (486796, 487019).
+- **Override:** `src/en_source/manual_overrides.tsv` 6.195 -> 6.205 entri.
+- **Build:** `release/ANWindonesia.dll` sha256 `4f4eb9a5c88e31c1687140d95d44533ddf4825425e357403200711dcf81e97cc` (verify bad=0, sim_bad=0).
+
 ## 2026-12-22 — BETA: beta7–beta11 + Localization Table ke repo
 
 - **Status:** rilis beta di branch `beta`; sudah di-push ke GitHub.
