@@ -3,6 +3,14 @@
 Semua tanggal 2026. Proyek: **ANWindonesia** — lokalisasi Bahasa Indonesia untuk
 GTA 6 (PC port/loader VODKA).
 
+## 2026-12-23 — BETA: beta12 (register Prologue, 2 baris tanpa label)
+
+- **Status:** rilis beta di branch `beta`; sudah di-push ke GitHub.
+- **beta12:** 2 baris dialog Lucia–Stefanie yang tidak memiliki label percakapan ikut diubah ke register profesional kamu/aku (486840, 486892). Total 36 baris wawancara kini konsisten.
+- **Override:** `src/en_source/manual_overrides.tsv` 6.195 -> 6.197 entri.
+- **Build:** `release/ANWindonesia.dll` sha256 `4212ef1258f7297626f47cd045706e990c33943ba63136ac1818d37376920f38` (verify bad=0, sim_bad=0).
+- **Workbook:** `Localization Table/chapter1_review_table.xlsx` regenerasi.
+
 ## 2026-12-22 — BETA: beta7–beta11 + Localization Table ke repo
 
 - **Status:** rilis beta di branch `beta`; sudah di-push ke GitHub.
