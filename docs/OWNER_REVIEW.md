@@ -1,6 +1,6 @@
 # Data Review & Modifikasi Owner — ANWindonesia
 
-Update terakhir: **23 Desember 2026** (v1.1.0 / build beta18)
+Update terakhir: **23 Desember 2026** (v1.1.2 / build beta21)
 
 > **Catatan owner:** Ini side project dan dikerjakan oleh 1 orang. Review manual memang lama prosesnya — dan saat saya review, ternyata tidak banyak yang diganti karena hasil terjemahan AI hampir sempurna.
 
@@ -11,16 +11,16 @@ Update terakhir: **23 Desember 2026** (v1.1.0 / build beta18)
 | **Prologue** (Chapter 1) | 69 |
 | **Chapter 1** (22 misi) | 159 |
 | **Chapter 2** (15 misi) | 9 |
-| Chapter 3–5, World Interactions, Remaining | 6.071 |
-| **Total** | **6.239** |
+| Chapter 3–5, World Interactions, Remaining | 7.148 |
+| **Total** | **7.316** |
 
-> “Line dimodifikasi” = jumlah baris yang punya override manual di `manual_overrides.tsv` (total 6.239). Rincian: Chapter 3 = 40 · Chapter 4 = 11 · Chapter 5 = 11 · World Interactions = 264 · Remaining = 5.634 · lain-lain (UI/teks di luar TSV chapter) = 111.
+> “Line dimodifikasi” = jumlah baris yang punya override manual di `manual_overrides.tsv` (total 7.316). Rincian: Chapter 3 = 40 · Chapter 4 = 11 · Chapter 5 = 11 · World Interactions = 264 · Remaining = 5.634 · lain-lain (UI/teks di luar TSV chapter) = 1.188.
 
 > Baris yang belum terselesaikan review manusia masih memakai hasil terjemahan mesin + QA otomatis.
 
 ## Modifikasi langsung owner (via workbook)
 
-Total **39 baris** diedit langsung oleh owner lewat workbook review. Data lengkap (TSV): [`owner_modifications.tsv`](owner_modifications.tsv).
+Total **47 baris** diedit langsung oleh owner lewat workbook review. Data lengkap (TSV): [`owner_modifications.tsv`](owner_modifications.tsv).
 
 | Tanggal | Chapter | Misi | Line | English | Indonesia sebelum | Indonesia sesudah |
 |---|---|---|---:|---|---|---|
@@ -63,6 +63,14 @@ Total **39 baris** diedit langsung oleh owner lewat workbook review. Data lengka
 | 2026-12-23 | Chapter 2 | Girls' Trip | 532353 | You girls done already? | Udah selesai, cewek-cewek? | Udah pada selesai, beb? |
 | 2026-12-23 | Chapter 2 | Girls' Trip | 532394 | \~sl:0:1.3\~Girl, you better get movin'.\~sl:0.02\~I think Dunk's still inside with those guys. | \~sl:0:1.3\~Girl, mending lo gerak.\~sl:0.02\~Gue kayaknya Dunk masih di dalam bareng orang-orang itu. | \~sl:0:1.3\~Girl, mending lo gerak.\~sl:0.02\~kayaknya Dunk masih di dalam bareng orang-orang itu. |
 | 2026-12-23 | Chapter 2 | Girls' Trip | 532548 | To the old boatyard! Let's rideee girlfriend. | Ke galangan kapal lama! Gassee, cewek! | Ke galangan kapal lama! Gas, beb! |
+| 2026-12-23 | WhatUp | Jason and Lucia | 282545 | Someone just showed me a crazy story. Tell me it's not you? | Ada yang baru nunjukin gue cerita gila. Bilang dong, itu bukan lo, kan? | Ada yang baru ngasih lihat berita gila. Sumpah, itu bukan lo kan? |
+| 2026-12-23 | WhatUp | Jason and Lucia | 283216 | Yeah, ok. See ya when I see ya. | Yeah, oke. Sampai ketemu kapan-kapan. | Yeah, oke. Sampai ketemu. |
+| 2026-12-23 | WhatUp | Jason and Lucia | 258014 | Hey sorry had to go take care of something. You good? What did you find in there? | Hei, sorry harus ngerjain sesuatu dulu. Kamu baik-baik aja? Kamu nemu apa di dalam? | Hei, sorry harus ngerjain sesuatu dulu. Kamu baik-baik aja? Kamu nemu apa di sana? |
+| 2026-12-23 | WhatUp | Jason and Lucia | 266480 | You alright, Lu? You took whatever that was and then said you needed to face the pretender on your own and just walked off. | Kamu baik-baik aja, Lu? Kamu nelen aja apa pun yang terjadi, terus bilang kamu harus ngadepin si penipu sendirian, terus pergi gitu aja. | amu aman, Lu? Kamu tahan aja tuh urusan, terus bilang harus hadapin penipu itu sendiri, terus cabut. |
+| 2026-12-23 | WhatUp | Jason Duval with Mattia Tauro | 267406 | If you wanted to back out now, then you should have said. Bro!!! This super embarrassing. Dick!! | Kalau lo mau mundur sekarang, harusnya bilang dari awal. Bro!!! Ini malu banget. Dick!! | Kalau lo mau cabut sekarang, ngomong kek dari tadi. Bro!!! Malu setengah mati gue. Kontol!! |
+| 2026-12-23 | WhatUp | Lucia Caminos with Billy | 268106 | Check out the chain. ~BLIP_EMOJI_CASH_BAG~ | Cek rantaunya. ~BLIP_EMOJI_CASH_BAG~ | Cek rantainya. ~BLIP_EMOJI_CASH_BAG~ |
+| 2026-12-23 | WhatUp | Jason and Lucia | 276783 | Lu, just got back. Tried calling. Can we meet up? Get you've been busy, but wanna talk in person. Let me know when you're free | Lu, baru aja balik. Udah coba nelpon. Bisa ketemuan? Aku ngerti kamu sibuk, tapi aku mau ngomong langsung. Kabarin ya kalau kamu lagi kosong | Lu, baru aja balik. Udah coba nelpon kamu. Bisa tidak kita ketemuan? Aku ngerti kamu sibuk, tapi aku mau ngomong langsung. Kabarin ya kalau kamu lagi kosong |
+| 2026-12-23 | WhatUp | Jason and Lucia | 286036 | Hey sorry had to go, something came up. All good? You find anything in there? | Eh maaf harus pergi, ada yang harus diurus. Aman? Kamu nemu apa-apa di dalam? | Eh maaf harus pergi, ada yang harus diurus. Amankan? Kamu nemu apa-apa di sana? |
 
 ## Modifikasi berdasarkan keputusan review owner
 
@@ -76,4 +84,4 @@ Total **39 baris** diedit langsung oleh owner lewat workbook review. Data lengka
 | Verdict owner lainnya | 1 |
 | **Total override terkait review owner** | **163** |
 
-> Dicatat di `src/en_source/manual_overrides.tsv` (total 6.238 entri; 163 di antaranya terkait review owner/user). Termasuk di dalamnya: register wawancara Prologue (36 baris, kamu/aku), penghapusan sapaan vocative "cewek", dan interjeksi 486984 "Duh.".
+> Dicatat di `src/en_source/manual_overrides.tsv` (total 7.306 entri). Termasuk di dalamnya: register wawancara Prologue (36 baris, kamu/aku), penghapusan sapaan vocative "cewek", interjeksi 486984 "Duh.", dan register chat WhatUp Jason↔Lucia (1.070 baris: gue/lo → aku/kamu; panggilan "Lu" tetap), serta perbaikan 12 typo ejaan WhatUp (tanpa ubah makna).

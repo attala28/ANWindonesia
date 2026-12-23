@@ -8,7 +8,7 @@
 
 [![Terjemahan](https://img.shields.io/badge/Terjemahan-98.99%25-brightgreen?style=flat-square)](#status-terjemahan)
 [![Worklist](https://img.shields.io/badge/Worklist-100%25-brightgreen?style=flat-square)](#status-terjemahan)
-[![Review Manusia](https://img.shields.io/badge/Review_Manusia-6.239_baris_dimodifikasi-yellow?style=flat-square)](#status-review-manusia)
+[![Review Manusia](https://img.shields.io/badge/Review_Manusia-7.316_baris_dimodifikasi-yellow?style=flat-square)](#status-review-manusia)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64-blue?style=flat-square)](#cara-pasang)
 [![Loader](https://img.shields.io/badge/Loader-Port%20%2F%20Launcher-purple?style=flat-square)](#cara-pasang)
 [![Lisensi](https://img.shields.io/badge/Lisensi-Noncommercial%20%2F%20Boleh%20Dimodifikasi-red?style=flat-square)](LICENSE)
@@ -47,7 +47,7 @@ Hasil tampilan mod di dalam game:
 | Dibiarkan apa adanya | 5.779 (handle media sosial, emoji, angka/simbol, nama resmi) |
 | Teks Inggris yang tersisa | **0** |
 | Baris worklist terjemahan | 458.133 dari 458.133 (100%) |
-| Build terbaru | 23 Desember 2026 (v1.1.1) |
+| Build terbaru | 23 Desember 2026 (v1.1.2) |
 
 Teks yang dibiarkan apa adanya sengaja tidak diterjemahkan, karena mengubahnya justru membuat maknanya salah. Contohnya nama resmi, handle akun, dan emoji.
 
@@ -60,10 +60,10 @@ Teks yang dibiarkan apa adanya sengaja tidak diterjemahkan, karena mengubahnya j
 | **Prologue** (Chapter 1) | 69 |
 | **Chapter 1** (22 misi) | 159 |
 | **Chapter 2** (15 misi) | 9 |
-| Chapter 3–5, World Interactions, Remaining | 6.071 |
-| **Total** | **6.239** |
+| Chapter 3–5, World Interactions, Remaining | 7.148 |
+| **Total** | **7.316** |
 
-*Line dimodifikasi = jumlah baris yang punya override manual di `manual_overrides.tsv` (total 6.239). Rincian lainnya: Chapter 3 = 40 · Chapter 4 = 11 · Chapter 5 = 11 · World Interactions = 264 · Remaining = 5.634 · lain-lain (UI/teks di luar TSV chapter) = 111.*
+*Line dimodifikasi = jumlah baris yang punya override manual di `manual_overrides.tsv` (total 7.316). Rincian lainnya: Chapter 3 = 40 · Chapter 4 = 11 · Chapter 5 = 11 · World Interactions = 264 · Remaining = 5.634 · lain-lain (UI/teks di luar TSV chapter) = 1.188.*
 
 Baris yang belum terselesaikan review manusia masih memakai hasil terjemahan mesin + QA otomatis.
 
@@ -92,8 +92,7 @@ Panduan lengkap pengisian tabel: [`Localization Table/README.md`](Localization%2
 ## Cara Pasang
 
 1. **Tutup game** sepenuhnya.
-2. Unduh `ANWindonesia_v1.1.1.dll` dari [Release v1.1.1](https://github.com/attala28/ANWindonesia/releases/tag/v1.1.1)
-   (atau dari folder `release/` di repo ini).
+2. Ambil `ANWindonesia_v1.1.2.dll` dari folder [`release/`](release) di repo ini.
 3. Salin file tersebut ke folder `mods` di dalam folder port/launcher kamu (folder yang berisi `.exe` port tersebut).
 4. Jalankan game. Jika menu pause sudah berbahasa Indonesia, mod aktif.
 
@@ -104,16 +103,16 @@ Panduan lengkap, termasuk cara cek file dan cara kembali ke versi asli, ada di [
 Pastikan file yang kamu unduh tidak rusak atau berubah dengan membandingkan SHA-256-nya:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 release\ANWindonesia_v1.1.1.dll
+Get-FileHash -Algorithm SHA256 release\ANWindonesia_v1.1.2.dll
 ```
 
-Hasilnya harus (build terbaru — rilis v1.1.1):
+Hasilnya harus (build terbaru — v1.1.2 / beta21):
 
 ```
-1e2aafddefa4f5102ac137f330309a716da7a2ac2a2aca05190d4edb34972b25
+74297815b180adf9915d2bb878a11b9c3f347a258eb7ed0b717244a8658068ff
 ```
 
-Rilis sebelumnya (v1.0.0, tag `v1.0.0`) punya SHA-256 `e897b06d371c07d77463b94e0eaa482c7ddb15e4ee9f5d2bc1bcf1efe248657c`.
+Rilis sebelumnya (v1.1.1, tag `v1.1.1`) punya SHA-256 `1e2aafddefa4f5102ac137f330309a716da7a2ac2a2aca05190d4edb34972b25`; v1.0.0 punya SHA-256 `e897b06d371c07d77463b94e0eaa482c7ddb15e4ee9f5d2bc1bcf1efe248657c`.
 
 Ukuran file yang benar: **36.973.568 byte** (semua build).
 
@@ -133,7 +132,7 @@ Jawaban lengkap ada di [`docs/FAQ.md`](docs/FAQ.md). Ringkasannya:
 | [`docs/FAQ.md`](docs/FAQ.md) | Pertanyaan umum dan cara melapor |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Riwayat rilis |
 | [`docs/OWNER_REVIEW.md`](docs/OWNER_REVIEW.md) | Progress review manusia + data modifikasi owner |
-| [`docs/manual_overrides.txt`](docs/manual_overrides.txt) | Daftar 6.239 koreksi manual (line_no, teks, catatan) |
+| [`docs/manual_overrides.txt`](docs/manual_overrides.txt) | Daftar 7.316 koreksi manual (line_no, teks, catatan) |
 | [`docs/TECHNICAL.md`](docs/TECHNICAL.md) | Struktur DLL dan alur kerja terjemahan |
 | [`docs/BUILD.md`](docs/BUILD.md) | Membangun ulang DLL dari source code |
 | [`src/`](src) | Source code pipeline + data terjemahan |
@@ -147,7 +146,7 @@ dibangun ulang dan diaudit tanpa API key. Panduan rebuild:
 
 ## English Overview
 
-**Indonesia Localization** is an open-source Indonesian translation mod for **Grand Theft Auto VI** on Windows x64. Install `release/ANWindonesia_v1.1.1.dll` into the `mods` folder of your PC port/launcher. Only VODKA has been tested so far. The translation covers all 575,000 text slots: 569,221 translated into Indonesian and 5,779 intentionally kept as-is (social handles, emoji, numbers, official names). No English fallback text remains. **This project is completely FREE ? if you paid for it, you were scammed.**
+**Indonesia Localization** is an open-source Indonesian translation mod for **Grand Theft Auto VI** on Windows x64. Install `release/ANWindonesia_v1.1.2.dll` into the `mods` folder of your PC port/launcher. Only VODKA has been tested so far. The translation covers all 575,000 text slots: 569,221 translated into Indonesian and 5,779 intentionally kept as-is (social handles, emoji, numbers, official names). No English fallback text remains. **This project is completely FREE ? if you paid for it, you were scammed.**
 
 ## Lisensi
 

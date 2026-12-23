@@ -3,6 +3,14 @@
 Semua tanggal 2026. Proyek: **ANWindonesia** — lokalisasi Bahasa Indonesia untuk
 GTA 6 (PC port/loader VODKA).
 
+## 2026-12-23 — v1.1.2 / BETA beta21 (minor WhatUp update)
+
+- **beta20:** register chat WhatUp antara Jason ↔ Lucia diubah ke **aku/kamu** (sebelumnya gue/lo): 1.070 baris di thread Jason and Lucia, Creepy Photos, Old Format Messages, dan Jason and Lucia (#2); panggilan "Lu" tetap. Plus 2 editan owner (Line 282545, 283216).
+- **beta21:** 6 editan owner tambahan lewat workbook WhatUp (Line 258014, 266480, 267406, 268106, 276783, 286036) + perbaikan 12 typo ejaan WhatUp tanpa ubah makna (Line 255925, 265035, 265856, 271028, 272593, 272857, 273594, 273637, 274347, 284866, 272705, 266480).
+- **Workbook:** `Localization Table/whatup_review_table.xlsx` (6.935 baris, 182 thread) + `tools\sync_whatup_review_edits.py`; kolom Ringkasan diperjelas jadi "Unlock Pertama (Chapter)" + "Misi Unlock".
+- **Override:** `src/en_source/manual_overrides.tsv` 6.239 -> 7.316 entri.
+- **Build:** `release/ANWindonesia_v1.1.2.dll` sha256 `74297815b180adf9915d2bb878a11b9c3f347a258eb7ed0b717244a8658068ff` (verify bad=0).
+
 ## 2026-12-23 — RILIS v1.1.1 / BETA beta19 (prompt Loot default English)
 
 - **Rilis penuh v1.1.1** (tag `v1.1.1`) — perbaikan kecil di atas v1.1.0.
