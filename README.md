@@ -3,7 +3,7 @@
 ![Banner Indonesia Localization](docs/assets/banner.jpg)
 
 > ### THIS PROJECT IS COMPLETELY FREE
-> **Proyek ini 100% gratis dan tidak untuk dijual.** Jika kamu mendapatkannya dengan membayar, itu penipuan. Sumber resmi satu-satunya: [github.com/attala28/ANWindonesia](https://github.com/attala28/ANWindonesia).
+> **Proyek ini 100% gratis dan tidak untuk dijual.** Jika kamu mendapatkannya dengan membayar, itu penipuan. Sumber resmi satu-satunya: [github.com/attala28/ANWindonesia](https://github.com/attala28/ANWindonesia). mods should be free and should never be locked behind a paywall.
 
 
 [![Terjemahan](https://img.shields.io/badge/Terjemahan-98.99%25-brightgreen?style=flat-square)](#status-terjemahan)
