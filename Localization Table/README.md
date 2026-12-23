@@ -57,6 +57,23 @@ python tools\sync_remaining_review_edits.py          # cek diff (dry-run)
 python tools\sync_remaining_review_edits.py --apply  # terapkan + export ulang xlsx
 ```
 
+## WhatUp (Pesan HP)
+
+File: `whatup_review_table.xlsx` — 6.935 baris (6.898 pesan berteks + 37 pilihan balasan), 182 thread, 3 sheet: `Ringkasan`, `Cara Pakai`, `Review`.
+
+- Sheet `Ringkasan`: 182 thread (nama thread, Thread ID, partisipan, Chapter, misi pertama, jumlah pesan, baris Review, override).
+- Sheet `Review`: `No | Thread | Thread ID | Urutan | Line | Indonesia | English | Pembicara | Lawan Bicara | Label | Tipe | Status | Catatan`.
+- `Urutan` = urutan pesan di thread; `170.1` dst = pilihan balasan (reply) yang ditawarkan setelah pesan ke-170.
+- Satu teks bisa muncul di beberapa pesan dengan `Line` yang sama; edit di satu baris berlaku untuk semua baris dengan `Line` itu.
+- 600 pesan foto/kosong tanpa teks tidak dimasukkan. Sumber pesan: dataset "The phone: contacts, texts, calls and apps" (LeonidaPedia, file game 1.0.2.1).
+- Hash `8885c892` (Line 277537, "Car's been dealt with. Still got his stuff though.") bentrok dengan baris 386955 di `en-US.tsv` dan tidak termuat di DLL — ditandai `Perlu cek`.
+- Sync edit WhatUp:
+
+```powershell
+python tools\sync_whatup_review_edits.py          # cek diff (dry-run)
+python tools\sync_whatup_review_edits.py --apply  # terapkan + export ulang xlsx
+```
+
 ## Kolom
 
 Sheet misi: `No | Line | Indonesia | English | Pembicara | Lawan Bicara | Label | Status | Catatan`
