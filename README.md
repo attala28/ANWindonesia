@@ -159,7 +159,7 @@ Artinya:
 
 ## Catatan Hukum
 
-Mod ini tidak berafiliasi dengan Rockstar Games atau Take-Two Interactive. Mod ini adalah proyek penggemar untuk pemain Indonesia. Rincian lisensi lengkap: [`LICENSE`](LICENSE).
+Mod ini tidak berafiliasi dengan Rockstar Games atau Take-Two Interactive. Mod ini adalah proyek penggemar untuk pemain Indonesia. Rincian lisensi lengkap: [`LICENSE`](LICENSE); komponen pihak ketiga: [`THIRD-PARTY.md`](THIRD-PARTY.md).
 
 ## Kredit
 

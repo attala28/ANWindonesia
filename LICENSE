@@ -19,21 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-THIRD-PARTY COMPONENTS
-
-1. Base container binary - (c) 2026 Turkce Oyna (https://turkceoyna.com).
-   Proprietary closed-source software, all rights reserved. The release DLL
-   keeps the container binary structure (winmm.dll proxy and text lookup
-   engine) with only the embedded localization catalog rewritten. The
-   container license notice originally embedded in the DLL .rdata section
-   was replaced by the ANW notice, which references this section.
-
-2. Game text - (c) Rockstar Games / Take-Two Interactive. The English
-   source strings (en-US.tsv, 579,496 rows) are extracted game text and
-   are not redistributed in this repository.
-
-3. Indonesian translation text, manual corrections, tooling, and
-   documentation - (c) 2026 Attala, ANW, licensed under the MIT License above.
