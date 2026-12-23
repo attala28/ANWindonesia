@@ -1,6 +1,6 @@
-# DLL pack manifest - 2026-12-23 07:58:08
+# DLL pack manifest - 2026-12-23 10:23:24
 # source: base game container DLL (pristine local backup)  sha256=65ab5ece3649d720563228dfa15bfab7a7eb32586f6530766efc6d9360d0ffa0
-# output: ANWindonesia_v1.1.2.dll  sha256=74297815b180adf9915d2bb878a11b9c3f347a258eb7ed0b717244a8658068ff
+# output: ANWindonesia_v1.1.2.dll  sha256=278ec610d687693d361007e0070e847c842c301fbd1b73149f1291edec934de6
 # table: 0x7fdb0 .. 0x945f30 (575000 records) | pool: 0x945f3c .. 0x20d42e5 (24699817 bytes)
 # hashes: translated=575000 english_fallback=0 total=575000 (autokeep kept-as-is=10200)
 # pool used=21664661 spare=3035156 bytes

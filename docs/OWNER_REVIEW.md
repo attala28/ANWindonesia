@@ -1,6 +1,6 @@
 # Data Review & Modifikasi Owner — ANWindonesia
 
-Update terakhir: **23 Desember 2026** (v1.1.2 / build beta21)
+Update terakhir: **23 Desember 2026** (v1.1.2 / build beta22)
 
 > **Catatan owner:** Ini side project dan dikerjakan oleh 1 orang. Review manual memang lama prosesnya — dan saat saya review, ternyata tidak banyak yang diganti karena hasil terjemahan AI hampir sempurna.
 

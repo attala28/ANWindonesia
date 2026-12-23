@@ -11,7 +11,7 @@
 [![Review Manusia](https://img.shields.io/badge/Review_Manusia-7.316_baris_dimodifikasi-yellow?style=flat-square)](#status-review-manusia)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64-blue?style=flat-square)](#cara-pasang)
 [![Loader](https://img.shields.io/badge/Loader-Port%20%2F%20Launcher-purple?style=flat-square)](#cara-pasang)
-[![Lisensi](https://img.shields.io/badge/Lisensi-Noncommercial%20%2F%20Boleh%20Dimodifikasi-red?style=flat-square)](LICENSE)
+[![Lisensi](https://img.shields.io/badge/Lisensi-MIT-green?style=flat-square)](LICENSE)
 [![100% FREE](https://img.shields.io/badge/100%25-FREE-brightgreen?style=for-the-badge&labelColor=111111)](#this-project-is-completely-free)
 
 **Indonesia Localization** adalah mod yang menampilkan teks GTA 6 dalam **Bahasa Indonesia**: menu, tombol, petunjuk layar, dan dialog karakter. Mod ini dipasang sebagai satu file DLL di folder `mods` pada folder port/launcher yang kamu pakai.
@@ -106,10 +106,10 @@ Pastikan file yang kamu unduh tidak rusak atau berubah dengan membandingkan SHA-
 Get-FileHash -Algorithm SHA256 release\ANWindonesia_v1.1.2.dll
 ```
 
-Hasilnya harus (build terbaru — v1.1.2 / beta21):
+Hasilnya harus (build terbaru — v1.1.2 / beta22):
 
 ```
-74297815b180adf9915d2bb878a11b9c3f347a258eb7ed0b717244a8658068ff
+278ec610d687693d361007e0070e847c842c301fbd1b73149f1291edec934de6
 ```
 
 Rilis sebelumnya (v1.1.1, tag `v1.1.1`) punya SHA-256 `1e2aafddefa4f5102ac137f330309a716da7a2ac2a2aca05190d4edb34972b25`; v1.0.0 punya SHA-256 `e897b06d371c07d77463b94e0eaa482c7ddb15e4ee9f5d2bc1bcf1efe248657c`.
@@ -150,13 +150,12 @@ dibangun ulang dan diaudit tanpa API key. Panduan rebuild:
 
 ## Lisensi
 
-Proyek ini memakai **PolyForm Noncommercial License 1.0.0**. Teks lengkapnya ada di [`LICENSE`](LICENSE).
+Proyek ini memakai **MIT License** (lisensi open source). Teks lengkapnya ada di [`LICENSE`](LICENSE).
 
 Artinya:
-- **Boleh** dipakai, disalin, dibagikan, dan dimodifikasi untuk keperluan pribadi atau nonkomersial.
-- **Tidak boleh** dijual atau dipakai untuk mencari keuntungan komersial.
-- Jika kamu membagikan versi modifikasi, sertakan juga salinan lisensi ini dan credit ke pembuat aslinya.
-- **Dilarang menjual** mod ini atau versi modifikasinya dalam bentuk apa pun.
+- **Boleh** dipakai, disalin, dibagikan, dimodifikasi, dan dijual, termasuk untuk keperluan komersial.
+- Satu-satunya syarat: sertakan copyright notice dan salinan lisensi ini di setiap salinan atau versi modifikasi.
+- Software diberikan "sebagaimana adanya" tanpa garansi.
 
 ## Catatan Hukum
 
