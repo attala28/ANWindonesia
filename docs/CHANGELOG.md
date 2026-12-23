@@ -3,13 +3,20 @@
 Semua tanggal 2026. Proyek: **ANWindonesia** — lokalisasi Bahasa Indonesia untuk
 GTA 6 (PC port/loader VODKA).
 
-## 2026-12-23 — v1.1.2 / BETA beta21 (minor WhatUp update)
+## 2026-12-23 — Lisensi proyek diganti ke MIT (open source)
+
+- **Lisensi:** PolyForm Noncommercial 1.0.0 -> **MIT License** (open source OSI). Boleh dipakai, dimodifikasi, dibagikan, dan dijual, dengan syarat copyright notice + salinan lisensi disertakan.
+- `LICENSE` diperbarui (MIT + Third-Party Components), badge Lisensi & bagian Lisensi README diperbarui.
+- Notice di DLL (`ANWINDONESIA-NOTICE-v5`) ikut diperbarui ke MIT; build beta22 sha256 `278ec610d687693d361007e0070e847c842c301fbd1b73149f1291edec934de6`.
+
+## 2026-12-23 — v1.1.2 / BETA beta22 (minor WhatUp update + lisensi MIT)
 
 - **beta20:** register chat WhatUp antara Jason ↔ Lucia diubah ke **aku/kamu** (sebelumnya gue/lo): 1.070 baris di thread Jason and Lucia, Creepy Photos, Old Format Messages, dan Jason and Lucia (#2); panggilan "Lu" tetap. Plus 2 editan owner (Line 282545, 283216).
 - **beta21:** 6 editan owner tambahan lewat workbook WhatUp (Line 258014, 266480, 267406, 268106, 276783, 286036) + perbaikan 12 typo ejaan WhatUp tanpa ubah makna (Line 255925, 265035, 265856, 271028, 272593, 272857, 273594, 273637, 274347, 284866, 272705, 266480).
 - **Workbook:** `Localization Table/whatup_review_table.xlsx` (6.935 baris, 182 thread) + `tools\sync_whatup_review_edits.py`; kolom Ringkasan diperjelas jadi "Unlock Pertama (Chapter)" + "Misi Unlock".
 - **Override:** `src/en_source/manual_overrides.tsv` 6.239 -> 7.316 entri.
-- **Build:** `release/ANWindonesia_v1.1.2.dll` sha256 `74297815b180adf9915d2bb878a11b9c3f347a258eb7ed0b717244a8658068ff` (verify bad=0).
+- **beta22:** notice tertanam di DLL (`ANWINDONESIA-NOTICE-v5`) diperbarui ke **MIT License**; DLL dibangun ulang.
+- **Build:** `release/ANWindonesia_v1.1.2.dll` sha256 `278ec610d687693d361007e0070e847c842c301fbd1b73149f1291edec934de6` (verify bad=0).
 
 ## 2026-12-23 — RILIS v1.1.1 / BETA beta19 (prompt Loot default English)
 
