@@ -102,6 +102,19 @@ Dengan kedua workbook ini, **seluruh 579.496 baris worklist sudah terwakili di w
 - `Temuan` (unlisted) mencatat hasil audit register **Jason ↔ Lucia** (gue/lo → aku/kamu; `Lu`/`Jay` dipertahankan) termasuk sisa 129 baris di thread grup WhatUp yang sudah dikonversi.
 - Kedua workbook belum punya skrip sync otomatis; edit `Indonesia` / `Status` / `Catatan` lalu laporkan lewat Issues/PR.
 
+## Usulan Baku UI (belum diterapkan) — 25 Desember 2026
+
+`ui_baku_review_table.xlsx` adalah tabel usulan terpisah untuk membuat teks UI lebih baku. **Belum diterapkan** ke `ui_review_table.xlsx`, data permainan, atau DLL.
+
+| File | Baris | Isi |
+|---|---:|---|
+| `ui_baku_review_table.xlsx` | 4.688 usulan | `Ringkasan`, `Perubahan`, `Aturan`, `Perlu Cek` |
+
+- `Perubahan` — kolom `No | Line | English | Sebelum (Indonesia) | Sesudah (usulan baku) | Perubahan | Kategori | Catatan | Status`; `Status` sengaja kosong untuk verifikasi.
+- `Aturan` — semua pola penggantian dan jumlah baris terdampak.
+- `Perlu Cek` — 575 baris yang perlu keputusan manual: konteks `ngapain` dan istilah yang belum diubah otomatis (`bilang`, `cowok/cewek`, istilah internet/Inggris, dll).
+- `ui_review_table.xlsx` (45.077 baris) tidak diubah; usulan ini belum disinkronkan.
+
 ## Kolom
 
 Sheet misi: `No | Line | Indonesia | English | Pembicara | Lawan Bicara | Label | Status | Catatan`
