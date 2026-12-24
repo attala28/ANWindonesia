@@ -107,18 +107,21 @@ Dengan keempat workbook ini, **seluruh 579.496 baris worklist sudah terwakili di
 - `Temuan` (unlisted) mencatat hasil audit register **Jason ↔ Lucia** (gue/lo → aku/kamu; `Lu`/`Jay` dipertahankan) termasuk sisa 129 baris di thread grup WhatUp yang sudah dikonversi.
 - Workbook-workbook ini belum punya skrip sync otomatis; edit `Indonesia` / `Status` / `Catatan` lalu laporkan lewat Issues/PR.
 
-## Usulan Baku UI (belum diterapkan) — 25 Desember 2026
+## Usulan Baku UI, Social Media, Live Chat (belum diterapkan) — 25 Desember 2026
 
-`ui_baku_review_table.xlsx` adalah tabel usulan terpisah untuk membuat teks UI lebih baku. **Belum diterapkan** ke `ui_review_table.xlsx`, data permainan, atau DLL. Cakupan usulan: **UI murni saja (43.069 baris)**; social media dan live chat tidak termasuk.
+Tiga workbook usulan baku terpisah untuk diverifikasi. **Belum diterapkan** ke workbook review asli (`ui_review_table.xlsx`, `social_media_review_table.xlsx`, `live_chat_review_table.xlsx`), data permainan, atau DLL.
 
-| File | Baris | Isi |
-|---|---:|---|
-| `ui_baku_review_table.xlsx` | 3.610 usulan | `Ringkasan`, `Perubahan`, `Aturan` (564 pola), `Perlu Cek` (333 baris) |
+| File | Baris `Semua` | Usulan berubah | Sheet |
+|---|---:|---:|---|
+| `ui_baku_review_table.xlsx` | 43.069 (Semua UI) | 3.610 | `Ringkasan`, `Semua UI`, `Perubahan`, `Aturan` (564 pola), `Perlu Cek` (333) |
+| `social_media_baku_review_table.xlsx` | 16.029 (Semua) | 11.511 | `Ringkasan`, `Semua`, `Perubahan`, `Aturan` (520 pola), `Perlu Cek` (1.567) |
+| `live_chat_baku_review_table.xlsx` | 1.412 (Semua) | 626 | `Ringkasan`, `Semua`, `Perubahan`, `Aturan` (157 pola), `Perlu Cek` (87) |
 
-- `Perubahan` — kolom `No | Line | English | Sebelum (Indonesia) | Sesudah (usulan baku) | Perubahan | Kategori | Catatan | Status`; `Status` sengaja kosong untuk verifikasi.
-- `Aturan` — semua pola penggantian dan jumlah baris terdampak.
-- `Perlu Cek` — 333 baris yang perlu keputusan manual: konteks `ngapain` dan istilah yang belum diubah otomatis (`bilang`, `cowok/cewek`, istilah internet/Inggris, dll).
-- `ui_review_table.xlsx` (43.069 baris UI murni) tidak diubah; usulan ini belum disinkronkan.
+- Sheet `Semua` / `Semua UI` memuat **semua baris** (termasuk yang tidak berubah seperti prompt loot, mission description, objective, brief); kolom `Usulan baku` = teks sekarang atau teks usulan.
+- Sheet `Perubahan` hanya memuat baris yang diusulkan berubah: kolom `Sebelum` vs `Sesudah` + alasan perubahan; `Status` sengaja kosong untuk verifikasi.
+- Sheet `Aturan` merangkum semua pola penggantian dan jumlah baris terdampak; `Perlu Cek` memuat baris yang perlu keputusan manual.
+- Baris berbahasa asing murni (Spanyol/Inggris) tidak diubah otomatis (deteksi heuristik): 529 baris social media dan 125 baris live chat dilewati; UI memakai daftar baris asing yang sudah ditandai.
+- Workbook review asli tidak diubah; usulan ini belum disinkronkan.
 
 ## Kolom
 
