@@ -106,6 +106,7 @@ Dengan keempat workbook ini, **seluruh 579.496 baris worklist sudah terwakili di
 - `Flag` = penanda otomatis: `gue/lo` (ID memakai gue/lo — bukan pasangan Jason↔Lucia), `sebut Jason/Lucia` (EN/ID menyebut Jason/Lucia/Jay/Lu).
 - `Temuan` (unlisted) mencatat hasil audit register **Jason ↔ Lucia** (gue/lo → aku/kamu; `Lu`/`Jay` dipertahankan) termasuk sisa 129 baris di thread grup WhatUp yang sudah dikonversi.
 - Workbook-workbook ini belum punya skrip sync otomatis; edit `Indonesia` / `Status` / `Catatan` lalu laporkan lewat Issues/PR.
+- Judul & nama misi di UI memakai **default English** (67 baris: 55 judul misi chapter, 9 nama misi pada baris `Blip Misi`, 3 nama job/misi; prefix seperti `Blip Misi:` tetap). Sudah diterapkan ke `ui_review_table.xlsx` + `manual_overrides.tsv`; belum di-pack ulang ke DLL.
 
 ## Usulan Baku UI, Social Media, Live Chat (belum diterapkan) — 25 Desember 2026
 
@@ -113,7 +114,7 @@ Tiga workbook usulan baku terpisah untuk diverifikasi. **Belum diterapkan** ke w
 
 | File | Baris `Semua` | Usulan berubah | Sheet |
 |---|---:|---:|---|
-| `ui_baku_review_table.xlsx` | 43.069 (Semua UI) | 3.610 | `Ringkasan`, `Semua UI`, `Perubahan`, `Aturan` (564 pola), `Perlu Cek` (333) |
+| `ui_baku_review_table.xlsx` | 43.069 (Semua UI) | 3.603 | `Ringkasan`, `Semua UI`, `Perubahan`, `Aturan` (564 pola), `Perlu Cek` (333) |
 | `social_media_baku_review_table.xlsx` | 16.029 (Semua) | 11.511 | `Ringkasan`, `Semua`, `Perubahan`, `Aturan` (520 pola), `Perlu Cek` (1.567) |
 | `live_chat_baku_review_table.xlsx` | 1.412 (Semua) | 626 | `Ringkasan`, `Semua`, `Perubahan`, `Aturan` (157 pola), `Perlu Cek` (87) |
 
