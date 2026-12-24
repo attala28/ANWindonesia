@@ -137,6 +137,18 @@ Tiga workbook usulan baku terpisah untuk diverifikasi. **Belum diterapkan** ke w
 - `Perubahan Main Mission` — hanya 55 judul yang diubah dari terjemahan Indonesia ke default English; kolom `Status` kosong untuk verifikasi.
 - Sudah diterapkan ke `ui_review_table.xlsx` + `manual_overrides.tsv`; DLL belum di-pack ulang.
 
+### Usulan Transcreation Judul Main Mission (belum diterapkan)
+
+`main_mission_transcreation_review_table.xlsx` berisi usulan adaptasi bahasa Indonesia untuk **semua 95 judul misi utama** Chapter 1–5 dengan teknik transcreation (adaptasi idiom, plesetan, nuansa; nama karakter/tempat/geng & istilah ikonik dipertahankan).
+
+| File | Baris | Isi |
+|---|---:|---|
+| `main_mission_transcreation_review_table.xlsx` | 95 usulan | `Ringkasan`, `Transcreation` (95), `Perubahan` (90) |
+
+- 90 judul diusulkan berubah dari default English; 5 judul tetap/DNT (`Feng Shui`, `Moses`, `Tyrone`, `Sinfrontera National Bank`, `Ocean Beach`).
+- Kolom: `No | Chapter | Slot Misi | Line UI | Judul Default English | Usulan Judul Indonesia | Terjemahan Lama (jika ada) | Kategori | Teknik Adaptasi | Nuansa / Alasan | Status`.
+- Kolom `Status` kosong untuk verifikasi; **belum diterapkan** ke `ui_review_table.xlsx`, `manual_overrides.tsv`, data, atau DLL.
+
 ## Kolom
 
 Sheet misi: `No | Line | Indonesia | English | Pembicara | Lawan Bicara | Label | Status | Catatan`
