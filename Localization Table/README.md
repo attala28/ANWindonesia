@@ -106,23 +106,24 @@ Dengan keempat workbook ini, **seluruh 579.496 baris worklist sudah terwakili di
 - `Flag` = penanda otomatis: `gue/lo` (ID memakai gue/lo — bukan pasangan Jason↔Lucia), `sebut Jason/Lucia` (EN/ID menyebut Jason/Lucia/Jay/Lu).
 - `Temuan` (unlisted) mencatat hasil audit register **Jason ↔ Lucia** (gue/lo → aku/kamu; `Lu`/`Jay` dipertahankan) termasuk sisa 129 baris di thread grup WhatUp yang sudah dikonversi.
 - Workbook-workbook ini belum punya skrip sync otomatis; edit `Indonesia` / `Status` / `Catatan` lalu laporkan lewat Issues/PR.
-- Judul main mission di UI sudah final hasil review manual: **82 transcreation bahasa Indonesia + 13 tetap English/DNT** (dari 95 judul unik; 3 judul tidak ada baris UI). Nama misi pada baris `Blip Misi` dan nama job/misi non-main tetap memakai terjemahan Indonesia. Sudah diterapkan ke `ui_review_table.xlsx` + `manual_overrides.tsv` dan di-pack ke DLL 25/12/2026 (sha256 `4c04b2a8…`, terpasang di `VODKA\mods\ANWindonesia_v1.1.2.dll`); menunggu konfirmasi in-game.
+- Judul main mission di UI sudah final hasil review manual: **82 transcreation bahasa Indonesia + 13 tetap English/DNT** (dari 95 judul unik; 3 judul tidak ada baris UI). Nama misi pada baris `Blip Misi` dan nama job/misi non-main tetap memakai terjemahan Indonesia. Sudah diterapkan ke `ui_review_table.xlsx` + `manual_overrides.tsv` dan di-pack ke DLL 25/12/2026 (sha256 `fe48de70…`, terpasang di `VODKA\mods\ANWindonesia_v1.1.2.dll`); menunggu konfirmasi in-game.
 
-## Usulan Baku UI, Social Media, Live Chat (belum diterapkan) — 25 Desember 2026
+## Usulan Baku UI, Social Media, Live Chat - UI diterapkan; Social & Live belum (25 Desember 2026)
 
-Tiga workbook usulan baku terpisah untuk diverifikasi. **Belum diterapkan** ke workbook review asli (`ui_review_table.xlsx`, `social_media_review_table.xlsx`, `live_chat_review_table.xlsx`), data permainan, atau DLL.
+Tiga workbook usulan baku terpisah. **UI sudah diterapkan** ke `ui_review_table.xlsx` + `manual_overrides.tsv` (override E43) dan di-pack ke DLL 25/12/2026 (sha256 `fe48de70…`, terpasang di `VODKA\mods\ANWindonesia_v1.1.2.dll`); **Social Media dan Live Chat belum diterapkan**.
 
-| File | Baris `Semua` | Usulan berubah | Sheet |
+| File | Baris `Semua` | Usulan berubah | Status |
 |---|---:|---:|---|
-| `ui_baku_review_table.xlsx` | 43.069 (Semua UI) | 3.603 | `Ringkasan`, `Semua UI`, `Perubahan`, `Aturan` (564 pola), `Perlu Cek` (333) |
-| `social_media_baku_review_table.xlsx` | 16.029 (Semua) | 11.511 | `Ringkasan`, `Semua`, `Perubahan`, `Aturan` (520 pola), `Perlu Cek` (1.567) |
-| `live_chat_baku_review_table.xlsx` | 1.412 (Semua) | 626 | `Ringkasan`, `Semua`, `Perubahan`, `Aturan` (157 pola), `Perlu Cek` (87) |
+| `ui_baku_review_table.xlsx` | 43.069 (Semua UI) | 3.603 (3.596 diterapkan; 7 manual dipertahankan) | Diterapkan ke UI + override |
+| `social_media_baku_review_table.xlsx` | 16.029 (Semua) | 11.511 | Belum diterapkan |
+| `live_chat_baku_review_table.xlsx` | 1.412 (Semua) | 626 | Belum diterapkan |
 
 - Sheet `Semua` / `Semua UI` memuat **semua baris** (termasuk yang tidak berubah seperti prompt loot, mission description, objective, brief); kolom `Usulan baku` = teks sekarang atau teks usulan.
-- Sheet `Perubahan` hanya memuat baris yang diusulkan berubah: kolom `Sebelum` vs `Sesudah` + alasan perubahan; `Status` sengaja kosong untuk verifikasi.
-- Sheet `Aturan` merangkum semua pola penggantian dan jumlah baris terdampak; `Perlu Cek` memuat baris yang perlu keputusan manual.
+- Sheet `Perubahan` memuat baris yang diusulkan berubah: kolom `Sebelum` vs `Sesudah` + alasan perubahan. Untuk UI, kolom `Status` menandai `Diterapkan` (3.596) atau `Manual dipertahankan` (7).
+- UI: **3.596 dari 3.603 usulan diterapkan**. Tujuh baris yang sudah memiliki override manual sebelumnya dipertahankan apa adanya: Line 246096, 246108, 249692, 257153, 275512, 275617, 278886. Perubahan manual UI lain seperti `Loot`, `Tenangkan`, `WAiNK IT`, `Damage`, dan judul main mission juga tidak diubah.
+- Sheet `Aturan` merangkum semua pola penggantian dan jumlah baris terdampak; `Perlu Cek` memuat baris yang perlu keputusan manual (belum diterapkan).
 - Baris berbahasa asing murni (Spanyol/Inggris) tidak diubah otomatis (deteksi heuristik): 529 baris social media dan 125 baris live chat dilewati; UI memakai daftar baris asing yang sudah ditandai.
-- Workbook review asli tidak diubah; usulan ini belum disinkronkan.
+- `social_media_review_table.xlsx` dan `live_chat_review_table.xlsx` belum diubah; usulan baku Social Media dan Live Chat masih menunggu verifikasi.
 
 ## Main Mission Titles — final hasil review manual (25 Desember 2026)
 
@@ -137,7 +138,7 @@ Tiga workbook usulan baku terpisah untuk diverifikasi. **Belum diterapkan** ke w
 - `Main Mission` — kolom `No | Chapter | Slot Misi | Judul Default English | Line (UI) | Sebelum (Indonesia) | Sesudah (Indonesia sekarang) | Status Ubah | Status | Catatan`.
 - `Perubahan Main Mission` — 79 judul transcreation yang punya baris UI; kolom `Status` kosong.
 - `main_mission_transcreation_review_table.xlsx` — hasil review manual user (29 judul diedit manual dari usulan awal); sheet `Transcreation` 95 judul, `Perubahan` 82 judul non-DNT; kolom `Kategori` = `Transcreation` / `DNT / tetap`.
-- Sudah diterapkan ke `ui_review_table.xlsx` (92 baris judul) + `manual_overrides.tsv` (override E41, 92 entri) dan di-pack ke DLL 25/12/2026 (sha256 `4c04b2a8…`).
+- Sudah diterapkan ke `ui_review_table.xlsx` (92 baris judul) + `manual_overrides.tsv` (override E41, 92 entri) dan di-pack ke DLL 25/12/2026 (sha256 `fe48de70…`).
 
 ## Kolom
 
