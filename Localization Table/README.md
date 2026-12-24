@@ -106,7 +106,7 @@ Dengan keempat workbook ini, **seluruh 579.496 baris worklist sudah terwakili di
 - `Flag` = penanda otomatis: `gue/lo` (ID memakai gue/lo — bukan pasangan Jason↔Lucia), `sebut Jason/Lucia` (EN/ID menyebut Jason/Lucia/Jay/Lu).
 - `Temuan` (unlisted) mencatat hasil audit register **Jason ↔ Lucia** (gue/lo → aku/kamu; `Lu`/`Jay` dipertahankan) termasuk sisa 129 baris di thread grup WhatUp yang sudah dikonversi.
 - Workbook-workbook ini belum punya skrip sync otomatis; edit `Indonesia` / `Status` / `Catatan` lalu laporkan lewat Issues/PR.
-- Judul & nama misi di UI memakai **default English** (67 baris: 55 judul misi chapter, 9 nama misi pada baris `Blip Misi`, 3 nama job/misi; prefix seperti `Blip Misi:` tetap). Sudah diterapkan ke `ui_review_table.xlsx` + `manual_overrides.tsv`; belum di-pack ulang ke DLL.
+- Judul misi utama (chapter) di UI memakai **default English**: 55 baris (mis. `Prolog` → `Prologue`, `Misi Sarapan` → `Breakfast Run`, `Naikin Gue` → `Buck Me`). Nama misi pada baris `Blip Misi` dan nama job/misi non-main tetap memakai terjemahan Indonesia. Sudah diterapkan ke `ui_review_table.xlsx` + `manual_overrides.tsv`; belum di-pack ulang ke DLL.
 
 ## Usulan Baku UI, Social Media, Live Chat (belum diterapkan) — 25 Desember 2026
 
