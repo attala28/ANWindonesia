@@ -124,6 +124,19 @@ Tiga workbook usulan baku terpisah untuk diverifikasi. **Belum diterapkan** ke w
 - Baris berbahasa asing murni (Spanyol/Inggris) tidak diubah otomatis (deteksi heuristik): 529 baris social media dan 125 baris live chat dilewati; UI memakai daftar baris asing yang sudah ditandai.
 - Workbook review asli tidak diubah; usulan ini belum disinkronkan.
 
+## Main Mission Titles — default English (25 Desember 2026)
+
+`main_mission_review_table.xlsx` khusus untuk **judul misi utama (main mission) Chapter 1–5**. Nama misi pada baris `Blip Misi` dan nama job/misi non-main **tidak termasuk** (tetap terjemahan Indonesia).
+
+| File | Baris | Isi |
+|---|---:|---|
+| `main_mission_review_table.xlsx` | 95 judul unik | `Ringkasan`, `Main Mission`, `Perubahan Main Mission` (55 judul) |
+
+- 95 judul unik dari sheet misi Chapter 1–5: **55 diubah ke default English**, 37 sudah English sejak awal, 3 judul tidak ditemukan baris UI yang sama persis (`What's in the Bag`, `Antique Search`, `PhotoShoot`).
+- `Main Mission` — kolom `No | Chapter | Slot Misi | Judul Default English | Line (UI) | Sebelum (Indonesia) | Sesudah (Indonesia sekarang) | Status Ubah | Status | Catatan`.
+- `Perubahan Main Mission` — hanya 55 judul yang diubah dari terjemahan Indonesia ke default English; kolom `Status` kosong untuk verifikasi.
+- Sudah diterapkan ke `ui_review_table.xlsx` + `manual_overrides.tsv`; DLL belum di-pack ulang.
+
 ## Kolom
 
 Sheet misi: `No | Line | Indonesia | English | Pembicara | Lawan Bicara | Label | Status | Catatan`
