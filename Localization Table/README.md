@@ -74,29 +74,33 @@ python tools\sync_whatup_review_edits.py          # cek diff (dry-run)
 python tools\sync_whatup_review_edits.py --apply  # terapkan + export ulang xlsx
 ```
 
-## Unlisted — Other text, UI, Social, DUP, AUTOKEEP (25 Desember 2026)
+## Unlisted — Other text, Social, DUP, AUTOKEEP + UI terpisah (25 Desember 2026)
 
-File: `unlisted_review_table.xlsx` — **82.752 baris** yang sebelumnya belum ada di workbook review mana pun:
-`Other text` 82, `UI` 45.077, `Social` 15.433, `DUP` 12.273, `AUTOKEEP` 9.887, plus 3 sheet informasi:
-`Ringkasan` (statistik cakupan + register Jason↔Lucia), `Temuan` (temuan audit), `Daftar File` (daftar dataset & workbook).
-Dengan workbook ini, **seluruh 579.496 baris worklist sudah terwakili di workbook review**
-(496.745 workbook lama + 82.752 workbook ini − 1 baris overlap 439596 = 579.496).
+Dua workbook untuk data yang sebelumnya belum ada di workbook review mana pun:
 
-- `Other text` — 82 baris: `chapter1..5_other_text.tsv` (32) + `world_interactions_subtitles_other_text.tsv` (50).
+| File | Baris | Isi |
+|---|---:|---|
+| `ui_review_table.xlsx` | 45.077 | `Ringkasan` + `UI` (worklist group `ui`, TRANS non-kosong) |
+| `unlisted_review_table.xlsx` | 37.675 | `Ringkasan`, `Temuan`, `Daftar File` + `Other text` 82, `Social` 15.433, `DUP` 12.273, `AUTOKEEP` 9.887 |
+
+Dengan kedua workbook ini, **seluruh 579.496 baris worklist sudah terwakili di workbook review**
+(496.745 workbook lama + 82.752 kedua workbook ini − 1 baris overlap 439596 = 579.496).
+
+- `ui_review_table.xlsx` — 45.077 baris UI non-kosong. Kolom: `No | Line | Indonesia | English | Flag | Status | Catatan`.
+  Flag: `gue/lo` 1.973 baris; `sebut Jason/Lucia` 662 baris. Baris `ui` lain (DUP 12.100 + AUTOKEEP 797) ada di `unlisted_review_table.xlsx`.
+- `Other text` (unlisted) — 82 baris: `chapter1..5_other_text.tsv` (32) + `world_interactions_subtitles_other_text.tsv` (50).
   Kolom: `No | Sumber | Kategori | Mission/Arc | Line | Indonesia | English | Flag | Status | Catatan`.
   15 baris ditandai Flag `gue/lo`; 2 baris `chapter1_other_text` (Line 351478, 408805) ditandai `Perlu cek`.
-- `UI` — 45.077 baris TRANS non-kosong dari worklist group `ui`.
-  Kolom: `No | Line | Indonesia | English | Flag | Status | Catatan`.
-- `Social` — 15.433 baris TRANS non-kosong dari worklist group `social`. Kolom sama dengan `UI`.
-- `DUP` — 12.273 baris DUP belum terdaftar (ui 12.100, social 173): duplikat dari canonical TRANS (kolom 4 worklist).
+- `Social` (unlisted) — 15.433 baris TRANS non-kosong dari worklist group `social`. Kolom sama dengan `UI`.
+- `DUP` (unlisted) — 12.273 baris DUP belum terdaftar (ui 12.100, social 173): duplikat dari canonical TRANS (kolom 4 worklist).
   Kolom: `No | Line | Canonical | Group | Indonesia | English | Status | Catatan`; ID = terjemahan canonical.
-- `AUTOKEEP` — 9.887 baris belum terdaftar: 5.473 berteks dipertahankan apa adanya (social 4.661, ui 703,
+- `AUTOKEEP` (unlisted) — 9.887 baris belum terdaftar: 5.473 berteks dipertahankan apa adanya (social 4.661, ui 703,
   speaker_name 109) + 4.414 placeholder kosong (dialogue 4.320, ui 94).
   Kolom: `No | Line | Group | Indonesia | English | Flag | Status | Catatan`; ID = EN (dipertahankan).
   Placeholder kosong ditandai `Placeholder kosong (EN & ID kosong)` di Catatan.
 - `Flag` = penanda otomatis: `gue/lo` (ID memakai gue/lo — bukan pasangan Jason↔Lucia), `sebut Jason/Lucia` (EN/ID menyebut Jason/Lucia/Jay/Lu).
-- `Temuan` mencatat hasil audit register **Jason ↔ Lucia** (gue/lo → aku/kamu; `Lu`/`Jay` dipertahankan) termasuk sisa 129 baris di thread grup WhatUp yang sudah dikonversi.
-- Workbook ini belum punya skrip sync otomatis; edit `Indonesia` / `Status` / `Catatan` lalu laporkan lewat Issues/PR.
+- `Temuan` (unlisted) mencatat hasil audit register **Jason ↔ Lucia** (gue/lo → aku/kamu; `Lu`/`Jay` dipertahankan) termasuk sisa 129 baris di thread grup WhatUp yang sudah dikonversi.
+- Kedua workbook belum punya skrip sync otomatis; edit `Indonesia` / `Status` / `Catatan` lalu laporkan lewat Issues/PR.
 
 ## Kolom
 
