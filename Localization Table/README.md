@@ -106,7 +106,7 @@ Dengan keempat workbook ini, **seluruh 579.496 baris worklist sudah terwakili di
 - `Flag` = penanda otomatis: `gue/lo` (ID memakai gue/lo — bukan pasangan Jason↔Lucia), `sebut Jason/Lucia` (EN/ID menyebut Jason/Lucia/Jay/Lu).
 - `Temuan` (unlisted) mencatat hasil audit register **Jason ↔ Lucia** (gue/lo → aku/kamu; `Lu`/`Jay` dipertahankan) termasuk sisa 129 baris di thread grup WhatUp yang sudah dikonversi.
 - Workbook-workbook ini belum punya skrip sync otomatis; edit `Indonesia` / `Status` / `Catatan` lalu laporkan lewat Issues/PR.
-- Judul misi utama (chapter) di UI memakai **default English**: 55 baris (mis. `Prolog` → `Prologue`, `Misi Sarapan` → `Breakfast Run`, `Naikin Gue` → `Buck Me`). Nama misi pada baris `Blip Misi` dan nama job/misi non-main tetap memakai terjemahan Indonesia. Sudah diterapkan ke `ui_review_table.xlsx` + `manual_overrides.tsv`; belum di-pack ulang ke DLL.
+- Judul main mission di UI sudah final hasil review manual: **82 transcreation bahasa Indonesia + 13 tetap English/DNT** (dari 95 judul unik; 3 judul tidak ada baris UI). Nama misi pada baris `Blip Misi` dan nama job/misi non-main tetap memakai terjemahan Indonesia. Sudah diterapkan ke `ui_review_table.xlsx` + `manual_overrides.tsv`; belum di-pack ulang ke DLL.
 
 ## Usulan Baku UI, Social Media, Live Chat (belum diterapkan) — 25 Desember 2026
 
@@ -124,30 +124,20 @@ Tiga workbook usulan baku terpisah untuk diverifikasi. **Belum diterapkan** ke w
 - Baris berbahasa asing murni (Spanyol/Inggris) tidak diubah otomatis (deteksi heuristik): 529 baris social media dan 125 baris live chat dilewati; UI memakai daftar baris asing yang sudah ditandai.
 - Workbook review asli tidak diubah; usulan ini belum disinkronkan.
 
-## Main Mission Titles — default English (25 Desember 2026)
+## Main Mission Titles — final hasil review manual (25 Desember 2026)
 
 `main_mission_review_table.xlsx` khusus untuk **judul misi utama (main mission) Chapter 1–5**. Nama misi pada baris `Blip Misi` dan nama job/misi non-main **tidak termasuk** (tetap terjemahan Indonesia).
 
 | File | Baris | Isi |
 |---|---:|---|
-| `main_mission_review_table.xlsx` | 95 judul unik | `Ringkasan`, `Main Mission`, `Perubahan Main Mission` (55 judul) |
+| `main_mission_review_table.xlsx` | 95 judul unik | `Ringkasan`, `Main Mission` (95), `Perubahan Main Mission` (79) |
+| `main_mission_transcreation_review_table.xlsx` | 95 usulan final | `Ringkasan`, `Transcreation` (95), `Perubahan` (82) |
 
-- 95 judul unik dari sheet misi Chapter 1–5: **55 diubah ke default English**, 37 sudah English sejak awal, 3 judul tidak ditemukan baris UI yang sama persis (`What's in the Bag`, `Antique Search`, `PhotoShoot`).
+- 95 judul unik dari sheet misi Chapter 1–5: **82 transcreation bahasa Indonesia**, **13 tetap English/DNT** (`Feng Shui`, `Moses`, `Tyrone`, `Sinfrontera National Bank`, `Ocean Beach`, `Buck Me`, `Home Sweet Home`, `Girls' Trip`, `Slam Dunk`, `Thrillbillies`, `Checking Out`, `Cooties`, `VC Baby`), 3 judul tidak ada baris UI yang sama persis (`What's in the Bag`, `Antique Search`, `PhotoShoot`).
 - `Main Mission` — kolom `No | Chapter | Slot Misi | Judul Default English | Line (UI) | Sebelum (Indonesia) | Sesudah (Indonesia sekarang) | Status Ubah | Status | Catatan`.
-- `Perubahan Main Mission` — hanya 55 judul yang diubah dari terjemahan Indonesia ke default English; kolom `Status` kosong untuk verifikasi.
-- Sudah diterapkan ke `ui_review_table.xlsx` + `manual_overrides.tsv`; DLL belum di-pack ulang.
-
-### Usulan Transcreation Judul Main Mission (belum diterapkan)
-
-`main_mission_transcreation_review_table.xlsx` berisi usulan adaptasi bahasa Indonesia untuk **semua 95 judul misi utama** Chapter 1–5 dengan teknik transcreation (adaptasi idiom, plesetan, nuansa; nama karakter/tempat/geng & istilah ikonik dipertahankan).
-
-| File | Baris | Isi |
-|---|---:|---|
-| `main_mission_transcreation_review_table.xlsx` | 95 usulan | `Ringkasan`, `Transcreation` (95), `Perubahan` (90) |
-
-- 90 judul diusulkan berubah dari default English; 5 judul tetap/DNT (`Feng Shui`, `Moses`, `Tyrone`, `Sinfrontera National Bank`, `Ocean Beach`).
-- Kolom: `No | Chapter | Slot Misi | Line UI | Judul Default English | Usulan Judul Indonesia | Terjemahan Lama (jika ada) | Kategori | Teknik Adaptasi | Nuansa / Alasan | Status`.
-- Kolom `Status` kosong untuk verifikasi; **belum diterapkan** ke `ui_review_table.xlsx`, `manual_overrides.tsv`, data, atau DLL.
+- `Perubahan Main Mission` — 79 judul transcreation yang punya baris UI; kolom `Status` kosong.
+- `main_mission_transcreation_review_table.xlsx` — hasil review manual user (29 judul diedit manual dari usulan awal); sheet `Transcreation` 95 judul, `Perubahan` 82 judul non-DNT; kolom `Kategori` = `Transcreation` / `DNT / tetap`.
+- Sudah diterapkan ke `ui_review_table.xlsx` (92 baris judul) + `manual_overrides.tsv` (override E41, 92 entri); DLL belum di-pack ulang.
 
 ## Kolom
 
