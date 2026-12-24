@@ -74,24 +74,29 @@ python tools\sync_whatup_review_edits.py          # cek diff (dry-run)
 python tools\sync_whatup_review_edits.py --apply  # terapkan + export ulang xlsx
 ```
 
-## Unlisted — Other text, Social, DUP, AUTOKEEP + UI terpisah (25 Desember 2026)
+## Pemisahan UI, Social Media, Live Chat + Unlisted (25 Desember 2026)
 
-Dua workbook untuk data yang sebelumnya belum ada di workbook review mana pun:
+Empat workbook untuk data yang belum ada di workbook review lama:
 
 | File | Baris | Isi |
 |---|---:|---|
-| `ui_review_table.xlsx` | 45.077 | `Ringkasan` + `UI` (worklist group `ui`, TRANS non-kosong) |
-| `unlisted_review_table.xlsx` | 37.675 | `Ringkasan`, `Temuan`, `Daftar File` + `Other text` 82, `Social` 15.433, `DUP` 12.273, `AUTOKEEP` 9.887 |
+| `ui_review_table.xlsx` | 43.069 | `Ringkasan` + `UI` — **UI murni** (prompt, HUD, menu, tombol, tooltip, notifikasi, tips, deskripsi, nama item/tempat); tanpa social media dan live chat |
+| `social_media_review_table.xlsx` | 16.029 | `Ringkasan` + `Social Media` — 15.433 dari worklist group `social` + 596 dari UI (iklan sponsor 238, berita/artikel 337, postingan 10, forum 6, akun/handle 4, komentar 1) |
+| `live_chat_review_table.xlsx` | 1.412 | `Ringkasan` + `Live Chat` — live stream chat dari UI: core/0726 1.061 + core/0953 351 |
+| `unlisted_review_table.xlsx` | 22.242 | `Ringkasan`, `Temuan`, `Daftar File` + `Other text` 82, `DUP` 12.273, `AUTOKEEP` 9.887 (tanpa UI dan tanpa `Social`) |
 
-Dengan kedua workbook ini, **seluruh 579.496 baris worklist sudah terwakili di workbook review**
-(496.745 workbook lama + 82.752 kedua workbook ini − 1 baris overlap 439596 = 579.496).
+Dengan keempat workbook ini, **seluruh 579.496 baris worklist sudah terwakili di workbook review**
+(496.745 workbook lama + 82.752 empat workbook ini − 1 baris overlap 439596 = 579.496; 82.752 = 43.069 + 16.029 + 1.412 + 22.242).
 
-- `ui_review_table.xlsx` — 45.077 baris UI non-kosong. Kolom: `No | Line | Indonesia | English | Flag | Status | Catatan`.
-  Flag: `gue/lo` 1.973 baris; `sebut Jason/Lucia` 662 baris. Baris `ui` lain (DUP 12.100 + AUTOKEEP 797) ada di `unlisted_review_table.xlsx`.
+- `ui_review_table.xlsx` — 43.069 baris UI murni. Kolom: `No | Line | Indonesia | English | Flag | Status | Catatan`.
+  Flag: `gue/lo` 1.530 baris; `sebut Jason/Lucia` 661 baris. Sebelumnya 45.077 baris `ui`; 596 baris social media dan 1.412 baris live chat sudah dipindah ke workbook masing-masing.
+- `social_media_review_table.xlsx` — 16.029 baris social media. Kolom: `No | Sumber | Jenis | Line | Indonesia | English | Flag | Status | Catatan`.
+  `Sumber`: `UI (dipisah dari ui_review_table.xlsx)` 596 baris + `Social (worklist group=social)` 15.433 baris. `Jenis`: Postingan/komentar, Iklan sponsor, Berita/artikel, Postingan, Forum/postingan, Akun/handle, Komentar.
+- `live_chat_review_table.xlsx` — 1.412 baris live stream chat. Kolom: `No | Asal | Line | Indonesia | English | Flag | Status | Catatan`.
+  `Asal`: `UI — core/0726` (1.061) atau `UI — core/0953` (351).
 - `Other text` (unlisted) — 82 baris: `chapter1..5_other_text.tsv` (32) + `world_interactions_subtitles_other_text.tsv` (50).
   Kolom: `No | Sumber | Kategori | Mission/Arc | Line | Indonesia | English | Flag | Status | Catatan`.
   15 baris ditandai Flag `gue/lo`; 2 baris `chapter1_other_text` (Line 351478, 408805) ditandai `Perlu cek`.
-- `Social` (unlisted) — 15.433 baris TRANS non-kosong dari worklist group `social`. Kolom sama dengan `UI`.
 - `DUP` (unlisted) — 12.273 baris DUP belum terdaftar (ui 12.100, social 173): duplikat dari canonical TRANS (kolom 4 worklist).
   Kolom: `No | Line | Canonical | Group | Indonesia | English | Status | Catatan`; ID = terjemahan canonical.
 - `AUTOKEEP` (unlisted) — 9.887 baris belum terdaftar: 5.473 berteks dipertahankan apa adanya (social 4.661, ui 703,
@@ -100,20 +105,20 @@ Dengan kedua workbook ini, **seluruh 579.496 baris worklist sudah terwakili di w
   Placeholder kosong ditandai `Placeholder kosong (EN & ID kosong)` di Catatan.
 - `Flag` = penanda otomatis: `gue/lo` (ID memakai gue/lo — bukan pasangan Jason↔Lucia), `sebut Jason/Lucia` (EN/ID menyebut Jason/Lucia/Jay/Lu).
 - `Temuan` (unlisted) mencatat hasil audit register **Jason ↔ Lucia** (gue/lo → aku/kamu; `Lu`/`Jay` dipertahankan) termasuk sisa 129 baris di thread grup WhatUp yang sudah dikonversi.
-- Kedua workbook belum punya skrip sync otomatis; edit `Indonesia` / `Status` / `Catatan` lalu laporkan lewat Issues/PR.
+- Workbook-workbook ini belum punya skrip sync otomatis; edit `Indonesia` / `Status` / `Catatan` lalu laporkan lewat Issues/PR.
 
 ## Usulan Baku UI (belum diterapkan) — 25 Desember 2026
 
-`ui_baku_review_table.xlsx` adalah tabel usulan terpisah untuk membuat teks UI lebih baku. **Belum diterapkan** ke `ui_review_table.xlsx`, data permainan, atau DLL.
+`ui_baku_review_table.xlsx` adalah tabel usulan terpisah untuk membuat teks UI lebih baku. **Belum diterapkan** ke `ui_review_table.xlsx`, data permainan, atau DLL. Cakupan usulan: **UI murni saja (43.069 baris)**; social media dan live chat tidak termasuk.
 
 | File | Baris | Isi |
 |---|---:|---|
-| `ui_baku_review_table.xlsx` | 4.688 usulan | `Ringkasan`, `Perubahan`, `Aturan`, `Perlu Cek` |
+| `ui_baku_review_table.xlsx` | 3.610 usulan | `Ringkasan`, `Perubahan`, `Aturan` (564 pola), `Perlu Cek` (333 baris) |
 
 - `Perubahan` — kolom `No | Line | English | Sebelum (Indonesia) | Sesudah (usulan baku) | Perubahan | Kategori | Catatan | Status`; `Status` sengaja kosong untuk verifikasi.
 - `Aturan` — semua pola penggantian dan jumlah baris terdampak.
-- `Perlu Cek` — 575 baris yang perlu keputusan manual: konteks `ngapain` dan istilah yang belum diubah otomatis (`bilang`, `cowok/cewek`, istilah internet/Inggris, dll).
-- `ui_review_table.xlsx` (45.077 baris) tidak diubah; usulan ini belum disinkronkan.
+- `Perlu Cek` — 333 baris yang perlu keputusan manual: konteks `ngapain` dan istilah yang belum diubah otomatis (`bilang`, `cowok/cewek`, istilah internet/Inggris, dll).
+- `ui_review_table.xlsx` (43.069 baris UI murni) tidak diubah; usulan ini belum disinkronkan.
 
 ## Kolom
 
