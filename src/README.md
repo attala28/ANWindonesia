@@ -5,8 +5,8 @@ Folder ini berisi source code yang membangun `ANWindonesia.dll`:
 | Path | Isi |
 |---|---|
 | `tools/` | 29 skrip Python (standar library saja, tanpa dependensi pihak ketiga) |
-| `en_source/manual_overrides.tsv` | Koreksi manual / review (6.124 entri) |
-| `en_source/api_results/` | Checkpoint terjemahan API (4.712 file) — build dapat direproduksi tanpa API key |
+| `en_source/manual_overrides.tsv` | Koreksi manual / review (16.293 entri) |
+| `en_source/api_results/` | Checkpoint terjemahan (4.712 file) - build dapat direproduksi secara lokal
 
 Panduan rebuild lengkap: [`docs/BUILD.md`](../docs/BUILD.md).
 

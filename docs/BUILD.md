@@ -32,9 +32,9 @@ ANWindonesia.dll (text pool + hash table di dalam container DLL)
    API yang kompatibel OpenAI dan menyimpan checkpoint ke
    `api_results/<model>/<start>.json`. **Checkpoint hasil build final ikut
    dipublikasikan di repo ini** (4.712 file), jadi DLL bisa dibangun ulang
-   tanpa API key.
+   secara lokal.
 4. **Review manual** — koreksi manusia tersimpan di
-   `src/en_source/manual_overrides.tsv` (6.124 entri; kunci = nomor baris di
+   `src/en_source/manual_overrides.tsv` (16.293 entri; kunci = nomor baris di
    `en-US.tsv`). Override otomatis diekspansi ke semua hash `DUP` yang merujuk
    baris kanonik yang sama (lihat `load_overrides` di `tools/pack_dll.py`).
 5. **Packing** — `tools/pack_dll.py` menulis ulang text pool + hash table di
@@ -46,7 +46,7 @@ ANWindonesia.dll (text pool + hash table di dalam container DLL)
 | Path | Isi | Dipublikasikan? |
 |---|---|---|
 | `src/tools/*.py` | Seluruh tool pipeline (29 skrip) | Ya |
-| `src/en_source/manual_overrides.tsv` | Koreksi manual / review (6.124 entri) | Ya |
+| `src/en_source/manual_overrides.tsv` | Koreksi manual / review (16.293 entri) | Ya |
 | `src/en_source/api_results/<model>/*.json` | Checkpoint terjemahan API (4.712 file) | Ya |
 | `src/en_source/en-US.tsv` | Source Inggris (~50 MB, teks Rockstar) | Tidak — unduh |
 | `src/container/GTA6_container.dll` | Container DLL asli (36.973.568 byte) | Tidak — lihat bawah |
@@ -62,10 +62,10 @@ ANWindonesia.dll (text pool + hash table di dalam container DLL)
     `src/container/GTA6_container.dll` (atau set env `GTA6_CONTAINER_DLL` /
     argumen `--dll`).
   - **DLL rilis yang sudah dipublikasikan:** tabel hash tidak pernah berubah,
-    jadi `release/ANWindonesia.dll` bisa dipakai sebagai base repack — hasil
+    jadi `release/ANWindonesia_v1.2.0.dll` bisa dipakai sebagai base repack — hasil
     identik byte-for-byte.
-- (Hanya jika menerjemahkan ulang) API key: env `OPENCODE_API_KEY` atau file
-  `src/tools/console_key.txt` (tidak dipublikasikan).
+- (Hanya jika menerjemahkan ulang) kredensial layanan terjemahan disediakan lewat
+  environment variable atau file lokal yang tidak dipublikasikan.
 
 ## Langkah rebuild
 
