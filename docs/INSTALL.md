@@ -3,7 +3,7 @@
 ## Requirements
 
 - GTA 6 + a PC port/loader that has a `mods` folder (for example VODKA, with `mods` beside `vodka.exe`).
-- The `ANWindonesia_v1.1.2.dll` file from the `release\` folder in this repo.
+- The `ANWindonesia_v1.2.0.dll` file from the `release\` folder in this repo.
 
 > Only VODKA has been tested so far. Other ports may work if they load `.dll` mods from a `mods` folder, but they have not been verified yet.
 
@@ -11,7 +11,7 @@
 
 1. **Close the game completely** (a running game can lock the DLL).
 2. Find the `mods` folder inside your port's folder (the folder that contains the port's `.exe`). Create the folder if it does not exist.
-3. Copy `release\ANWindonesia_v1.1.2.dll` into that `mods` folder.
+3. Copy `release\ANWindonesia_v1.2.0.dll` into that `mods` folder.
    - **The file name can be anything.** The loader scans the whole `mods` folder and does not depend on a specific name. What matters is that the mod file is inside `mods\`.
 4. Launch the game through your port/launcher.
 
@@ -29,20 +29,20 @@ A small number of texts (official names, handles, emoji, song titles) are kept a
 File integrity check (optional):
 
 ```powershell
-Get-FileHash -Algorithm SHA256 release\ANWindonesia_v1.1.2.dll
+Get-FileHash -Algorithm SHA256 release\ANWindonesia_v1.2.0.dll
 # expected:
-# e897b06d371c07d77463b94e0eaa482c7ddb15e4ee9f5d2bc1bcf1efe248657c
+# 09c966e8a5bd888ff20cc36d1e9b18f81a99c08281be9723453e330da23d41da
 ```
 
 ## Rollback (back to original)
 
 1. Close the game.
-2. Delete `ANWindonesia_v1.1.2.dll` from the port's `mods` folder. The game returns to the original text.
+2. Delete `ANWindonesia_v1.2.0.dll` from the port's `mods` folder. The game returns to the original text.
 
 ## Updating to a new build
 
 1. Close the game.
-2. Replace `ANWindonesia_v1.1.2.dll` in the port's `mods` folder with the latest `release\ANWindonesia_v1.1.2.dll` (match the sha256 with the manifest/README).
+2. Replace `ANWindonesia_v1.2.0.dll` in the port's `mods` folder with the latest `release\ANWindonesia_v1.2.0.dll` (match the sha256 with the manifest/README).
 3. Launch the game.
 
 ## Common installation issues

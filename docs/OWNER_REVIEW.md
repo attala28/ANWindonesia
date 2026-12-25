@@ -1,10 +1,12 @@
 # Data Review & Modifikasi Owner — ANWindonesia
 
-Update terakhir: **23 Desember 2026** (v1.1.2 / build beta22)
+Update terakhir: **25 Desember 2026** (v1.2.0)
 
 > **Catatan owner:** Ini side project dan dikerjakan oleh 1 orang. Review manual memang lama prosesnya — dan saat saya review, ternyata tidak banyak yang diganti karena hasil terjemahan AI hampir sempurna.
 
-## Line yang Dimodifikasi (Review Manusia)
+> **Snapshot per 23 Desember 2026:** tabel rincian di bawah adalah data review hingga v1.1.2 (7.316 override). Per 25 Desember 2026 (v1.2.0), total override manual di `manual_overrides.tsv` menjadi **16.293 entri** — termasuk register Jason ↔ Lucia, baku UI, baku Social Media selektif, perbaikan typo, judul main mission, dan koreksi terkait.
+
+## Line yang Dimodifikasi (Review Manusia) — snapshot 23 Desember 2026
 
 | Bagian | Line dimodifikasi |
 |---|---:|
@@ -12,9 +14,9 @@ Update terakhir: **23 Desember 2026** (v1.1.2 / build beta22)
 | **Chapter 1** (22 misi) | 159 |
 | **Chapter 2** (15 misi) | 9 |
 | Chapter 3–5, World Interactions, Remaining | 7.148 |
-| **Total** | **7.316** |
+| **Total (snapshot 23 Des 2026)** | **7.316** |
 
-> “Line dimodifikasi” = jumlah baris yang punya override manual di `manual_overrides.tsv` (total 7.316). Rincian: Chapter 3 = 40 · Chapter 4 = 11 · Chapter 5 = 11 · World Interactions = 264 · Remaining = 5.634 · lain-lain (UI/teks di luar TSV chapter) = 1.188.
+> “Line dimodifikasi” = jumlah baris yang punya override manual di `manual_overrides.tsv` (total 7.316 pada snapshot 23 Des 2026). Rincian: Chapter 3 = 40 · Chapter 4 = 11 · Chapter 5 = 11 · World Interactions = 264 · Remaining = 5.634 · lain-lain (UI/teks di luar TSV chapter) = 1.188.
 
 > Baris yang belum terselesaikan review manusia masih memakai hasil terjemahan mesin + QA otomatis.
 
@@ -84,4 +86,4 @@ Total **47 baris** diedit langsung oleh owner lewat workbook review. Data lengka
 | Verdict owner lainnya | 1 |
 | **Total override terkait review owner** | **163** |
 
-> Dicatat di `src/en_source/manual_overrides.tsv` (total 7.306 entri). Termasuk di dalamnya: register wawancara Prologue (36 baris, kamu/aku), penghapusan sapaan vocative "cewek", interjeksi 486984 "Duh.", dan register chat WhatUp Jason↔Lucia (1.070 baris: gue/lo → aku/kamu; panggilan "Lu" tetap), serta perbaikan 12 typo ejaan WhatUp (tanpa ubah makna).
+> Dicatat di `src/en_source/manual_overrides.tsv` (total 7.306 entri pada 23 Des 2026). Termasuk di dalamnya: register wawancara Prologue (36 baris, kamu/aku), penghapusan sapaan vocative "cewek", interjeksi 486984 "Duh.", dan register chat WhatUp Jason↔Lucia (1.070 baris: gue/lo → aku/kamu; panggilan "Lu" tetap), serta perbaikan 12 typo ejaan WhatUp (tanpa ubah makna).

@@ -3,6 +3,18 @@
 Semua tanggal 2026. Proyek: **ANWindonesia** — lokalisasi Bahasa Indonesia untuk
 GTA 6 (PC port/loader VODKA).
 
+## 2026-12-25 - RILIS v1.2.0 (UI baku, judul misi, fix typo, Social Media selektif, Jason ↔ Lucia)
+
+- **Rilis penuh v1.2.0** (tag `v1.2.0`) di atas v1.1.2.
+- **Baku UI:** 3.596 baris UI murni diterapkan dari 3.603 usulan; 7 baris yang sudah memiliki koreksi manual dipertahankan. Manual UI lain seperti `Loot`, `Tenangkan`, `WAiNK IT`, `Damage`, dan judul main mission tidak diubah.
+- **Baku Social Media selektif:** 423 baris diterapkan untuk Berita/artikel (256) + Iklan sponsor (167). Lima baris iklan dikecualikan agar nada iklannya tetap santai; Postingan/komentar/forum/akun/komentar (15.454 baris) tidak diubah. Live Chat belum diterapkan.
+- **Judul main mission final:** 92 baris UI final — 82 transcreation bahasa Indonesia + 13 tetap English/DNT (dari 95 judul unik; 3 judul tanpa baris UI). Nama Blip Misi dan job/misi non-main tetap terjemahan Indonesia.
+- **Register Jason ↔ Lucia:** 4.816 baris tambahan di Chapter 1–5, Remaining, World Interactions, dan sisa WhatUp menjadi `aku/kamu`; panggilan `Lu`/`Jay` dipertahankan.
+- **Perbaikan typo:** 49 baris Chapter 1–5 + 70 baris hasil audit menyeluruh (41 UI, 28 Remaining, 1 World); 8 baris `sama sama` dipertahankan.
+- **Workbook review dipisah:** UI murni 43.069, Social Media 16.029, Live Chat 1.412, unlisted 22.242; cakupan worklist 579.496 / 579.496 (100%).
+- **Override manual:** `src/en_source/manual_overrides.tsv` 7.316 -> 16.293 entri.
+- **Build:** `release/ANWindonesia_v1.2.0.dll` — 36.973.568 byte, sha256 `09c966e8a5bd888ff20cc36d1e9b18f81a99c08281be9723453e330da23d41da` (verify bad=0, sim_bad=0; translated 575.000, fallback 0, autokeep 10.200).
+
 ## 2026-12-23 — Lisensi proyek diganti ke MIT (open source)
 
 - **Lisensi:** PolyForm Noncommercial 1.0.0 -> **MIT License** (open source OSI). Boleh dipakai, dimodifikasi, dibagikan, dan dijual, dengan syarat copyright notice + salinan lisensi disertakan.
@@ -199,8 +211,7 @@ GTA 6 (PC port/loader VODKA).
 
 ## 2026-12-21 — checkpoint terjemahan digabung
 
-- **api_results:** folder `deepseek-v4.1-flash` digabungkan ke `qwen3.8-flash`
-  (tidak dipisah per model lagi): 4.713 → 4.712 file. File bentrok
+- **api_results:** checkpoint terjemahan digabungkan dan dirapikan: 4.713 → 4.712 file. File bentrok
   `194922.json` memakai versi superset (100 baris, lebih baru).
 - **Build diverifikasi identik:** sha256 tetap
   `bc32c1c2f29a2846b371fa853a30d47c9aa39f62e72b498a08f4ef3134cd08be`.
@@ -222,7 +233,7 @@ GTA 6 (PC port/loader VODKA).
 
 - **Source release:** seluruh pipeline dipublikasikan di `src/`: 30 tool Python,
   tabel koreksi manual (`manual_overrides.tsv`, 6.079 entri), dan 4.713
-  checkpoint terjemahan API — DLL dapat dibangun ulang tanpa API key.
+  checkpoint terjemahan — DLL dapat dibangun ulang secara lokal.
 - **Jejak upstream dibersihkan:** referensi nama container lama dihapus dari
   semua tool dan dokumen internal. `en-US.tsv` dan container tetap tidak
   dipublikasikan (unduh / regenerate, lihat `docs/BUILD.md`).
