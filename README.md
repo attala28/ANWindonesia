@@ -158,6 +158,7 @@ Jawaban lengkap ada di [`docs/FAQ.md`](docs/FAQ.md). Ringkasannya:
 | [`docs/INSTALL.md`](docs/INSTALL.md) | Cara pasang per launcher, verifikasi, update, rollback, dan troubleshooting |
 | [`docs/FAQ.md`](docs/FAQ.md) | Pertanyaan umum dan cara melapor |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Riwayat rilis |
+| [`CONTRIBUTORS.md`](CONTRIBUTORS.md) | Daftar kontributor & kredit |
 | [`docs/OWNER_REVIEW.md`](docs/OWNER_REVIEW.md) | Progress review manusia + data modifikasi owner |
 | [`docs/manual_overrides.txt`](docs/manual_overrides.txt) | Daftar 16.293 koreksi manual (line_no, teks, catatan) |
 | [`docs/TECHNICAL.md`](docs/TECHNICAL.md) | Arsitektur loader v1.2.1 dan pipeline terjemahan |
@@ -192,9 +193,12 @@ Artinya:
 
 Mod ini tidak berafiliasi dengan Rockstar Games atau Take-Two Interactive. Mod ini adalah proyek penggemar untuk pemain Indonesia. Rincian lisensi lengkap: [`LICENSE`](LICENSE); komponen pihak ketiga: [`THIRD-PARTY.md`](THIRD-PARTY.md).
 
-## Kredit
+## Kontributor & Kredit
 
-- **Proyek dan pemilik:** Attala, ANW
-- **Loader v1.2.1:** adaptasi dari [`emretascii/gta6-tr-yama`](https://github.com/emretascii/gta6-tr-yama) (MIT, © 2026 gta6-tr-yama contributors)
-- **Ide kompatibilitas launcher universal:** [@erezeth](https://github.com/erezeth) lewat PR #1 *"feat: universal launcher mod compability"* — direalisasikan di v1.2.1 dengan loader Rust bersih (tanpa Ultimate ASI Loader, tanpa `winmm.dll` tambahan)
+Daftar lengkap ada di [`CONTRIBUTORS.md`](CONTRIBUTORS.md).
+
+- **Kontributor:**
+  - **Attala, ANW** — pemilik proyek, pipeline terjemahan, review manual, QA, dan rilis.
+  - **[@erezeth](https://github.com/erezeth)** — ide kompatibilitas launcher universal lewat PR #1 *"feat: universal launcher mod compability"*; direalisasikan di v1.2.1 dengan loader Rust bersih (tanpa Ultimate ASI Loader, tanpa `winmm.dll` tambahan).
+- **Kredit pihak ketiga:** **[@emretascii](https://github.com/emretascii)** — [`gta6-tr-yama`](https://github.com/emretascii/gta6-tr-yama) (MIT, © 2026 gta6-tr-yama contributors), arsitektur loader Rust + hook yang diadaptasi untuk `loader/` v1.2.1.
 - **Asistensi AI:** pipeline terjemahan berbantuan AI, dilanjutkan review manual dan QA konsistensi oleh owner.
