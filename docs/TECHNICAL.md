@@ -69,8 +69,9 @@ dump teks game ──> en-US.tsv (579.459 hash unik)
                        │            hitung slot: terjemahan + keep-as-is
                        ▼
              out\ANWindonesia.dll + dll_pack_manifest.txt
+                       │            (rename ke ANWindonesia_v1.2.0.asi untuk rilis)
                        ▼
-             install: salin ke folder mods pada folder port/launcher (contoh teruji: VODKA)
+             install: salin .asi + winmm.dll (Ultimate ASI Loader) ke folder game/launcher
 ```
 
 ## 7. How to re-pack (dari folder proyek internal)
@@ -83,7 +84,7 @@ python tools\pack_dll.py
   `en_source\api_results\*\*.json` + `en_source\manual_overrides.tsv`.
 - Output: `out\ANWindonesia.dll` + manifest `en_source\dll_pack_manifest.txt`.
 - Deterministik: input sama ⇒ sha256 sama.
-- Install: salin `out\ANWindonesia.dll` ke folder mods pada folder port/launcher (contoh teruji: VODKA).
+- Install: rename `out\ANWindonesia.dll` menjadi `.asi`, lalu salin bersama `winmm.dll` (Ultimate ASI Loader) ke folder game/launcher.
 
 ## 8. Quality maintenance
 

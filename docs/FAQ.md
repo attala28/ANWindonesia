@@ -38,7 +38,7 @@ Contoh jenis kesalahan yang biasa dilaporkan:
 ## Technical & general
 
 **Q: Apakah nama file DLL bisa diganti?**
-A: Ya. Loader memindai folder `mods\`; tidak terikat nama file.
+A: Ekstensi `.asi` wajib dipertahankan dan `winmm.dll` jangan di-rename. Ultimate ASI Loader memuat semua file `.asi` dari folder game atau `scripts\`, `plugins\`, `update\`.
 
 **Q: Apakah mod menyentuh save file?**
 A: Tidak. Mod hanya menulis ulang tabel string di dalam file DLL (in-place;
@@ -46,7 +46,8 @@ ukuran file & offset tidak berubah). Save tidak tersentuh.
 
 **Q: Cara rollback ke teks asli?**
 A: Salin kembali file backup asli container (disimpan lokal di folder proyek,
-tidak dipublikasikan) atau hapus `ANWindonesia_v1.2.0.dll` dari folder `mods`. Detail di
+tidak dipublikasikan), atau hapus `ANWindonesia_v1.2.0.asi` dan `winmm.dll` dari
+folder game (kembalikan `winmmHooked.dll` jika ada). Detail di
 `docs/INSTALL.md`.
 
 **Q: Game crash setelah pasang?**
@@ -54,11 +55,11 @@ A: Verifikasi sha256 (salinan mungkin terpotong), pastikan game ditutup saat
 menyalin, lalu pasang ulang. Jika masih: rollback dan laporkan.
 
 **Q: Kenapa nama mod ANWindonesia?**
-A: Nama ini dipakai sejak 2026-12-20 untuk file mod `ANWindonesia_v1.2.0.dll`.
+A: Nama ini dipakai sejak 2026-12-20 untuk file mod `ANWindonesia_v1.2.0.asi`.
 
 **Q: Untuk kolaborator — di mana dokumentasi pipeline lengkap?**
 A: Dokumen internal proyek (tidak dipublikasikan di repo ini). Ringkasan
 arsitektur ada di `docs\TECHNICAL.md`.
 
-**Q: VirusTotal / antivirus mendeteksi ANWindonesia_v1.2.0.dll sebagai trojan?**
-A: Itu false positive. DLL mod game di-load ke proses game (DLL injection/hijack), jadi heuristik antivirus — biasanya berlabel `DLLhijack`, `ML/Generic`, `high.ml.score` — sering ikut menandai. File ini dibuat dari container VODKA asli dan hanya tabel teks yang diubah in-place (ukuran & offset sama; verifikasi build: byte sebelum tabel & sesudah pool identik). Source code + pipeline build ada di `src/` (`docs/BUILD.md`) — bisa dibangun ulang sendiri dan bandingkan SHA-256-nya.
+**Q: VirusTotal / antivirus mendeteksi ANWindonesia_v1.2.0.asi sebagai trojan?**
+A: Itu false positive. DLL mod game di-load ke proses game (DLL injection/hijack), jadi heuristik antivirus — biasanya berlabel `DLLhijack`, `ML/Generic`, `high.ml.score` — sering ikut menandai. File ini dibuat dari container game asli dan hanya tabel teks yang diubah in-place (ukuran & offset sama; verifikasi build: byte sebelum tabel & sesudah pool identik). Source code + pipeline build ada di `src/` (`docs/BUILD.md`) — bisa dibangun ulang sendiri dan bandingkan SHA-256-nya.

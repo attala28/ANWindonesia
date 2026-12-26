@@ -1,6 +1,6 @@
-# BUILD — Membangun Ulang ANWindonesia.dll dari Source
+# BUILD — Membangun Ulang ANWindonesia.asi dari Source
 
-Dokumen ini menjelaskan cara membangun ulang `release/ANWindonesia.dll` dari
+Dokumen ini menjelaskan cara membangun ulang `release/ANWindonesia_v1.2.0.asi` dari
 source code yang dipublikasikan di [`src/`](../src). Semua tool adalah Python 3
 (standar library saja, tanpa dependensi pihak ketiga).
 
@@ -62,7 +62,7 @@ ANWindonesia.dll (text pool + hash table di dalam container DLL)
     `src/container/GTA6_container.dll` (atau set env `GTA6_CONTAINER_DLL` /
     argumen `--dll`).
   - **DLL rilis yang sudah dipublikasikan:** tabel hash tidak pernah berubah,
-    jadi `release/ANWindonesia_v1.2.0.dll` bisa dipakai sebagai base repack — hasil
+    jadi `release/ANWindonesia_v1.2.0.asi` bisa dipakai sebagai base repack — hasil
     identik byte-for-byte.
 - (Hanya jika menerjemahkan ulang) kredensial layanan terjemahan disediakan lewat
   environment variable atau file lokal yang tidak dipublikasikan.

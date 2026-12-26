@@ -2,18 +2,18 @@
 
 ## Requirements
 
-- GTA 6 + a PC port/loader that has a `mods` folder (for example VODKA, with `mods` beside `vodka.exe`).
-- The `ANWindonesia_v1.2.0.dll` file from the `release\` folder in this repo.
-
-> Only VODKA has been tested so far. Other ports may work if they load `.dll` mods from a `mods` folder, but they have not been verified yet.
+- GTA 6 on Windows x64 with a PC port/launcher.
+- `release\winmm.dll` (Ultimate ASI Loader 10.1.4 x64) and `release\ANWindonesia_v1.2.0.asi`.
 
 ## Installation steps
 
-1. **Close the game completely** (a running game can lock the DLL).
-2. Find the `mods` folder inside your port's folder (the folder that contains the port's `.exe`). Create the folder if it does not exist.
-3. Copy `release\ANWindonesia_v1.2.0.dll` into that `mods` folder.
-   - **The file name can be anything.** The loader scans the whole `mods` folder and does not depend on a specific name. What matters is that the mod file is inside `mods\`.
-4. Launch the game through your port/launcher.
+1. **Close the game completely** (a running game can lock files).
+2. Copy `release\winmm.dll` and `release\ANWindonesia_v1.2.0.asi` into the game/launcher folder (the folder that contains the `.exe`).
+   - If the game folder already has an original `winmm.dll`, back it up and rename it to `winmmHooked.dll` first (supported by Ultimate ASI Loader).
+   - Keep the `.asi` extension. Ultimate ASI Loader loads `.asi` files from the game root folder or from `scripts\`, `plugins\`, or `update\`.
+3. Launch the game through your port/launcher.
+
+The method does not depend on a `mods` folder, so it works across Windows x64 ports/launchers that load the game from the `.exe` folder.
 
 ## Verifying success
 
@@ -29,24 +29,30 @@ A small number of texts (official names, handles, emoji, song titles) are kept a
 File integrity check (optional):
 
 ```powershell
-Get-FileHash -Algorithm SHA256 release\ANWindonesia_v1.2.0.dll
+Get-FileHash -Algorithm SHA256 release\ANWindonesia_v1.2.0.asi
+Get-FileHash -Algorithm SHA256 release\winmm.dll
 # expected:
-# 09c966e8a5bd888ff20cc36d1e9b18f81a99c08281be9723453e330da23d41da
+# 09c966e8a5bd888ff20cc36d1e9b18f81a99c08281be9723453e330da23d41da  ANWindonesia_v1.2.0.asi
+# c4248c3cf49f2647d15a32d546cd30bfb5f572e5c95c80e62b0389baaf8920d68  winmm.dll
 ```
+
+`winmm.dll` is Ultimate ASI Loader 10.1.4 x64.
 
 ## Rollback (back to original)
 
 1. Close the game.
-2. Delete `ANWindonesia_v1.2.0.dll` from the port's `mods` folder. The game returns to the original text.
+2. Delete `ANWindonesia_v1.2.0.asi` and `winmm.dll` from the game folder. If you backed up the original `winmm.dll` as `winmmHooked.dll`, rename it back to `winmm.dll`.
+
+The game returns to the original text.
 
 ## Updating to a new build
 
 1. Close the game.
-2. Replace `ANWindonesia_v1.2.0.dll` in the port's `mods` folder with the latest `release\ANWindonesia_v1.2.0.dll` (match the sha256 with the manifest/README).
+2. Replace `ANWindonesia_v1.2.0.asi` in the game folder with the latest `release\ANWindonesia_v1.2.0.asi`. Update `winmm.dll` only if its sha256 in the README changed.
 3. Launch the game.
 
 ## Common installation issues
 
 - **Game crash / broken text after installing**: verify the sha256 (the copy may be truncated), make sure the game was closed while copying, then install again.
 - **Still seeing English text**: report the line (see FAQ); some texts are kept as-is on purpose (names, handles, emoji).
-- **Mod not detected**: make sure the file is actually inside the port's `mods\` folder (next to the port's `.exe`, not another folder) and that no old conflicting mod file is in the same folder.
+- **Mod not detected**: make sure `ANWindonesia_v1.2.0.asi` is in the game/launcher folder (next to the `.exe`) or in `scripts\`, `plugins\`, or `update\`, and that its extension is `.asi`. Also make sure `winmm.dll` is next to the `.exe`.

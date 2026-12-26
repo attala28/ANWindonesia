@@ -15,3 +15,9 @@ THIRD-PARTY COMPONENTS
 
 3. Indonesian translation text, manual corrections, tooling, and
    documentation - (c) 2026 Attala, ANW, licensed under the MIT License above.
+
+4. Ultimate ASI Loader (`release/winmm.dll`, v10.1.4 x64) -
+   (c) 2023 ThirteenAG, MIT License
+   (https://github.com/ThirteenAG/Ultimate-ASI-Loader). License text:
+   `third_party/Ultimate-ASI-Loader/license`. Used as the optional loader
+   for `release/ANWindonesia_v1.2.0.asi`.

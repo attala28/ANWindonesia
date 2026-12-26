@@ -35,3 +35,6 @@ desktop.ini
 !src/en_source/
 !src/en_source/manual_overrides.tsv
 src/container/
+
+#3rd party
+third_party/

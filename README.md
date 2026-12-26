@@ -11,11 +11,11 @@
 [![Worklist](https://img.shields.io/badge/Worklist-100%25-brightgreen?style=flat-square)](#status-terjemahan)
 [![Review Manusia](https://img.shields.io/badge/Review_Manusia-16.293_baris_dimodifikasi-yellow?style=flat-square)](#status-review-manusia)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64-blue?style=flat-square)](#cara-pasang)
-[![Loader](https://img.shields.io/badge/Loader-Port%20%2F%20Launcher-purple?style=flat-square)](#cara-pasang)
+[![Loader](https://img.shields.io/badge/Loader-Ultimate%20ASI%20Loader-purple?style=flat-square)](#cara-pasang)
 [![Lisensi](https://img.shields.io/badge/Lisensi-MIT-green?style=flat-square)](LICENSE)
 [![100% FREE](https://img.shields.io/badge/100%25-FREE-brightgreen?style=for-the-badge&labelColor=111111)](#this-project-is-completely-free)
 
-**Indonesia Localization** adalah mod yang menampilkan teks GTA 6 dalam **Bahasa Indonesia**: menu, tombol, petunjuk layar, dan dialog karakter. Mod ini dipasang sebagai satu file DLL di folder `mods` pada folder port/launcher yang kamu pakai.
+**Indonesia Localization** adalah mod yang menampilkan teks GTA 6 dalam **Bahasa Indonesia**: menu, tombol, petunjuk layar, dan dialog karakter. Mod ini dipasang sebagai `ANWindonesia_v1.2.0.asi` bersama Ultimate ASI Loader (`winmm.dll`) di folder game/launcher Windows x64.
 
 ## Fitur
 
@@ -97,9 +97,11 @@ Panduan lengkap pengisian tabel: [`Localization Table/README.md`](Localization%2
 ## Cara Pasang
 
 1. **Tutup game** sepenuhnya.
-2. Ambil `ANWindonesia_v1.2.0.dll` dari folder [`release/`](release) di repo ini.
-3. Salin file tersebut ke folder `mods` di dalam folder port/launcher kamu (folder yang berisi `.exe` port tersebut).
+2. Ambil `winmm.dll` dan `ANWindonesia_v1.2.0.asi` dari folder [`release/`](release) di repo ini.
+3. Salin kedua file ke folder game/launcher kamu (folder yang berisi `.exe`).
 4. Jalankan game. Jika menu pause sudah berbahasa Indonesia, mod aktif.
+
+> Mod memakai Ultimate ASI Loader 10.1.4 x64 dan tidak bergantung pada folder `mods`, jadi bisa dipakai di port/launcher Windows x64 yang memuat game dari folder `.exe` tersebut. Jika folder game sudah punya `winmm.dll` asli, backup dulu dan rename ke `winmmHooked.dll`. Ekstensi `.asi` wajib dipertahankan.
 
 Panduan lengkap, termasuk cara cek file dan cara kembali ke versi asli, ada di [`docs/INSTALL.md`](docs/INSTALL.md).
 
@@ -108,24 +110,28 @@ Panduan lengkap, termasuk cara cek file dan cara kembali ke versi asli, ada di [
 Pastikan file yang kamu unduh tidak rusak atau berubah dengan membandingkan SHA-256-nya:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 release\ANWindonesia_v1.2.0.dll
+Get-FileHash -Algorithm SHA256 release\ANWindonesia_v1.2.0.asi
+Get-FileHash -Algorithm SHA256 release\winmm.dll
 ```
 
 Hasilnya harus (build terbaru — v1.2.0):
 
 ```
-09c966e8a5bd888ff20cc36d1e9b18f81a99c08281be9723453e330da23d41da
+09c966e8a5bd888ff20cc36d1e9b18f81a99c08281be9723453e330da23d41da  ANWindonesia_v1.2.0.asi
+c4248c3cf49f2647d15a32d546cd30bfb5f572e5c95c80e62b0389baaf8920d68  winmm.dll
 ```
+
+`winmm.dll` adalah Ultimate ASI Loader 10.1.4 x64.
 
 Rilis sebelumnya: v1.1.2 (tag `v1.1.2`) SHA-256 `278ec610d687693d361007e0070e847c842c301fbd1b73149f1291edec934de6`; v1.1.1 SHA-256 `1e2aafddefa4f5102ac137f330309a716da7a2ac2a2aca05190d4edb34972b25`; v1.0.0 SHA-256 `e897b06d371c07d77463b94e0eaa482c7ddb15e4ee9f5d2bc1bcf1efe248657c`.
 
-Ukuran file yang benar: **36.973.568 byte** (semua build).
+Ukuran file yang benar: **36.973.568 byte** untuk `.asi`, dan **7.920.488 byte** untuk `winmm.dll`.
 
 ## Pertanyaan Umum
 
 Jawaban lengkap ada di [`docs/FAQ.md`](docs/FAQ.md). Ringkasannya:
 
-- **Apakah nama file DLL boleh diubah?** Boleh. Loader memindai seluruh isi folder `mods`.
+- **Apakah nama file DLL boleh diubah?** Ekstensi `.asi` wajib dipertahankan; `winmm.dll` juga jangan di-rename.
 - **Apakah mod ini mengubah save game?** Tidak.
 - **Bagaimana cara melaporkan terjemahan yang kurang tepat?** Buka tab Issues dan sertakan teks Inggris, terjemahan sekarang, dan konteks adegannya.
 
@@ -151,7 +157,7 @@ dibangun ulang dan diaudit secara lokal. Panduan rebuild:
 
 ## English Overview
 
-**Indonesia Localization** is an open-source Indonesian translation mod for **Grand Theft Auto VI** on Windows x64. Install `release/ANWindonesia_v1.2.0.dll` into the `mods` folder of your PC port/launcher. Only VODKA has been tested so far. The translation covers all 575,000 text slots: 569,221 translated into Indonesian and 5,779 intentionally kept as-is (social handles, emoji, numbers, official names). No English fallback text remains. **This project is completely FREE ? if you paid for it, you were scammed.**
+**Indonesia Localization** is an open-source Indonesian translation mod for **Grand Theft Auto VI** on Windows x64. Copy `release/winmm.dll` (Ultimate ASI Loader) and `release/ANWindonesia_v1.2.0.asi` into the game/launcher folder (the folder containing the `.exe`). The translation covers all 575,000 text slots: 569,221 translated into Indonesian and 5,779 intentionally kept as-is (social handles, emoji, numbers, official names). No English fallback text remains. **This project is completely FREE ? if you paid for it, you were scammed.**
 
 ## Lisensi
 
