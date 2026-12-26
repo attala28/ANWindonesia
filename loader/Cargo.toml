@@ -1,0 +1,17 @@
+[package]
+name = "anwindonesia_loader"
+version = "1.2.1"
+edition = "2024"
+description = "ANWindonesia clean offline Indonesian localization loader for GTA VI PC build 1.0.2.1 (lightweight winmm.dll proxy)"
+license = "MIT"
+
+[lib]
+name = "winmm"
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

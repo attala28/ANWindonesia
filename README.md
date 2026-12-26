@@ -11,11 +11,11 @@
 [![Worklist](https://img.shields.io/badge/Worklist-100%25-brightgreen?style=flat-square)](#status-terjemahan)
 [![Review Manusia](https://img.shields.io/badge/Review_Manusia-16.293_baris_dimodifikasi-yellow?style=flat-square)](#status-review-manusia)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64-blue?style=flat-square)](#cara-pasang)
-[![Loader](https://img.shields.io/badge/Loader-Port%20%2F%20Launcher-purple?style=flat-square)](#cara-pasang)
+[![Loader](https://img.shields.io/badge/Loader-Rust%20%C2%B7%20Open%20Source-purple?style=flat-square)](#cara-pasang)
 [![Lisensi](https://img.shields.io/badge/Lisensi-MIT-green?style=flat-square)](LICENSE)
 [![100% FREE](https://img.shields.io/badge/100%25-FREE-brightgreen?style=for-the-badge&labelColor=111111)](#this-project-is-completely-free)
 
-**Indonesia Localization** adalah mod yang menampilkan teks GTA 6 dalam **Bahasa Indonesia**: menu, tombol, petunjuk layar, dan dialog karakter. Mod ini dipasang sebagai satu file DLL di folder `mods` pada folder port/launcher yang kamu pakai.
+**Indonesia Localization** adalah mod yang menampilkan teks GTA 6 dalam **Bahasa Indonesia**: menu, tombol, petunjuk layar, dan dialog karakter. Sejak v1.2.1 mod memakai **loader Rust kecil open-source (~270 KB)** + kamus eksternal `ANWindonesia.tsv`, menggantikan container DLL 37 MB dari v1.2.0.
 
 ## Fitur
 
@@ -23,7 +23,8 @@
 - **Dialog karakter** dengan gaya bahasa yang disesuaikan: slang Jakarta untuk jalanan, bahasa baku untuk polisi dan militer.
 - **Humor dan sarkasme** tetap dipertahankan, bukan diterjemahkan secara kaku.
 - **Tag teks game** (misalnya `~sl:`, `~1b~`) tetap utuh, jadi tampilan dan fungsi game tidak rusak.
-- **Data save tidak tersentuh.** Mod hanya mengganti teks di dalam DLL.
+- **Tidak menyentuh save atau file game.** Loader hanya mengganti teks yang dikembalikan fungsi pencarian teks game di memori.
+- **Loader open-source & ringan (v1.2.1):** hanya meng-import API inti Windows (tanpa WinHTTP, User32, GDI+, atau runtime VC++ eksternal), tanpa container pihak ketiga.
 
 ## Showcase
 
@@ -48,9 +49,9 @@ Hasil tampilan mod di dalam game:
 | Dibiarkan apa adanya | 5.779 (handle media sosial, emoji, angka/simbol, nama resmi) |
 | Teks Inggris yang tersisa | **0** |
 | Baris worklist terjemahan | 458.133 dari 458.133 (100%) |
-| Build terbaru | 25 Desember 2026 (v1.2.0) |
+| Build terbaru | 27 Desember 2026 (v1.2.1) |
 
-Teks yang dibiarkan apa adanya sengaja tidak diterjemahkan, karena mengubahnya justru membuat maknanya salah. Contohnya nama resmi, handle akun, dan emoji.
+Teks yang dibiarkan apa adanya sengaja tidak diterjemahkan, karena mengubahnya justru membuat maknanya salah. Contohnya nama resmi, handle akun, dan emoji. Isi terjemahan v1.2.1 **sama persis dengan v1.2.0**; yang berubah hanya loader dan paket rilis.
 
 ## Status Review Manusia
 
@@ -96,66 +97,86 @@ Panduan lengkap pengisian tabel: [`Localization Table/README.md`](Localization%2
 
 ## Cara Pasang
 
+> **Hapus dulu `ANWindonesia_v1.2.0.dll` lama dari folder `mods`** supaya tidak dobel dengan loader baru.
+
+Loader butuh dua item: **file loader** (`ANWindonesia_v1.2.1.dll` atau `.asi`) dan **folder data `ANWindonesia\`** (berisi `ANWindonesia.tsv` + `ANWindonesia.ini`). Folder `ANWindonesia\` harus berada **di folder yang sama** dengan file loader.
+
+| Port / Launcher | Yang disalin | Ke folder |
+|---|---|---|
+| **VODKA / vodka-rdna** | `ANWindonesia_v1.2.1.dll` + folder `ANWindonesia\` | folder `mods` VODKA (yang berisi `vodka.exe`, atau mods lokal di `%LOCALAPPDATA%\vodka\mods` untuk v0.9.0+) |
+| **Larp More Better (LMB)** | `ANWindonesia_v1.2.1.asi` + folder `ANWindonesia\` | folder `mods` LMB |
+| **LarpCity / CNF-Larp, VIctory, dan port lain yang memuat `winmm.dll` dari folder exe** | rename `ANWindonesia_v1.2.1.dll` → **`winmm.dll`** + folder `ANWindonesia\` | folder yang berisi `larp.exe` / `victory.exe` (`bin\` untuk LarpCity) |
+| Launcher lain yang memindai `.dll`/`.asi` di folder mods | file loader + folder `ANWindonesia\` | folder mods launcher tersebut |
+
+Langkah singkat (VODKA):
+
 1. **Tutup game** sepenuhnya.
-2. Ambil `ANWindonesia_v1.2.0.dll` dari folder [`release/`](release) di repo ini.
-3. Salin file tersebut ke folder `mods` di dalam folder port/launcher kamu (folder yang berisi `.exe` port tersebut).
+2. Ambil `ANWindonesia_v1.2.1.dll` dan folder `ANWindonesia/` dari [`release/`](release) di repo ini.
+3. Salin keduanya ke folder `mods` di dalam folder port/launcher kamu.
 4. Jalankan game. Jika menu pause sudah berbahasa Indonesia, mod aktif.
 
-Panduan lengkap, termasuk cara cek file dan cara kembali ke versi asli, ada di [`docs/INSTALL.md`](docs/INSTALL.md).
+Panduan lengkap per launcher, verifikasi, rollback, dan troubleshooting ada di [`docs/INSTALL.md`](docs/INSTALL.md). Loader v1.2.1 ditargetkan untuk **GTA VI PC build 1.0.2.1 (`game_scarlett_master.exe`)**; di build lain loader tidak mem-patch apa pun (aman) dan menulis catatan di `ANWindonesia\ANWindonesia.log`.
 
 ## Verifikasi File
 
 Pastikan file yang kamu unduh tidak rusak atau berubah dengan membandingkan SHA-256-nya:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 release\ANWindonesia_v1.2.0.dll
+Get-FileHash -Algorithm SHA256 release\ANWindonesia_v1.2.1.dll
+Get-FileHash -Algorithm SHA256 release\ANWindonesia\ANWindonesia.tsv
 ```
 
-Hasilnya harus (build terbaru — v1.2.0):
+Hasilnya harus (build terbaru — v1.2.1):
 
 ```
-09c966e8a5bd888ff20cc36d1e9b18f81a99c08281be9723453e330da23d41da
+2ee5872ed14d52af0ba0f7fb17c0bd526f47536644c2fcb5bfb30c61c6e2d641  ANWindonesia_v1.2.1.dll  (270.336 byte)
+23b12a7c39690c42faf40e3b93ac5209f007f8f55c4f714e9723e4d505722f04  ANWindonesia.tsv         (26.863.842 byte)
 ```
 
-Rilis sebelumnya: v1.1.2 (tag `v1.1.2`) SHA-256 `278ec610d687693d361007e0070e847c842c301fbd1b73149f1291edec934de6`; v1.1.1 SHA-256 `1e2aafddefa4f5102ac137f330309a716da7a2ac2a2aca05190d4edb34972b25`; v1.0.0 SHA-256 `e897b06d371c07d77463b94e0eaa482c7ddb15e4ee9f5d2bc1bcf1efe248657c`.
+`ANWindonesia_v1.2.1.asi` adalah salinan byte-identik dari `ANWindonesia_v1.2.1.dll` (hanya ekstensi berbeda). Rincian build ada di [`release/loader_manifest_v1.2.1.txt`](release/loader_manifest_v1.2.1.txt).
 
-Ukuran file yang benar: **36.973.568 byte** (semua build).
+Rilis sebelumnya (container DLL 37 MB, tidak dipakai lagi di v1.2.1): v1.2.0 SHA-256 `09c966e8a5bd888ff20cc36d1e9b18f81a99c08281be9723453e330da23d41da` (36.973.568 byte); v1.1.2 `278ec610d687693d361007e0070e847c842c301fbd1b73149f1291edec934de6`; v1.1.1 `1e2aafddefa4f5102ac137f330309a716da7a2ac2a2aca05190d4edb34972b25`; v1.0.0 `e897b06d371c07d77463b94e0eaa482c7ddb15e4ee9f5d2bc1bcf1efe248657c`.
 
 ## Pertanyaan Umum
 
 Jawaban lengkap ada di [`docs/FAQ.md`](docs/FAQ.md). Ringkasannya:
 
-- **Apakah nama file DLL boleh diubah?** Boleh. Loader memindai seluruh isi folder `mods`.
-- **Apakah mod ini mengubah save game?** Tidak.
+- **Apakah nama file loader boleh diubah?** Untuk mode `mods\` boleh (selama folder `ANWindonesia\` tetap di sebelahnya); untuk mode beside-exe di LarpCity/VIctory namanya harus `winmm.dll`. Ekstensi `.asi` dipakai untuk LMB/ASI loader.
+- **Apakah mod ini mengubah save game atau file game?** Tidak. Loader hanya mengganti teks di memori game.
+- **Kok antivirus masih flag?** Loader v1.2.1 jauh lebih bersih dari v1.2.0, tapi DLL proxy/hook tetap bisa terkena false positive ML sesekali. Cek hash, bandingkan dengan manifest, dan laporkan link VirusTotal-nya.
 - **Bagaimana cara melaporkan terjemahan yang kurang tepat?** Buka tab Issues dan sertakan teks Inggris, terjemahan sekarang, dan konteks adegannya.
 
 ## Dokumentasi
 
 | Dokumen | Isi |
 |---|---|
-| [`docs/INSTALL.md`](docs/INSTALL.md) | Cara pasang, verifikasi, update, dan rollback |
+| [`docs/INSTALL.md`](docs/INSTALL.md) | Cara pasang per launcher, verifikasi, update, rollback, dan troubleshooting |
 | [`docs/FAQ.md`](docs/FAQ.md) | Pertanyaan umum dan cara melapor |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Riwayat rilis |
 | [`docs/OWNER_REVIEW.md`](docs/OWNER_REVIEW.md) | Progress review manusia + data modifikasi owner |
 | [`docs/manual_overrides.txt`](docs/manual_overrides.txt) | Daftar 16.293 koreksi manual (line_no, teks, catatan) |
-| [`docs/TECHNICAL.md`](docs/TECHNICAL.md) | Struktur DLL dan alur kerja terjemahan |
-| [`docs/BUILD.md`](docs/BUILD.md) | Membangun ulang DLL dari source code |
-| [`src/`](src) | Source code pipeline + data terjemahan |
+| [`docs/TECHNICAL.md`](docs/TECHNICAL.md) | Arsitektur loader v1.2.1 dan pipeline terjemahan |
+| [`docs/BUILD.md`](docs/BUILD.md) | Membangun ulang loader + kamus TSV dari source code |
+| [`loader/`](loader) | Source code loader Rust (MIT) + build script |
+| [`src/`](src) | Source code pipeline terjemahan + data |
 
 ## Source Code
 
-Seluruh source code pipeline terjemahan dipublikasikan di [`src/`](src): tool
-Python, tabel koreksi manual, dan checkpoint terjemahan — sehingga DLL bisa
-dibangun ulang dan diaudit secara lokal. Panduan rebuild:
-[`docs/BUILD.md`](docs/BUILD.md).
+Seluruh source code dipublikasikan di repo ini:
+
+- **Loader v1.2.1:** [`loader/`](loader) — Rust, tanpa crate eksternal, CRT statis, export `winmm` standar, hook `fwTextDatabase::FindInBank` di `game_scarlett_master.exe` v1.0.2.1. Adaptasi dari [`emretascii/gta6-tr-yama`](https://github.com/emretascii/gta6-tr-yama) (MIT).
+- **Kamus:** [`release/ANWindonesia/ANWindonesia.tsv`](release/ANWindonesia/ANWindonesia.tsv), dihasilkan oleh [`src/tools/export_loader_tsv.py`](src/tools/export_loader_tsv.py) dari container v1.2.0 (tag `v1.2.0`).
+- **Pipeline terjemahan:** [`src/`](src) — tool Python, tabel koreksi manual, dan checkpoint terjemahan.
+
+Panduan rebuild: [`docs/BUILD.md`](docs/BUILD.md).
 
 ## English Overview
 
-**Indonesia Localization** is an open-source Indonesian translation mod for **Grand Theft Auto VI** on Windows x64. Install `release/ANWindonesia_v1.2.0.dll` into the `mods` folder of your PC port/launcher. Only VODKA has been tested so far. The translation covers all 575,000 text slots: 569,221 translated into Indonesian and 5,779 intentionally kept as-is (social handles, emoji, numbers, official names). No English fallback text remains. **This project is completely FREE ? if you paid for it, you were scammed.**
+**Indonesia Localization (ANWindonesia) v1.2.1** is an open-source Indonesian translation mod for **Grand Theft Auto VI** on Windows x64 (PC build 1.0.2.1). It uses a small open-source Rust loader (`ANWindonesia_v1.2.1.dll` / `.asi`, 270 KB) plus the `ANWindonesia\` data folder (`ANWindonesia.tsv` + `ANWindonesia.ini`) in your launcher's `mods` folder — or the loader renamed to `winmm.dll` beside the game executable for launchers that load `winmm.dll` from there (LarpCity, VIctory, etc.). The translation covers all 575,000 text slots: 569,221 translated into Indonesian and 5,779 intentionally kept as-is (social handles, emoji, numbers, official names). Translation content is unchanged from v1.2.0; v1.2.1 replaces the flagged 37 MB container DLL with a clean, auditable loader. **This project is completely FREE — if you paid for it, you were scammed.**
 
 ## Lisensi
 
-Proyek ini memakai **MIT License** (lisensi open source). Teks lengkapnya ada di [`LICENSE`](LICENSE).
+Proyek ini memakai **MIT License** (lisensi open source). Teks lengkapnya ada di [`LICENSE`](LICENSE); lisensi loader + atribusi pihak ketiga ada di [`loader/LICENSE`](loader/LICENSE) dan [`THIRD-PARTY.md`](THIRD-PARTY.md).
 
 Artinya:
 - **Boleh** dipakai, disalin, dibagikan, dimodifikasi, dan dijual, termasuk untuk keperluan komersial.
@@ -169,4 +190,6 @@ Mod ini tidak berafiliasi dengan Rockstar Games atau Take-Two Interactive. Mod i
 ## Kredit
 
 - **Proyek dan pemilik:** Attala, ANW
+- **Loader v1.2.1:** adaptasi dari [`emretascii/gta6-tr-yama`](https://github.com/emretascii/gta6-tr-yama) (MIT, © 2026 gta6-tr-yama contributors)
+- **Ide kompatibilitas launcher universal:** [@erezeth](https://github.com/erezeth) lewat PR #1 *"feat: universal launcher mod compability"* — direalisasikan di v1.2.1 dengan loader Rust bersih (tanpa Ultimate ASI Loader, tanpa `winmm.dll` tambahan)
 - **Asistensi AI:** pipeline terjemahan berbantuan AI, dilanjutkan review manual dan QA konsistensi oleh owner.

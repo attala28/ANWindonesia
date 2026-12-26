@@ -35,3 +35,8 @@ desktop.ini
 !src/en_source/
 !src/en_source/manual_overrides.tsv
 src/container/
+
+# Artefak build loader Rust & file runtime
+loader/target/
+release/ANWindonesia/*.log
+release/ANWindonesia/dump_en.tsv

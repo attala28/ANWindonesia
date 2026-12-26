@@ -1,0 +1,4 @@
+[target.x86_64-pc-windows-msvc]
+# Link the C runtime statically so the loader has no VCRUNTIME140 / api-ms-win-crt
+# dependency on the player's machine and imports only core Windows libraries.
+rustflags = ["-C", "target-feature=+crt-static"]
