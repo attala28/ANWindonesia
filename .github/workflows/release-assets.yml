@@ -1,0 +1,87 @@
+name: Build & attach release zips
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to attach assets to"
+        required: true
+        default: "v1.2.1"
+
+permissions:
+  contents: write
+
+jobs:
+  attach-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: release
+
+      - name: Build release zips
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cat > dist/CARA-PASANG.txt <<'EOF'
+          ANWindonesia v1.2.1 - Cara Pasang Cepat
+          ========================================
+
+          PENTING: Hapus dulu ANWindonesia_v1.2.0.dll (atau versi lama lain) dari folder mods.
+          Jangan jalankan loader lama dan baru bersamaan. Pasang HANYA SATU varian di bawah.
+
+          VODKA / vodka-rdna (ANWindonesia_v1.2.1-VODKA.zip)
+            Extract isi zip ke folder mods VODKA (Mods -> Open mods folder).
+            Di VODKA: Refresh, aktifkan mod, Play.
+
+          Larp More Better / LMB (ANWindonesia_v1.2.1-ASI-LMB.zip)
+            Extract isi zip ke folder mods LMB.
+
+          LarpCity / CNF-Larp, VIctory, port lain yang memuat winmm.dll (ANWindonesia_v1.2.1-winmm.zip)
+            Extract isi zip ke folder yang berisi larp.exe / victory.exe (LarpCity: folder bin).
+            Jangan timpa winmm.dll lain yang sudah ada (mis. MFG Unlocker).
+
+          PENTING: Folder ANWindonesia\ (berisi ANWindonesia_p01.tsv .. p06.tsv + ANWindonesia.ini)
+          harus berada di folder yang SAMA dengan file loader. Jangan hanya menyalin DLL-nya saja.
+
+          Cek berhasil: pause menu berbahasa Indonesia. Log: ANWindonesia\ANWindonesia.log
+          Baris yang diharapkan: "hook installed", "active ... files=6 | entries=574984",
+          "first Indonesian translation served".
+
+          Game didukung: GTA VI PC build 1.0.2.1 (game_scarlett_master.exe).
+          Info lengkap: https://github.com/attala28/ANWindonesia
+          EOF
+
+          for variant in VODKA ASI-LMB winmm; do
+            dir="dist/$variant"
+            mkdir -p "$dir/ANWindonesia"
+            cp release/ANWindonesia/ANWindonesia_p0*.tsv release/ANWindonesia/ANWindonesia.ini "$dir/ANWindonesia/"
+            cp dist/CARA-PASANG.txt "$dir/CARA-PASANG.txt"
+            case "$variant" in
+              VODKA)   cp release/ANWindonesia_v1.2.1.dll "$dir/ANWindonesia_v1.2.1.dll" ;;
+              ASI-LMB) cp release/ANWindonesia_v1.2.1.asi "$dir/ANWindonesia_v1.2.1.asi" ;;
+              winmm)   cp release/ANWindonesia_v1.2.1.dll "$dir/winmm.dll" ;;
+            esac
+            (cd "$dir" && zip -r -9 "../ANWindonesia_v1.2.1-$variant.zip" .)
+          done
+          rm -rf dist/VODKA dist/ASI-LMB dist/winmm dist/CARA-PASANG.txt
+          cp release/loader_manifest_v1.2.1.txt dist/
+          ls -lh dist/
+          sha256sum dist/*.zip
+
+      - name: Upload assets to GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG" \
+            dist/ANWindonesia_v1.2.1-VODKA.zip \
+            dist/ANWindonesia_v1.2.1-ASI-LMB.zip \
+            dist/ANWindonesia_v1.2.1-winmm.zip \
+            dist/loader_manifest_v1.2.1.txt \
+            --clobber
