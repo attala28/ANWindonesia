@@ -28,33 +28,45 @@ jobs:
           echo "23b12a7c39690c42faf40e3b93ac5209f007f8f55c4f714e9723e4d505722f04  release/ANWindonesia/ANWindonesia.tsv" | sha256sum -c -
           mkdir -p dist
           cat > dist/CARA-PASANG.txt <<'EOF'
-          ANWindonesia v1.2.1 - Cara Pasang Cepat
-          ========================================
+          ANWindonesia v1.2.1 (Indonesia Localization untuk GTA 6) - Cara Pasang
+          ========================================================================
 
-          PENTING: Hapus dulu ANWindonesia_v1.2.0.dll (atau versi lama lain) dari folder mods.
-          Jangan jalankan loader lama dan baru bersamaan. Pasang HANYA SATU varian di bawah.
+          PENTING:
+          - Hapus dulu ANWindonesia_v1.2.0.dll (atau versi lama lain) dari folder mods.
+          - DLL/ASI/winmm.dll dan kamus ANWindonesia.tsv SALING TERHUBUNG.
+            Folder "ANWindonesia" (berisi ANWindonesia.tsv + ANWindonesia.ini) WAJIB
+            berada di folder yang SAMA dengan file loader. Menyalin loader saja TIDAK CUKUP.
+          - Semua file loader isinya SAMA PERSIS, hanya beda nama:
+              ANWindonesia_v1.2.1.dll  -> untuk VODKA / vodka-rdna
+              ANWindonesia_v1.2.1.asi  -> untuk Larp More Better (LMB) / ASI loader
+              winmm.dll                -> untuk LarpCity / CNF-Larp / VIctory / port lain
+                                          yang memuat winmm.dll dari folder .exe
+            Tidak perlu rename apa pun.
 
-          VODKA / vodka-rdna (ANWindonesia_v1.2.1-VODKA.zip)
-            Extract isi zip ke folder mods VODKA (Mods -> Open mods folder).
-            Di VODKA: Refresh, aktifkan mod, Play.
+          1) VODKA / vodka-rdna
+             Extract semua isi zip ke folder mods VODKA (Mods -> Open mods folder;
+             v0.9.0+: %LOCALAPPDATA%\vodka\mods). Refresh, aktifkan mod, Play.
 
-          Larp More Better / LMB (ANWindonesia_v1.2.1-ASI-LMB.zip)
-            Extract isi zip ke folder mods LMB.
+          2) Larp More Better (LMB)
+             Extract semua isi zip ke folder mods LMB.
 
-          LarpCity / CNF-Larp, VIctory, port lain yang memuat winmm.dll (ANWindonesia_v1.2.1-winmm.zip)
-            Extract isi zip ke folder yang berisi larp.exe / victory.exe (LarpCity: folder bin).
-            Jangan timpa winmm.dll lain yang sudah ada (mis. MFG Unlocker).
+          3) LarpCity / CNF-Larp, VIctory, port lain yang memuat winmm.dll
+             Copy winmm.dll + folder ANWindonesia ke folder yang berisi larp.exe /
+             victory.exe (LarpCity: folder bin). Jangan timpa winmm.dll lain yang
+             sudah ada (mis. MFG Unlocker).
 
-          PENTING: Folder ANWindonesia\ (berisi ANWindonesia.tsv + ANWindonesia.ini)
-          harus berada di folder yang SAMA dengan file loader.
-          Loader TIDAK jalan kalau hanya menyalin DLL/ASI-nya saja.
+          Game didukung: GTA VI PC build 1.0.2.1 (game_scarlett_master.exe).
+          Di build lain loader tidak mem-patch apa pun (aman).
 
           Cek berhasil: pause menu berbahasa Indonesia. Log: ANWindonesia\ANWindonesia.log
           Baris yang diharapkan: "hook installed", "active ... files=1 | entries=574984",
           "first Indonesian translation served".
 
-          Game didukung: GTA VI PC build 1.0.2.1 (game_scarlett_master.exe).
-          Info lengkap: https://github.com/attala28/ANWindonesia
+          Verifikasi SHA-256:
+          2ee5872ed14d52af0ba0f7fb17c0bd526f47536644c2fcb5bfb30c61c6e2d641  ANWindonesia_v1.2.1.dll / .asi / winmm.dll  (270.336 byte)
+          23b12a7c39690c42faf40e3b93ac5209f007f8f55c4f714e9723e4d505722f04  ANWindonesia\ANWindonesia.tsv               (26.863.842 byte)
+
+          Info & update: https://github.com/attala28/ANWindonesia/releases/tag/v1.2.1
           EOF
 
           for variant in VODKA ASI-LMB winmm; do
@@ -69,7 +81,19 @@ jobs:
             esac
             (cd "$dir" && zip -r -9 "../ANWindonesia_v1.2.1-$variant.zip" .)
           done
-          rm -rf dist/VODKA dist/ASI-LMB dist/winmm dist/CARA-PASANG.txt
+
+          dir="dist/ALL"
+          mkdir -p "$dir/ANWindonesia"
+          cp release/ANWindonesia/ANWindonesia.tsv release/ANWindonesia/ANWindonesia.ini "$dir/ANWindonesia/"
+          cp dist/CARA-PASANG.txt "$dir/CARA-PASANG.txt"
+          cp release/ANWindonesia_v1.2.1.dll "$dir/ANWindonesia_v1.2.1.dll"
+          cp release/ANWindonesia_v1.2.1.asi "$dir/ANWindonesia_v1.2.1.asi"
+          cp release/ANWindonesia_v1.2.1.dll "$dir/winmm.dll"
+          cp release/loader_manifest_v1.2.1.txt "$dir/loader_manifest_v1.2.1.txt"
+          (cd "$dir" && zip -r -9 "../ANWindonesia_v1.2.1-AllInOne.zip" .)
+
+          rm -rf dist/VODKA dist/ASI-LMB dist/winmm dist/ALL dist/CARA-PASANG.txt
+          cp release/loader_manifest_v1.2.1.txt dist/
           ls -lh dist/
           sha256sum dist/*.zip
           for z in dist/*.zip; do echo "== $z =="; unzip -l "$z"; done
@@ -85,4 +109,6 @@ jobs:
             dist/ANWindonesia_v1.2.1-VODKA.zip \
             dist/ANWindonesia_v1.2.1-ASI-LMB.zip \
             dist/ANWindonesia_v1.2.1-winmm.zip \
+            dist/ANWindonesia_v1.2.1-AllInOne.zip \
+            dist/loader_manifest_v1.2.1.txt \
             --clobber
