@@ -6,11 +6,11 @@
 - A PC port/launcher such as VODKA / vodka-rdna, Larp More Better (LMB), LarpCity / CNF-Larp, or VIctory.
 - From the [`release/`](../release) folder in this repo:
   - `ANWindonesia_v1.2.1.dll` (or `ANWindonesia_v1.2.1.asi` — byte-identical, same loader)
-  - the whole `ANWindonesia/` data folder (`ANWindonesia.tsv` + `ANWindonesia.ini`)
+  - the whole `ANWindonesia/` data folder (`ANWindonesia_p01.tsv`..`p06.tsv` + `ANWindonesia.ini`)
 
 > **Upgrading from v1.2.0 or older?** Delete the old `ANWindonesia_v1.2.0.dll` (or any older `ANWindonesia_v*.dll`) from your `mods` folder first. Do not run the old container DLL and the new loader together.
 
-> **How it works:** the loader is a small `winmm.dll` proxy. It looks for the `ANWindonesia\` folder **in the same folder as the loader file**, hooks the game's text lookup in memory, and serves the Indonesian strings from `ANWindonesia.tsv`. The game's files and saves are never modified.
+> **How it works:** the loader is a small `winmm.dll` proxy. It looks for the `ANWindonesia\` folder **in the same folder as the loader file**, hooks the game's text lookup in memory, and serves the Indonesian strings from `ANWindonesia\*.tsv`. The game's files and saves are never modified.
 
 ## Installation steps
 
@@ -28,7 +28,7 @@
 mods\
 ├── ANWindonesia_v1.2.1.dll
 └── ANWindonesia\
-    ├── ANWindonesia.tsv
+    ├── ANWindonesia_p01.tsv .. p06.tsv
     └── ANWindonesia.ini
 ```
 
@@ -43,7 +43,7 @@ larp-more-better\
 └── mods\
     ├── ANWindonesia_v1.2.1.asi
     └── ANWindonesia\
-        ├── ANWindonesia.tsv
+        ├── ANWindonesia_p01.tsv .. p06.tsv
         └── ANWindonesia.ini
 ```
 
@@ -58,7 +58,7 @@ Larp\bin\
 ├── larp.exe
 ├── winmm.dll                  (renamed from ANWindonesia_v1.2.1.dll)
 └── ANWindonesia\
-    ├── ANWindonesia.tsv
+    ├── ANWindonesia_p01.tsv .. p06.tsv
     └── ANWindonesia.ini
 ```
 
@@ -81,7 +81,7 @@ Signs the mod is active:
 
 ```
 [ANWindonesia] hook installed | base=0x... size=0x... call_site=+0x3758453 trampoline=0x...
-[ANWindonesia v1.2.1] active | dir=...\ANWindonesia | enabled=true | files=1 | entries=574984 | dump_en=false | dump_banks=false
+[ANWindonesia v1.2.1] active | dir=...\ANWindonesia | enabled=true | files=6 | entries=574984 | dump_en=false | dump_banks=false
 [ANWindonesia] first Indonesian translation served (hash=...)
 ```
 
@@ -93,13 +93,19 @@ A small number of texts (official names, handles, emoji, song titles) are kept a
 
 ```powershell
 Get-FileHash -Algorithm SHA256 release\ANWindonesia_v1.2.1.dll
-Get-FileHash -Algorithm SHA256 release\ANWindonesia\ANWindonesia.tsv
-# expected:
+Get-ChildItem release\ANWindonesia\*.tsv | Get-FileHash -Algorithm SHA256
+# expected loader:
 # 2ee5872ed14d52af0ba0f7fb17c0bd526f47536644c2fcb5bfb30c61c6e2d641  ANWindonesia_v1.2.1.dll
-# 23b12a7c39690c42faf40e3b93ac5209f007f8f55c4f714e9723e4d505722f04  ANWindonesia.tsv
+# expected dictionary (6 parts; full table in release\loader_manifest_v1.2.1.txt):
+# cdda188d7994a68d1679fe618b0fcbb4215a16f7134339b83d69b0ae0aaffba0  ANWindonesia_p01.tsv  (4792296)
+# cd616a84470ccf5d43c99a35f2d14f47b4e9b4aeea992947810e49c22eafb2f6  ANWindonesia_p02.tsv  (4666779)
+# 6f7b339c3632d4cd75d027b7233ecc8e55b862cb16b3fea53deb1226c65682eb  ANWindonesia_p03.tsv  (4649940)
+# 04cb40355d9a4898f5d1bceba7a11252be1f7238316445d51da9b63d526a8b10  ANWindonesia_p04.tsv  (4625688)
+# 9e56ee39d3e032788bcbf63d1910617b0bdb987a06d8863cfe22f6a3268fbb3a  ANWindonesia_p05.tsv  (4620517)
+# 67a72a7466b28b9db11b739069a7293c7f51433f295534cd444fde344099fe40  ANWindonesia_p06.tsv  (3509369)
 ```
 
-Correct sizes: loader **270.336 byte**, dictionary **26.863.842 byte**. `ANWindonesia_v1.2.1.asi` has the same SHA-256 as the `.dll`.
+Correct sizes: loader **270.336 byte**, dictionary **26.864.589 byte total** across 6 TSV parts. `ANWindonesia_v1.2.1.asi` has the same SHA-256 as the `.dll`. Semua 6 file `ANWindonesia_p*.tsv` wajib ada di folder `ANWindonesia\`; kalau salah satu hilang, sebagian teks tetap Inggris.
 
 ## Configuration (`ANWindonesia\ANWindonesia.ini`)
 
@@ -129,6 +135,6 @@ The file is optional; without it the defaults above apply. Restart the game afte
 ## Common installation issues
 
 - **Mod not detected / game still English**: make sure the `ANWindonesia\` folder is directly beside the loader file, the loader has the correct name for your launcher (`.dll` in VODKA `mods`, `.asi` in LMB `mods`, `winmm.dll` beside `larp.exe`/`victory.exe`), the old `ANWindonesia_v1.2.0.dll` was removed, and the game build is 1.0.2.1. Check `ANWindonesia\ANWindonesia.log`.
-- **Game crash / broken text after installing**: verify the SHA-256 of both the loader and `ANWindonesia.tsv` (a truncated download is the usual cause), close the game, and copy again. If it still crashes, roll back and report your launcher + log.
+- **Game crash / broken text after installing**: verify the SHA-256 of the loader and all `ANWindonesia_p*.tsv` parts against the manifest (a truncated download is the usual cause), close the game, and copy again. If it still crashes, roll back and report your launcher + log.
 - **Antivirus flags `ANWindonesia_v1.2.1.dll`**: see the FAQ. v1.2.1 no longer uses the old 37 MB container; it is a small unsigned proxy DLL, so an occasional ML false positive is still possible. Verify the hash above, only download from this repo, and report the VirusTotal link.
 - **Two copies of the loader installed**: install it only once per game (for example EITHER VODKA `mods` OR beside `larp.exe`, not both), otherwise the hook could be applied twice.

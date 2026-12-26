@@ -30,7 +30,7 @@ This loader contains only what the mod needs:
 <game or launcher folder or mods folder>\
     ANWindonesia_v1.2.1.dll  (or renamed to winmm.dll / ANWindonesia_v1.2.1.asi depending on launcher)
     ANWindonesia\
-        ANWindonesia.tsv     translation dictionary: HASH_HEX <TAB> TEXT
+        ANWindonesia_p01.tsv .. p06.tsv   translation dictionary: HASH_HEX <TAB> TEXT (6 parts)
         ANWindonesia.ini     optional config (enabled, log, dump_en, dump_banks)
 ```
 

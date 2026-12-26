@@ -6,7 +6,7 @@ source code yang dipublikasikan di repo ini:
 | Artefak | Dibangun dari | Tool |
 |---|---|---|
 | `release/ANWindonesia_v1.2.1.dll` (`winmm.dll`) | [`loader/`](../loader) | Rust (MSVC) |
-| `release/ANWindonesia/ANWindonesia.tsv` | container v1.2.0 (tag `v1.2.0`) | Python 3 (stdlib) |
+| `release/ANWindonesia/ANWindonesia_p01.tsv`..`p06.tsv` | container v1.2.0 (tag `v1.2.0`) | Python 3 (stdlib) |
 
 Pipeline terjemahan (opsional, hanya jika mengubah teks) tetap memakai
 `src/tools/pack_dll.py` untuk membangun container v1.2.0, lalu kamus diekspor
@@ -32,8 +32,8 @@ bergantung pada `VCRUNTIME140.dll`/`api-ms-win-crt-*`. `build.rs` membaca
 `winmm_exports.txt` (180 export standar) dan menghasilkan thunk proxy + file
 `.def`.
 
-Tes `loads_repo_release_pack_cleanly` memuat `release/ANWindonesia/ANWindonesia.tsv`
-dan memastikan 574.984 entri aktif termuat (arena ±20,68 MB, ±170 ms di build
+Tes `loads_repo_release_pack_cleanly` memuat semua `release/ANWindonesia/ANWindonesia_p*.tsv` (6 part)
+dan memastikan 574.984 entri aktif termuat (arena ±20,68 MB, ±190 ms di build
 release).
 
 Salin hasil build ke folder rilis:
@@ -50,15 +50,20 @@ tag `v1.2.0`:
 
 ```powershell
 git show v1.2.0:release/ANWindonesia_v1.2.0.dll > ANWindonesia_v1.2.0.dll
-python src\tools\export_loader_tsv.py --src ANWindonesia_v1.2.0.dll
-# hasil: release\ANWindonesia\ANWindonesia.tsv
+python src\tools\export_loader_tsv.py --src ANWindonesia_v1.2.0.dll --split-rows 100000
+# hasil: release\ANWindonesia\ANWindonesia_p01.tsv .. ANWindonesia_p06.tsv
 ```
 
 Script memvalidasi layout resource `GTA6TR01`, urutan hash, UTF-8, terminator
 NUL, dan round-trip escape/unescape, lalu menulis 575.000 baris
 `HASH_HEX<TAB>TEKS` (16 di antaranya kosong dan dilewati loader → 574.984 entri
-aktif). Output yang diharapkan: 26.863.842 byte, SHA-256
-`23b12a7c39690c42faf40e3b93ac5209f007f8f55c4f714e9723e4d505722f04`.
+aktif). Default `--split-rows 100000` membagi kamus menjadi 6 part (100.000 baris
+× 5 + 75.000 baris); `--split-rows 0` menghasilkan satu file `ANWindonesia.tsv`
+(26.863.842 byte, SHA-256
+`23b12a7c39690c42faf40e3b93ac5209f007f8f55c4f714e9723e4d505722f04`).
+Output 6 part yang diharapkan: total **26.864.589 byte**; hash dan ukuran tiap
+part tercatat di `release/loader_manifest_v1.2.1.txt` (dipakai di
+`README.md` dan `docs/INSTALL.md`).
 
 ## 3. Pipeline terjemahan & container legacy (jika teks diubah)
 
@@ -76,7 +81,7 @@ en_source/api_results/<model>/<start>.json   <-- dipublikasikan di repo ini
 ANWindonesia.dll container 37 MB (legacy v1.2.0)
    |  tools/export_loader_tsv.py
    v
-ANWindonesia/ANWindonesia.tsv  +  loader Rust v1.2.1
+ANWindonesia/ANWindonesia_p01.tsv..p06.tsv  +  loader Rust v1.2.1
 ```
 
 1. **Source Inggris** — `en-US.tsv` (579.496 baris) dari dump teks GTA 6
@@ -121,8 +126,9 @@ ANWindonesia/ANWindonesia.tsv  +  loader Rust v1.2.1
 Get-FileHash -Algorithm SHA256 release\ANWindonesia_v1.2.1.dll
 # 2ee5872ed14d52af0ba0f7fb17c0bd526f47536644c2fcb5bfb30c61c6e2d641  (270.336 byte)
 
-Get-FileHash -Algorithm SHA256 release\ANWindonesia\ANWindonesia.tsv
-# 23b12a7c39690c42faf40e3b93ac5209f007f8f55c4f714e9723e4d505722f04  (26.863.842 byte)
+Get-ChildItem release\ANWindonesia\*.tsv | Get-FileHash -Algorithm SHA256
+# 6 part; cocokkan tiap hash dengan release\loader_manifest_v1.2.1.txt
+# total 26.864.589 byte (575.000 baris data)
 
 Get-FileHash -Algorithm SHA256 release\ANWindonesia_v1.2.1.asi
 # harus sama dengan .dll
@@ -136,23 +142,29 @@ Cek cepat isi loader:
 - ukuran ±270 KB, 183 export (`180 winmm + DllMain + winmm_ensure_loaded`);
 - import hanya `KERNEL32.dll`, `ntdll.dll`, `bcryptprimitives.dll`,
   `api-ms-win-core-synch-l1-2-0.dll` (tanpa WinHTTP/User32/GDI+/VCRUNTIME140);
-- `ANWindonesia.tsv` hanya berisi teks terjemahan + hash, bukan file game.
+- file `ANWindonesia_p*.tsv` hanya berisi teks terjemahan + hash, bukan file game.
 
 ## 5. Checklist rilis v1.2.1
 
 - [ ] `release/ANWindonesia_v1.2.1.dll` + `release/ANWindonesia_v1.2.1.asi`
-- [ ] `release/ANWindonesia/ANWindonesia.tsv` + `ANWindonesia.ini`
+- [ ] `release/ANWindonesia/ANWindonesia_p01.tsv`..`p06.tsv` + `ANWindonesia.ini`
 - [ ] `release/loader_manifest_v1.2.1.txt` diperbarui (hash & ukuran)
 - [ ] `README.md`, `docs/INSTALL.md`, `docs/FAQ.md`, `docs/CHANGELOG.md` diperbarui
 - [ ] Tag `v1.2.1` + GitHub Release (lampirkan zip berisi loader + folder data)
 
-Format zip rilis yang disarankan:
+Format zip rilis yang disarankan (satu zip per metode pasang agar tidak ada
+dua loader sekaligus):
 
 ```
-ANWindonesia_v1.2.1.zip
-├── ANWindonesia_v1.2.1.dll
-├── ANWindonesia_v1.2.1.asi
+ANWindonesia_v1.2.1-VODKA.zip            ANWindonesia_v1.2.1-ASI-LMB.zip
+├── ANWindonesia_v1.2.1.dll              ├── ANWindonesia_v1.2.1.asi
+└── ANWindonesia\                        └── ANWindonesia\
+    ├── ANWindonesia_p01.tsv .. p06.tsv      ├── ANWindonesia_p01.tsv .. p06.tsv
+    └── ANWindonesia.ini                     └── ANWindonesia.ini
+
+ANWindonesia_v1.2.1-winmm.zip
+├── winmm.dll
 └── ANWindonesia\
-    ├── ANWindonesia.tsv
+    ├── ANWindonesia_p01.tsv .. p06.tsv
     └── ANWindonesia.ini
 ```

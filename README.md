@@ -15,7 +15,7 @@
 [![Lisensi](https://img.shields.io/badge/Lisensi-MIT-green?style=flat-square)](LICENSE)
 [![100% FREE](https://img.shields.io/badge/100%25-FREE-brightgreen?style=for-the-badge&labelColor=111111)](#this-project-is-completely-free)
 
-**Indonesia Localization** adalah mod yang menampilkan teks GTA 6 dalam **Bahasa Indonesia**: menu, tombol, petunjuk layar, dan dialog karakter. Sejak v1.2.1 mod memakai **loader Rust kecil open-source (~270 KB)** + kamus eksternal `ANWindonesia.tsv`, menggantikan container DLL 37 MB dari v1.2.0.
+**Indonesia Localization** adalah mod yang menampilkan teks GTA 6 dalam **Bahasa Indonesia**: menu, tombol, petunjuk layar, dan dialog karakter. Sejak v1.2.1 mod memakai **loader Rust kecil open-source (~270 KB)** + kamus eksternal di folder `ANWindonesia\` (6 file `ANWindonesia_p01.tsv`..`p06.tsv`), menggantikan container DLL 37 MB dari v1.2.0.
 
 ## Fitur
 
@@ -99,7 +99,7 @@ Panduan lengkap pengisian tabel: [`Localization Table/README.md`](Localization%2
 
 > **Hapus dulu `ANWindonesia_v1.2.0.dll` lama dari folder `mods`** supaya tidak dobel dengan loader baru.
 
-Loader butuh dua item: **file loader** (`ANWindonesia_v1.2.1.dll` atau `.asi`) dan **folder data `ANWindonesia\`** (berisi `ANWindonesia.tsv` + `ANWindonesia.ini`). Folder `ANWindonesia\` harus berada **di folder yang sama** dengan file loader.
+Loader butuh dua item: **file loader** (`ANWindonesia_v1.2.1.dll` atau `.asi`) dan **folder data `ANWindonesia\`** (berisi `ANWindonesia_p01.tsv`..`ANWindonesia_p06.tsv` + `ANWindonesia.ini`). Folder `ANWindonesia\` harus berada **di folder yang sama** dengan file loader.
 
 | Port / Launcher | Yang disalin | Ke folder |
 |---|---|---|
@@ -123,17 +123,22 @@ Pastikan file yang kamu unduh tidak rusak atau berubah dengan membandingkan SHA-
 
 ```powershell
 Get-FileHash -Algorithm SHA256 release\ANWindonesia_v1.2.1.dll
-Get-FileHash -Algorithm SHA256 release\ANWindonesia\ANWindonesia.tsv
+Get-ChildItem release\ANWindonesia\*.tsv | Get-FileHash -Algorithm SHA256
 ```
 
 Hasilnya harus (build terbaru — v1.2.1):
 
 ```
 2ee5872ed14d52af0ba0f7fb17c0bd526f47536644c2fcb5bfb30c61c6e2d641  ANWindonesia_v1.2.1.dll  (270.336 byte)
-23b12a7c39690c42faf40e3b93ac5209f007f8f55c4f714e9723e4d505722f04  ANWindonesia.tsv         (26.863.842 byte)
+cdda188d7994a68d1679fe618b0fcbb4215a16f7134339b83d69b0ae0aaffba0  ANWindonesia_p01.tsv     (4.792.296 byte)
+cd616a84470ccf5d43c99a35f2d14f47b4e9b4aeea992947810e49c22eafb2f6  ANWindonesia_p02.tsv     (4.666.779 byte)
+6f7b339c3632d4cd75d027b7233ecc8e55b862cb16b3fea53deb1226c65682eb  ANWindonesia_p03.tsv     (4.649.940 byte)
+04cb40355d9a4898f5d1bceba7a11252be1f7238316445d51da9b63d526a8b10  ANWindonesia_p04.tsv     (4.625.688 byte)
+9e56ee39d3e032788bcbf63d1910617b0bdb987a06d8863cfe22f6a3268fbb3a  ANWindonesia_p05.tsv     (4.620.517 byte)
+67a72a7466b28b9db11b739069a7293c7f51433f295534cd444fde344099fe40  ANWindonesia_p06.tsv     (3.509.369 byte)
 ```
 
-`ANWindonesia_v1.2.1.asi` adalah salinan byte-identik dari `ANWindonesia_v1.2.1.dll` (hanya ekstensi berbeda). Rincian build ada di [`release/loader_manifest_v1.2.1.txt`](release/loader_manifest_v1.2.1.txt).
+Kamus total **26.864.589 byte** (6 file, 575.000 baris data). `ANWindonesia_v1.2.1.asi` adalah salinan byte-identik dari `ANWindonesia_v1.2.1.dll` (hanya ekstensi berbeda). Rincian build ada di [`release/loader_manifest_v1.2.1.txt`](release/loader_manifest_v1.2.1.txt).
 
 Rilis sebelumnya (container DLL 37 MB, tidak dipakai lagi di v1.2.1): v1.2.0 SHA-256 `09c966e8a5bd888ff20cc36d1e9b18f81a99c08281be9723453e330da23d41da` (36.973.568 byte); v1.1.2 `278ec610d687693d361007e0070e847c842c301fbd1b73149f1291edec934de6`; v1.1.1 `1e2aafddefa4f5102ac137f330309a716da7a2ac2a2aca05190d4edb34972b25`; v1.0.0 `e897b06d371c07d77463b94e0eaa482c7ddb15e4ee9f5d2bc1bcf1efe248657c`.
 
@@ -165,14 +170,14 @@ Jawaban lengkap ada di [`docs/FAQ.md`](docs/FAQ.md). Ringkasannya:
 Seluruh source code dipublikasikan di repo ini:
 
 - **Loader v1.2.1:** [`loader/`](loader) — Rust, tanpa crate eksternal, CRT statis, export `winmm` standar, hook `fwTextDatabase::FindInBank` di `game_scarlett_master.exe` v1.0.2.1. Adaptasi dari [`emretascii/gta6-tr-yama`](https://github.com/emretascii/gta6-tr-yama) (MIT).
-- **Kamus:** [`release/ANWindonesia/ANWindonesia.tsv`](release/ANWindonesia/ANWindonesia.tsv), dihasilkan oleh [`src/tools/export_loader_tsv.py`](src/tools/export_loader_tsv.py) dari container v1.2.0 (tag `v1.2.0`).
+- **Kamus:** [`release/ANWindonesia/`](release/ANWindonesia) (`ANWindonesia_p01.tsv`..`p06.tsv` + `ANWindonesia.ini`), dihasilkan oleh [`src/tools/export_loader_tsv.py`](src/tools/export_loader_tsv.py) dari container v1.2.0 (tag `v1.2.0`).
 - **Pipeline terjemahan:** [`src/`](src) — tool Python, tabel koreksi manual, dan checkpoint terjemahan.
 
 Panduan rebuild: [`docs/BUILD.md`](docs/BUILD.md).
 
 ## English Overview
 
-**Indonesia Localization (ANWindonesia) v1.2.1** is an open-source Indonesian translation mod for **Grand Theft Auto VI** on Windows x64 (PC build 1.0.2.1). It uses a small open-source Rust loader (`ANWindonesia_v1.2.1.dll` / `.asi`, 270 KB) plus the `ANWindonesia\` data folder (`ANWindonesia.tsv` + `ANWindonesia.ini`) in your launcher's `mods` folder — or the loader renamed to `winmm.dll` beside the game executable for launchers that load `winmm.dll` from there (LarpCity, VIctory, etc.). The translation covers all 575,000 text slots: 569,221 translated into Indonesian and 5,779 intentionally kept as-is (social handles, emoji, numbers, official names). Translation content is unchanged from v1.2.0; v1.2.1 replaces the flagged 37 MB container DLL with a clean, auditable loader. **This project is completely FREE — if you paid for it, you were scammed.**
+**Indonesia Localization (ANWindonesia) v1.2.1** is an open-source Indonesian translation mod for **Grand Theft Auto VI** on Windows x64 (PC build 1.0.2.1). It uses a small open-source Rust loader (`ANWindonesia_v1.2.1.dll` / `.asi`, 270 KB) plus the `ANWindonesia\` data folder (`ANWindonesia_p01.tsv`..`p06.tsv` + `ANWindonesia.ini`) in your launcher's `mods` folder — or the loader renamed to `winmm.dll` beside the game executable for launchers that load `winmm.dll` from there (LarpCity, VIctory, etc.). The translation covers all 575,000 text slots: 569,221 translated into Indonesian and 5,779 intentionally kept as-is (social handles, emoji, numbers, official names). Translation content is unchanged from v1.2.0; v1.2.1 replaces the flagged 37 MB container DLL with a clean, auditable loader. **This project is completely FREE — if you paid for it, you were scammed.**
 
 ## Lisensi
 

@@ -21,7 +21,7 @@ THIRD-PARTY COMPONENTS
    localization catalog rewritten. **Starting with v1.2.1 this container is no
    longer shipped in `main`**; `release/ANWindonesia_v1.2.0.dll` remains
    available only in git tag `v1.2.0` for historical/reproducibility purposes.
-   `release/ANWindonesia/ANWindonesia.tsv` contains only the extracted
+   `release/ANWindonesia/ANWindonesia_p01.tsv`..`p06.tsv` contain only the extracted
    Indonesian translation data + hashes, no container code.
 
 3. **Game text** — (c) Rockstar Games / Take-Two Interactive. The English

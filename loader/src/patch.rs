@@ -344,7 +344,7 @@ mod tests {
         let t0 = std::time::Instant::now();
         let (bytes, offsets, files) = load_all_tsv_arena(&dir);
         let elapsed_ms = t0.elapsed().as_millis();
-        assert!(files >= 1, "expected >=1 tsv file, got {files}");
+        assert!(files >= 6, "expected >=6 tsv parts, got {files}");
         // 575,000 container entries minus 16 entries whose source text is empty
         // (empty lines are skipped so the game keeps its original empty string).
         assert_eq!(offsets.len(), 574_984, "expected 574984 hashes, got {}", offsets.len());

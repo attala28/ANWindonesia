@@ -58,7 +58,7 @@ A: Tutup game, hapus file loader (`.dll`/`.asi`/`winmm.dll`) dan folder
 backup-nya. Detail di `docs/INSTALL.md`.
 
 **Q: Game crash setelah pasang?**
-A: Verifikasi SHA-256 loader dan `ANWindonesia.tsv` (salinan mungkin terpotong),
+A: Verifikasi SHA-256 loader dan semua file `ANWindonesia_p*.tsv` terhadap manifest (salinan mungkin terpotong),
 pastikan game ditutup saat menyalin, dan pastikan hanya ada satu salinan loader.
 Jika masih: rollback dan laporkan dengan log `ANWindonesia\ANWindonesia.log`.
 
@@ -91,8 +91,7 @@ A: Untuk rilis **v1.2.0 dan sebelumnya** yang terdeteksi adalah **container DLL
 37 MB** yang sudah tidak dipakai lagi — lihat pertanyaan sebelumnya. Untuk
 **v1.2.1**, file yang dirilis hanya loader Rust kecil (270.336 byte, sha256
 `2ee5872ed14d52af0ba0f7fb17c0bd526f47536644c2fcb5bfb30c61c6e2d641`) dan kamus
-teks murni `ANWindonesia.tsv` (26.863.842 byte, sha256
-`23b12a7c39690c42faf40e3b93ac5209f007f8f55c4f714e9723e4d505722f04`). Keduanya
+6 file teks murni `ANWindonesia_p01.tsv`..`p06.tsv` (total 26.864.589 byte; sha256 per file ada di `release/loader_manifest_v1.2.1.txt`). Keduanya
 dibangun dari source di repo ini (`loader/`, `src/tools/export_loader_tsv.py`).
 
 DLL mod game tetap berupa proxy/hook yang di-load ke proses game, jadi sebagian
