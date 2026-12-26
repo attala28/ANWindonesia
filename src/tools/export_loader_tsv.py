@@ -5,8 +5,9 @@ Input  : the container-based v1.2.0 release DLL (tag v1.2.0; no longer shipped o
          main since v1.2.1). Recover it with:
              git show v1.2.0:release/ANWindonesia_v1.2.0.dll > ANWindonesia_v1.2.0.dll
          then pass --src ANWindonesia_v1.2.0.dll
-Output : release/ANWindonesia/ANWindonesia_p01.tsv .. p06.tsv (default, 100k rows/part)
-         or a single TSV with --split-rows 0.
+Output : release/ANWindonesia/ANWindonesia.tsv (single file, 575,000 rows)
+         Optional --split-rows N splits the output into parts (the loader reads
+         every *.tsv in the data folder, so both layouts work).
 
 The container resource holds 575,000 hash-table records and a UTF-8 text pool.
 Because the container lookup uses upper_bound, the packer stores the text for
@@ -17,7 +18,7 @@ Because the container lookup uses upper_bound, the packer stores the text for
 Text is escaped exactly like the Rust loader's `escape_tsv`/`unescape_tsv`
 (backslash, tab, newline; CR is dropped).  Comments (`#`) and empty lines are
 ignored by the loader, and the loader concatenates every `*.tsv` in the data
-folder (sorted by filename), so the dictionary may be split into parts.
+folder (sorted by filename).
 No English text or container code is exported.
 """
 from __future__ import annotations
@@ -31,7 +32,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parents[2]
 DEFAULT_SRC = BASE / "release" / "ANWindonesia_v1.2.0.dll"
 DEFAULT_OUT = BASE / "release" / "ANWindonesia" / "ANWindonesia.tsv"
-DEFAULT_SPLIT_ROWS = 100_000
+DEFAULT_SPLIT_ROWS = 0
 
 # Layout constants shared with src/tools/pack_dll.py (verified build v1.2.0).
 RES_START = 0x7FDB0 - 44          # resource header, starts with b"GTA6TR01"
@@ -135,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
         "--split-rows",
         type=int,
         default=DEFAULT_SPLIT_ROWS,
-        help=f"rows per TSV part (default {DEFAULT_SPLIT_ROWS}; 0 = single file)",
+        help=f"rows per TSV part (default {DEFAULT_SPLIT_ROWS} = single file; >0 splits into parts)",
     )
     args = ap.parse_args(argv)
 

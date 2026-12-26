@@ -10,7 +10,7 @@ Sejak v1.2.1 rilis terdiri dari dua bagian yang terpisah:
 | Bagian | File | Ukuran | Isi |
 |---|---|---:|---|
 | Loader | `ANWindonesia_v1.2.1.dll` (identik dengan `.asi`) | 270.336 byte | `winmm.dll` proxy Rust + hook teks |
-| Kamus | `ANWindonesia/ANWindonesia_p01.tsv`..`p06.tsv` | 26.864.589 byte total (6 file) | 575.000 baris `HASH_HEX<TAB>TEKS` |
+| Kamus | `ANWindonesia/ANWindonesia.tsv` | 26.863.842 byte | 575.000 baris `HASH_HEX<TAB>TEKS` |
 
 Loader membaca kamus dari folder `ANWindonesia\` yang berada **di folder yang
 sama dengan file loader** (ditentukan dari `GetModuleFileNameW(hmodule)`), jadi
@@ -80,12 +80,12 @@ pernah diubah setelah load, pointer stabil selama proses hidup. `entries`
 
 ### Kamus & performa
 
-- File: `ANWindonesia\*.tsv` (urut nama; `dump_en.tsv` dilewati). Rilis dibagi 6 part `ANWindonesia_p01.tsv`..`p06.tsv` (100.000 baris/part; part terakhir 75.000); loader menggabungkan semuanya.
+- File: `ANWindonesia\*.tsv` (urut nama; `dump_en.tsv` dilewati). Rilis memakai satu file `ANWindonesia.tsv` (575.000 baris); loader tetap memuat semua `*.tsv` bila ada beberapa.
 - Format: `HASH_HEX<TAB>TEKS` (2 kolom) atau `HASH_HEX<TAB>EN<TAB>TEKS`
   (3 kolom; kolom ke-3 kosong dilewati). Escape: `\\`, `\t`, `\n` (CR dibuang).
 - Loader memindai 575.000 baris → **574.984 entri aktif** (16 slot teks sumber
   kosong dilewati; game tetap memakai string kosong aslinya). Arena string
-  ≈ 20,68 MB. Waktu muat di build release (test lokal): **±190 ms**, sekali di
+  ≈ 20,68 MB. Waktu muat di build release (test lokal): **±170 ms**, sekali di
   pemanggilan `FindInBank` pertama.
 - `ANWindonesia.ini` (opsional): `enabled`, `log`, `dump_en`, `dump_banks`.
 - Log: `ANWindonesia\ANWindonesia.log` (`hook installed`, `active`, `first
@@ -135,7 +135,7 @@ dump teks game ──> en-US.tsv (579.459 hash unik)
              out\ANWindonesia.dll (container 37 MB, legacy)
                        │ tools\export_loader_tsv.py (v1.2.1)
                        ▼
-             ANWindonesia\ANWindonesia_p01.tsv..p06.tsv + loader Rust (winmm.dll ~270 KB)
+             ANWindonesia\ANWindonesia.tsv + loader Rust (winmm.dll ~270 KB)
 ```
 
 ## 5. Manual overrides

@@ -25,6 +25,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          echo "23b12a7c39690c42faf40e3b93ac5209f007f8f55c4f714e9723e4d505722f04  release/ANWindonesia/ANWindonesia.tsv" | sha256sum -c -
           mkdir -p dist
           cat > dist/CARA-PASANG.txt <<'EOF'
           ANWindonesia v1.2.1 - Cara Pasang Cepat
@@ -44,11 +45,12 @@ jobs:
             Extract isi zip ke folder yang berisi larp.exe / victory.exe (LarpCity: folder bin).
             Jangan timpa winmm.dll lain yang sudah ada (mis. MFG Unlocker).
 
-          PENTING: Folder ANWindonesia\ (berisi ANWindonesia_p01.tsv .. p06.tsv + ANWindonesia.ini)
-          harus berada di folder yang SAMA dengan file loader. Jangan hanya menyalin DLL-nya saja.
+          PENTING: Folder ANWindonesia\ (berisi ANWindonesia.tsv + ANWindonesia.ini)
+          harus berada di folder yang SAMA dengan file loader.
+          Loader TIDAK jalan kalau hanya menyalin DLL/ASI-nya saja.
 
           Cek berhasil: pause menu berbahasa Indonesia. Log: ANWindonesia\ANWindonesia.log
-          Baris yang diharapkan: "hook installed", "active ... files=6 | entries=574984",
+          Baris yang diharapkan: "hook installed", "active ... files=1 | entries=574984",
           "first Indonesian translation served".
 
           Game didukung: GTA VI PC build 1.0.2.1 (game_scarlett_master.exe).
@@ -58,7 +60,7 @@ jobs:
           for variant in VODKA ASI-LMB winmm; do
             dir="dist/$variant"
             mkdir -p "$dir/ANWindonesia"
-            cp release/ANWindonesia/ANWindonesia_p0*.tsv release/ANWindonesia/ANWindonesia.ini "$dir/ANWindonesia/"
+            cp release/ANWindonesia/ANWindonesia.tsv release/ANWindonesia/ANWindonesia.ini "$dir/ANWindonesia/"
             cp dist/CARA-PASANG.txt "$dir/CARA-PASANG.txt"
             case "$variant" in
               VODKA)   cp release/ANWindonesia_v1.2.1.dll "$dir/ANWindonesia_v1.2.1.dll" ;;
@@ -68,9 +70,9 @@ jobs:
             (cd "$dir" && zip -r -9 "../ANWindonesia_v1.2.1-$variant.zip" .)
           done
           rm -rf dist/VODKA dist/ASI-LMB dist/winmm dist/CARA-PASANG.txt
-          cp release/loader_manifest_v1.2.1.txt dist/
           ls -lh dist/
           sha256sum dist/*.zip
+          for z in dist/*.zip; do echo "== $z =="; unzip -l "$z"; done
 
       - name: Upload assets to GitHub Release
         shell: bash
@@ -83,5 +85,4 @@ jobs:
             dist/ANWindonesia_v1.2.1-VODKA.zip \
             dist/ANWindonesia_v1.2.1-ASI-LMB.zip \
             dist/ANWindonesia_v1.2.1-winmm.zip \
-            dist/loader_manifest_v1.2.1.txt \
             --clobber
